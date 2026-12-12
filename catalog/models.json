@@ -47,5 +47,12 @@
     "provider": "codex",
     "model": "gpt-6.2-sol",
     "effort": "high"
+  },
+  {
+    "id": "astra63",
+    "label": "GPT-6.3 Astra",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high"
   }
 ]

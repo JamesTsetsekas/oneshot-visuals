@@ -1,0 +1,41 @@
+{
+  "runId": "VIS-P3-astra63",
+  "capturedAt": "2026-12-12T05:08:48.438Z",
+  "playwrightVersion": "1.65.0",
+  "browserVersion": "158.0.8127.18",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "deviceScaleFactor": 1,
+  "status": "captured",
+  "sourceHash": "f2d2f0925b68fce37f650be200b2e569364cae610782d3b5d7dee011b7801397",
+  "bytes": 27907,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "networkAttempts": [],
+  "svgPresent": true,
+  "poster": "captures/VIS-P3-astra63/2026-12-12T05-08-48-436Z-71460/poster.png",
+  "clip": "captures/VIS-P3-astra63/2026-12-12T05-08-48-436Z-71460/clip.webm",
+  "frames": [
+    {
+      "time": 0,
+      "path": "captures/VIS-P3-astra63/2026-12-12T05-08-48-436Z-71460/frame-0.png"
+    },
+    {
+      "time": 1.5,
+      "path": "captures/VIS-P3-astra63/2026-12-12T05-08-48-436Z-71460/frame-1.5.png"
+    },
+    {
+      "time": 3,
+      "path": "captures/VIS-P3-astra63/2026-12-12T05-08-48-436Z-71460/frame-3.png"
+    },
+    {
+      "time": 4.5,
+      "path": "captures/VIS-P3-astra63/2026-12-12T05-08-48-436Z-71460/frame-4.5.png"
+    }
+  ],
+  "errors": [],
+  "captureElapsedSeconds": 11.174,
+  "clipMode": "sampled-frames-then-realtime-loop"
+}

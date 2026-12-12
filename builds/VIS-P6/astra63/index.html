@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple Rail</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#040b19;color:#f6f9ff;font-family:"Segoe UI",system-ui,sans-serif}
+#stage{display:block;width:100vw;height:100vh;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#scenery,#rail,#panel{will-change:transform}
+#stage text{fill:#f1f6ff}
+#stage .label{font-size:14px;font-weight:600;letter-spacing:2.5px;fill:#e7c99a}
+#stage .mono{font:18px Consolas,monospace;fill:#c0e3f7}
+#stage .key{font:16px Consolas,monospace;fill:#d3e5f4}
+#stage .cmd{font-size:20px;font-weight:500}
+[role=button]{cursor:pointer;outline:none}
+[role=button] .face{fill:url(#button);stroke:#4a6177;stroke-width:1.2}
+[role=button]:hover .face{fill:#264561;stroke:#80cada}
+[role=button]:active .face{fill:#385d77}
+[role=button][aria-pressed=true] .face{fill:url(#pressed);stroke:#bbfff3}
+#stage .level[aria-pressed=true] text{fill:#052031;font-weight:700}
+[role=button]:focus-visible .face{stroke:#fff7ba;stroke-width:3.5}
+#stage #meter{fill:#86faea;font:600 28px Consolas,monospace}
+#stage #paused{fill:#ffd494;font-weight:700;letter-spacing:3px;font-size:18px}
+.keycap{fill:#081625;stroke:#4d6578}
+.sep{stroke:#3a5062}
+</style>
+</head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="name explanation">
+<title id="name">Ripple Rail</title>
+<desc id="explanation">Twenty-five coupled pendulums hang over a mountain lake under the northern lights. Drag a glowing bob to send a wave along the rail. Press 1, 2 or 3 to choose damping, F to change the ends, Space to pause or resume, and R to reset.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1">
+  <stop stop-color="#050c20"/><stop offset=".28" stop-color="#0b1e42"/>
+  <stop offset=".6" stop-color="#17456c"/><stop offset=".82" stop-color="#4d87a1"/><stop offset="1" stop-color="#f6bba5"/>
+ </linearGradient>
+ <radialGradient id="horizon">
+  <stop stop-color="#ffd99e"/><stop offset=".4" stop-color="#ffb096" stop-opacity=".63"/><stop offset="1" stop-color="#be9bc3" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="lunarGlow">
+  <stop stop-color="#fff2c2" stop-opacity=".9"/><stop offset=".24" stop-color="#ffdeb6" stop-opacity=".48"/>
+  <stop offset=".48" stop-color="#ffd9c7" stop-opacity=".16"/><stop offset="1" stop-color="#ffd7bc" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="moon" x2=".35" y2="1">
+  <stop stop-color="#fffff3"/><stop offset=".55" stop-color="#fff6d5"/><stop offset="1" stop-color="#ffe3b7"/>
+ </linearGradient>
+ <linearGradient id="curtain" x2=".22" y2="1">
+  <stop stop-color="#2eb1fa" stop-opacity="0"/><stop offset=".54" stop-color="#2896e1" stop-opacity=".26"/>
+  <stop offset=".89" stop-color="#38ffcc" stop-opacity=".82"/><stop offset="1" stop-color="#39f6c5" stop-opacity=".07"/>
+ </linearGradient>
+ <linearGradient id="veil" x2="0" y2="1">
+  <stop stop-color="#0a78ff" stop-opacity="0"/><stop offset=".59" stop-color="#3b86ff" stop-opacity=".33"/>
+  <stop offset=".91" stop-color="#61efff" stop-opacity=".9"/><stop offset="1" stop-color="#76fffa" stop-opacity="0"/>
+ </linearGradient>
+ <filter id="soft" x="-10%" width="120%" y="-30%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="13"/></filter>
+ <filter id="light" x="-10%" width="120%" y="-20%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+ <linearGradient id="far" x2="0" y2="1">
+  <stop stop-color="#4b6992"/><stop offset=".7" stop-color="#7391ab"/><stop offset="1" stop-color="#c4b5bd"/>
+ </linearGradient>
+ <linearGradient id="peaks" x2="0" y2="1">
+  <stop stop-color="#162d52"/><stop offset=".5" stop-color="#285076"/><stop offset="1" stop-color="#648ca3"/>
+ </linearGradient>
+ <linearGradient id="forest" x2="0" y2="1">
+  <stop stop-color="#0c1f39"/><stop offset=".5" stop-color="#102e48"/><stop offset="1" stop-color="#255772"/>
+ </linearGradient>
+ <linearGradient id="water" x2="0" y2="1">
+  <stop stop-color="#417f99"/><stop offset=".055" stop-color="#235372"/><stop offset=".2" stop-color="#0c2c49"/>
+  <stop offset=".42" stop-color="#071a31"/><stop offset=".69" stop-color="#050f20"/><stop offset="1" stop-color="#040b19"/>
+ </linearGradient>
+ <radialGradient id="wake">
+  <stop stop-color="#ffe5bf"/><stop offset=".25" stop-color="#ffcdab" stop-opacity=".55"/>
+  <stop offset="1" stop-color="#ffae95" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="edge" x2="1" y2="0">
+  <stop stop-color="#040b19" stop-opacity=".64"/><stop offset=".16" stop-color="#040b19" stop-opacity="0"/>
+  <stop offset=".84" stop-color="#040b19" stop-opacity="0"/><stop offset="1" stop-color="#040b19" stop-opacity=".64"/>
+ </linearGradient>
+ <path id="spark" d="M0 -10 Q.8 -.8 7 0 Q.8 .8 0 10 Q-.8 .8 -7 0 Q-.8 -.8 0 -10"/>
+ <path id="diamond" d="M0 -5 3.4 0 0 5 -3.4 0Z"/>
+ <linearGradient id="brass" x2="0" y2="1">
+  <stop stop-color="#fff3c8"/><stop offset=".17" stop-color="#d4a672"/><stop offset=".4" stop-color="#a77145"/>
+  <stop offset=".54" stop-color="#724327"/><stop offset=".91" stop-color="#d6a064"/><stop offset="1" stop-color="#ffebad"/>
+ </linearGradient>
+ <linearGradient id="shaft">
+  <stop stop-color="#543527"/><stop offset=".24" stop-color="#dba163"/><stop offset=".4" stop-color="#fff1bf"/>
+  <stop offset=".62" stop-color="#d3a875"/><stop offset=".85" stop-color="#a0643e"/><stop offset="1" stop-color="#41291c"/>
+ </linearGradient>
+ <linearGradient id="iron" x2="0" y2="1">
+  <stop stop-color="#7f96af"/><stop offset=".14" stop-color="#344b68"/><stop offset=".46" stop-color="#142338"/><stop offset=".66" stop-color="#071222"/><stop offset="1" stop-color="#28425b"/>
+ </linearGradient>
+ <radialGradient id="pin" cx=".31" cy=".17" r=".83">
+  <stop stop-color="#fffae3"/><stop offset=".48" stop-color="#edc38a"/><stop offset=".9" stop-color="#b67d48"/><stop offset="1" stop-color="#7d492b"/>
+ </radialGradient>
+ <g id="bearing">
+  <circle r="10" fill="#091321" stroke="#14131a" stroke-width="2"/>
+  <circle r="9.4" fill="url(#brass)"/><circle r="7.2" fill="#0a1422"/><circle r="5" fill="url(#pin)"/>
+  <circle r="1.9" fill="#472e24"/><path d="M-2 3.7Q1 5 3.5 2.8" stroke="#fee9b7" fill="none"/>
+ </g>
+ <g id="endcap">
+  <rect x="-2" y="-12" width="13" height="24" rx="3.5" fill="url(#brass)" stroke="#130f17" stroke-width="1.5"/>
+  <path d="M13 -9V9M17 -9V9" stroke="url(#brass)" stroke-width="2.5"/>
+  <path d="M2 -9V8" stroke="#f8d499" opacity=".6"/>
+ </g>
+ <radialGradient id="halo">
+  <stop stop-color="#62f8f7" stop-opacity=".72"/><stop offset=".34" stop-color="#38f2f4" stop-opacity=".26"/>
+  <stop offset=".65" stop-color="#12c1ff" stop-opacity=".09"/><stop offset="1" stop-color="#0095ff" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="shade" cx=".38" cy=".31" r=".68">
+  <stop stop-color="#faffff" stop-opacity=".83"/><stop offset=".33" stop-color="#edffff" stop-opacity=".28"/>
+  <stop offset=".52" stop-color="#fff" stop-opacity="0"/><stop offset=".88" stop-color="#00123d" stop-opacity=".64"/>
+  <stop offset="1" stop-color="#00193e" stop-opacity=".23"/>
+ </radialGradient>
+ <linearGradient id="rim" x2=".32" y2="1">
+  <stop stop-color="#ffffff"/><stop offset=".32" stop-color="#fff" stop-opacity=".47"/><stop offset=".63" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/>
+ </linearGradient>
+ <g id="glass">
+  <circle r="17.4" fill="url(#shade)" stroke="url(#rim)" stroke-width="1.2"/>
+  <path d="M-13 2Q-12 14 0 15Q11 15 14 4Q8 11 -1 10Q-8 10 -13 2" fill="currentColor" opacity=".76"/>
+  <ellipse transform="translate(-6 -9) rotate(-33)" rx="5.5" ry="2.8" fill="#fff" opacity=".92"/>
+  <circle cx="-11" cy="-4" r="1.45" fill="#fff"/>
+  <path d="M5 -13Q11 -10 12 -6M-5 13Q-1 14.5 3 13" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
+ </g>
+ <linearGradient id="panelBG" x2="0" y2="1">
+  <stop stop-color="#13263e"/><stop offset="1" stop-color="#09172a"/>
+ </linearGradient>
+ <linearGradient id="button" x2="0" y2="1">
+  <stop stop-color="#243d56"/><stop offset="1" stop-color="#182b42"/>
+ </linearGradient>
+ <linearGradient id="pressed" x2="0" y2="1">
+  <stop stop-color="#a2fff1"/><stop offset="1" stop-color="#58dece"/>
+ </linearGradient>
+ <linearGradient id="speed"><stop stop-color="#bc81ff"/><stop offset=".5" stop-color="#4cf6eb"/><stop offset="1" stop-color="#ffac40"/></linearGradient>
+</defs>
+<clipPath id="frameBounds"><rect width="1600" height="900"/></clipPath>
+<g clip-path="url(#frameBounds)" id="scenery" pointer-events="none" aria-hidden="true">
+ <rect width="1600" height="900" fill="#040b19"/>
+ <rect width="1600" height="558" fill="url(#sky)"/>
+ <ellipse cx="1052" cy="516" rx="694" ry="192" fill="url(#horizon)"/>
+ <g id="aurora"></g>
+ <g id="stars"></g>
+ <g transform="translate(1052 327)">
+  <circle r="253" fill="url(#lunarGlow)"/><circle r="94" fill="url(#lunarGlow)"/>
+  <circle r="59" fill="url(#moon)"/>
+  <g id="maria" opacity=".26" fill="#e7bf8f"></g>
+ </g>
+ <g id="wisps"></g>
+ <g id="mountains"></g>
+ <rect y="555" width="1600" height="345" fill="url(#water)"/>
+ <ellipse cx="1052" cy="557" rx="268" ry="114" fill="url(#wake)"/>
+ <g id="lake"></g>
+ <g id="shore"></g>
+ <rect width="1600" height="780" fill="url(#edge)"/>
+ <g fill="#f2ce92" transform="translate(800 51)">
+  <g id="ornament">
+   <use href="#spark" transform="translate(176 0) scale(1.12)"/>
+   <path d="M192 0 292 -1 324 0 292 1Z"/>
+   <use href="#diamond" x="302"/>
+   <circle cx="338" r="1.7"/>
+  </g>
+  <use href="#ornament" transform="scale(-1 1)"/>
+  <text text-anchor="middle" x="3" y="11" style="font:33px Georgia,serif;letter-spacing:6px;fill:#ffedc9">RIPPLE RAIL</text>
+ </g>
+</g>
+<g id="reflections" pointer-events="none"></g>
+<g id="rods" pointer-events="none"></g>
+<g id="rail" aria-hidden="true" pointer-events="none">
+ <rect x="88" y="91" width="1424" height="18" rx="4" fill="url(#iron)" stroke="#030914" stroke-width="3"/>
+ <path d="M88 92H1512M88 108H1512" stroke="#d4a473" stroke-width="2"/>
+ <path d="M88 91H1512" stroke="#ffe7b2"/>
+ <path d="M88 104H1512" stroke="#39516b"/>
+ <use href="#endcap" x="90" y="100"/><use href="#endcap" transform="translate(1510 100) scale(-1 1)"/>
+ <g id="pivots"></g>
+</g>
+<g pointer-events="none">
+ <g id="lights"></g>
+ <g fill="none" stroke-linecap="round">
+  <path id="shadow" stroke="#021228" stroke-width="8" opacity=".58"/>
+  <path id="wave" stroke="#51ebeb" stroke-width="4.5"/>
+  <path id="core" stroke="#e2ffff" stroke-width="1.6"/>
+ </g>
+ <g id="bobs"></g>
+ <g id="selection" display="none" fill="none">
+  <circle r="25" stroke="#041525" stroke-width="5" opacity=".8"/>
+  <circle id="ring" r="25" stroke="#fff" stroke-width="2.5"/>
+  <path id="marks" stroke="#ffe5a0" stroke-width="3" d="M-34 0h6M28 0h6M0 -34v6M0 28v6"/>
+ </g>
+</g>
+<g id="panel" transform="translate(0 780)">
+ <rect x="89" y="1" width="1422" height="98" rx="19" fill="url(#panelBG)" stroke="#40546b" stroke-width="1.5"/>
+ <path d="M397 21v58M651 21v58M904 21v58" class="sep"/>
+ <text x="119" y="31" class="label">DAMPING</text>
+ <text x="365" y="32" class="mono" text-anchor="end" id="gValue">g = 0.25</text>
+ <g class="level" role="button" tabindex="0" aria-label="Damping level 1, zero" aria-pressed="false" data-key="1" transform="translate(118 43)">
+  <rect class="face" width="76" height="41" rx="9"/>
+  <text class="cmd" x="38" y="28" text-anchor="middle">1</text>
+ </g>
+ <g class="level" role="button" tabindex="0" aria-label="Damping level 2, 0.25" aria-pressed="true" data-key="2" transform="translate(204 43)">
+  <rect class="face" width="76" height="41" rx="9"/>
+  <text class="cmd" x="38" y="28" text-anchor="middle">2</text>
+ </g>
+ <g class="level" role="button" tabindex="0" aria-label="Damping level 3, 1.2" aria-pressed="false" data-key="3" transform="translate(290 43)">
+  <rect class="face" width="76" height="41" rx="9"/>
+  <text class="cmd" x="38" y="28" text-anchor="middle">3</text>
+ </g>
+ <text x="429" y="31" class="label">ENDS</text>
+ <g role="button" tabindex="0" aria-label="Ends fixed, press F for free" data-key="f" transform="translate(428 43)">
+  <rect class="face" width="192" height="41" rx="9"/>
+  <g transform="translate(28 20)" stroke="#88f8ec" stroke-width="2" stroke-linecap="round">
+   <path id="endIcon" d="M-10 -8V8M10 -8V8M-10 0H10"/><circle r="3.5" fill="#85f5e8"/>
+  </g>
+  <text id="endText" x="58" y="28" class="cmd">Fixed</text>
+  <rect class="keycap" x="151" y="7" width="29" height="27" rx="5"/>
+  <text class="key" x="165.5" y="26" text-anchor="middle">F</text>
+ </g>
+ <text x="683" y="31" class="label">ENERGY</text>
+ <text x="871" y="31" text-anchor="end" class="mono" style="font-size:16px">rad²/s²</text>
+ <text x="682" y="74" id="meter">E = 0.00</text>
+ <g id="hint" transform="translate(1017 0)" fill="none" stroke="#99e8ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+  <path d="M-9 31H-24l5 -5m-5 5 5 5M9 31H24l-5 -5m5 5 -5 5"/>
+  <path d="M-4 40V24a2.6 2.6 0 0 1 5.2 0v10c0 -3.5 5 -3.5 5 0v1c0 -3 5 -3 5 0v2c0 -3 5 -3 5 0v5q0 5 -4 10H-2L-11 41q-1 -5 3 -4l4 3Z" transform="translate(-2)"/>
+  <text y="79" stroke="none" text-anchor="middle" font-size="19">Drag a bob</text>
+ </g>
+ <g id="legend" transform="translate(1017 0)" text-anchor="middle" display="none">
+  <text class="label" y="31" style="font-size:13px;letter-spacing:1.3px">ω (rad/s)</text>
+  <rect x="-73" y="46" width="146" height="5" rx="2.5" fill="url(#speed)"/>
+  <path d="M0 43v11" stroke="#efffff" stroke-width="2"/>
+  <text class="key" y="75"><tspan x="-65">−2</tspan><tspan x="0">0</tspan><tspan x="65">+2</tspan></text>
+ </g>
+ <g id="paused" transform="translate(1017 57)" text-anchor="middle" display="none">
+  <text style="fill:inherit">PAUSED</text>
+ </g>
+ <g role="button" tabindex="0" aria-label="Pause, Space" data-key=" " transform="translate(1122 22)">
+  <rect class="face" width="199" height="56" rx="11"/>
+  <path id="pauseIcon" d="M18 19h6v18h-6zM29 19h6v18h-6z" fill="#98f9e9"/>
+  <text class="cmd" x="42" y="35" style="font-size:18px" id="pauseLabel">Pause</text>
+  <rect class="keycap" x="128" y="14.5" width="61" height="27" rx="5"/>
+  <text class="key" x="158.5" y="33" text-anchor="middle">Space</text>
+ </g>
+ <g role="button" tabindex="0" aria-label="Reset, R" data-key="r" transform="translate(1336 22)">
+  <rect class="face" width="146" height="56" rx="11"/>
+  <path transform="translate(27 28)" d="M-9 -2a9 9 0 1 1 .8 6M-9 -9v7h7" fill="none" stroke="#dceaf8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"/>
+  <text class="cmd" x="47" y="35">Reset</text>
+  <rect class="keycap" x="106" y="14.5" width="29" height="27" rx="5"/>
+  <text class="key" x="120.5" y="33" text-anchor="middle">R</text>
+ </g>
+</g>
+</svg>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+function add(parent, tag, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const key in attrs) el.setAttribute(key,attrs[key]);
+  parent.appendChild(el);
+  return el;
+}
+function path(parent,d,fill,opacity=1) {
+  return add(parent,'path',{d,fill,opacity});
+}
+function disc(parent,cx,cy,r,fill,opacity=1) {
+  return add(parent,'circle',{cx,cy,r,fill,opacity});
+}
+const fix = v => Math.round(v*100)/100;
+const {sin,cos,abs,PI} = Math;
+const stage=$('stage');
+let seed=185316;
+function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+
+// The curtains are combs of vertical rays. Their lower edges follow the same folds.
+function curtain(start,span,base,height,paint,alpha) {
+  const layer=add($('aurora'),'g',{opacity:alpha,filter:'url(#light)'});
+  const soft=add($('aurora'),'g',{opacity:alpha*.72,filter:'url(#soft)'});
+  let cloth='',last='';
+  for(let j=0;j<=span;j+=4){
+    const t=j/span, x=start+j, y=base(t), h=height(t);
+    const edge=fix(y),slope=fix(h*.24), top=fix(y-h);
+    const a=Math.pow(sin(t*PI),.7)*(.55+.25*sin(t*56)+.15*sin(t*79)+rnd()*.34);
+    path(layer,'M'+x+' '+edge+'l'+slope+' -'+fix(h)+'h'+(4+rnd()*7)+'L'+(x+4)+' '+fix(y+rnd()*6)+'Z','url(#'+paint+')',a);
+    cloth+='L'+x+' '+edge;
+    last='L'+(x+slope)+' '+top+last;
+  }
+  path(soft,'M'+cloth.slice(1)+last+'Z','url(#'+paint+')');
+}
+curtain(-250,1300,t=>302-75*sin(t*5)+61*sin(10*t)+12*sin(24*t),
+ t=>180+95*sin(t*7)+25*sin(t*39),'curtain',.64);
+curtain(-90,1000,t=>352-136*t+45*sin(8*t)+24*sin(17*t),
+ t=>148+83*cos(t*8),'veil',.36);
+curtain(1090,830,t=>364-150*t+25*sin(t*10)+12*sin(t*21),
+ t=>197-107*cos(t*9),'curtain',.57);
+for(let j=0;j<840;j++){
+  const x=rnd()*1600,y=rnd()*435,r=.33+Math.pow(rnd(),4)*1.23;
+  disc($('stars'),x,y,r,j%6?'#f3faff':'#fff0bb',(.26+.68*rnd())*Math.min(1,(440-y)/150)*(y<78?.45:1));
+}
+for(const [x,y,s] of [[206,169,.74],[375,325,.51],[663,165,.68],[879,251,.43],[1218,187,.56],[1407,258,.72],[85,264,.45],[513,236,.44],[787,319,.57],[969,203,.41],[1295,325,.34]]){
+ disc($('stars'),x,y,21*s,'url(#lunarGlow)',.45);
+ add($('stars'),'use',{href:'#spark',fill:'#fff4dc',transform:'translate('+x+' '+y+') scale('+s+')'});
+}
+for(let j=0;j<70;j++){
+ const a=rnd()*2*PI,r=Math.sqrt(rnd())*53;
+ disc($('maria'),r*cos(a),r*sin(a),.8+Math.pow(rnd(),2)*Math.min(11,58-r),'#d8a779',rnd()*.55);
+}
+for(let j=0;j<58;j++){
+ const x=rnd()*1690-65,y=380+rnd()*130,w=40+rnd()*305;
+ path($('wisps'),'M'+x+' '+y+'q'+w*.62+' -'+rnd()*9+' '+w+' -2q-'+w*.61+' '+rnd()*9+' -'+w+' 2','#fff1e1',.05+rnd()*.18);
+}
+function ridge(points,roughness){
+ const out=[points[0]];
+ function divide(x,y,u,v){
+   if(u-x<3){out.push([u,v]);return}
+   const m=(x+u)/2, h=(y+v)/2+roughness*(rnd()-.5)*Math.pow(u-x,.68);
+   divide(x,y,m,h);divide(m,h,u,v);
+ }
+ for(let j=1;j<points.length;j++)divide(...points[j-1],...points[j]);
+ return out;
+}
+function polygon(pts){
+ return 'M'+pts.map(p=>fix(p[0])+' '+fix(p[1])).join('L')+'Z';
+}
+const mountains=$('mountains');
+function mountain(profile,fill,texture,snow){
+ const points=ridge(profile,texture);
+ path(mountains,polygon(points.concat([[1600,556],[0,556]])),fill);
+ if(snow) {
+   for(let j=1;j<points.length-10;j+=3){
+     const end=j+2+Math.floor(rnd()*7);
+     const [x,y]=points[j], [u,v]=points[end];
+     if(y>snow || rnd()<.15)continue;
+     const h=(snow-y)*(.28+rnd()*.8);
+     const bright=x<920?y<v:y>v;
+     const drift=x<920?-h*.72:h*.75;
+     const facet=points.slice(j,end+1);
+     facet.push([u+drift*.3,v+h*.22],[u+drift,v+h],
+       [x+(u-x)*.5+drift*.33,y+h*.26],[x+drift*.73,y+h*.52]);
+     path(mountains,polygon(facet),bright?'#cce0f0':'#152650',bright?.07+rnd()*.19:rnd()*.23);
+   }
+ }
+}
+mountain([[0,411],[138,389],[323,430],[481,395],[560,436],[657,406],[721,432],[756,419],[820,459],[947,413],[1010,452],[1088,469],[1184,425],[1225,433],[1310,399],[1460,451],[1600,412]],'url(#far)',.87,462);
+mountain([[0,338],[77,364],[140,337],[189,380],[221,368],[267,390],[323,351],[385,413],[420,428],[464,417],[548,470],[642,452],[792,489],[857,479],[994,509],[1090,510],[1220,467],[1276,411],[1321,419],[1391,358],[1458,396],[1534,341],[1600,357]],'url(#peaks)',.96,460);
+mountain([[0,368],[145,435],[263,448],[342,477],[471,466],[579,500],[670,503],[780,528],[998,545],[1120,523],[1160,518],[1215,491],[1297,481],[1411,438],[1520,435],[1600,390]],'url(#forest)',.53);
+function pine(x,y,h,w){
+ 
+ const sides=[[],[]];
+ for(let k=1;k<12;k++){
+   const r=k/12,yy=y-h+r*h*.95;
+   for(let i=0;i<2;i++){
+     const b=w*(i?1:-1)*(.08+.92*r);
+     sides[i].push([x+b*(.6+rnd()*.62),yy+h*.06],[x+b*.3,yy]);
+   }
+ }
+ return polygon([[x,y-h],...sides[0],[x,y+h*.08],...sides[1].reverse()]);
+}
+function woods(parent,profile,fill,size,step,base){
+ const pts=ridge(profile,.28);
+ let trees='',j=0;
+ for(let x=pts[0][0];x<pts[pts.length-1][0];x+=step*(.65+rnd())){
+   while(j+1<pts.length-1 && pts[j+1][0]<x)j++;
+   const h=size*(.2+.86*rnd())*Math.min(1,(base-pts[j][1])/50+.07);
+   trees+=pine(x,pts[j][1]+.06*h,h,h*(.11+rnd()*.13));
+ }
+ path(parent,polygon([...pts,[pts[pts.length-1][0],base],[pts[0][0],base]])+trees,fill);
+}
+woods(mountains,[[0,406],[130,452],[256,476],[343,502],[442,516],[512,515],[603,532],[805,549],[995,553],[1154,542],[1234,523],[1311,515],[1440,470],[1600,429]],'#112d47',25,3.4,556);
+woods(mountains,[[0,445],[120,468],[175,492],[294,521],[443,532],[531,550],[811,555]],'#0c2138',40,5,556);
+woods(mountains,[[1080,555],[1182,543],[1260,541],[1392,506],[1480,502],[1600,462]],'#0c2138',40,5,556);
+const lake=$('lake');
+for(let i=0;i<1040;i++){
+ const d=Math.pow(rnd(),2),y=556+212*d,x=rnd()*1600,w=4+rnd()**3*(70+70*d);
+ path(lake,'M'+x+' '+y+'l'+w*.66+' -'+(1+d)+' '+w*.34+' '+(.6+d)+'Z',i%3?'#031633':'#99d9ff',(.08+rnd()*.24)*(1-d));
+}
+for(let i=0;i<175;i++){
+ const t=rnd(), y=556+129*t, x=1052+(rnd()-.5)*(49+t*189),w=3+rnd()*53;
+ add(lake,'ellipse',{cx:x,cy:y,rx:w,ry:.3+rnd()*(.7+t),fill:'#fff0c4',opacity:(1-t)**1.8*(.25+.67*rnd())});
+}
+woods($('shore'),[[0,459],[63,498],[124,513],[169,525],[222,551],[349,565]],'#07172b',84,9,565);
+woods($('shore'),[[1292,562],[1355,552],[1388,555],[1442,532],[1525,521],[1600,468]],'#07172b',80,8,562);
+woods($('shore'),[[0,514],[102,548],[157,571],[203,576]],'#050f21',100,12,576);
+woods($('shore'),[[1420,576],[1531,547],[1600,517]],'#050f21',104,14,576);
+for(const [x,w] of [[0,350],[1290,312],[0,208],[1420,180]]){
+ for(let j=0;j<32;j++){
+   const y=(w>300?563:575)+13*rnd();
+   add($('shore'),'ellipse',{cx:x+w*rnd(),cy:y,rx:4+rnd()*61,ry:rnd()*1.3,fill:'#051428',opacity:rnd()*.74});
+ }
+}
+
+// Signed angular velocity in rad/s, clipped at the ends of the colour scale.
+function tint(v){
+ const t=Math.min(1,abs(v)*.5), end=v>0?[255,172,64]:[188,129,255];
+ return 'rgb('+[76,246,235].map((c,i)=>Math.round(c+(end[i]-c)*t)).join(',')+')';
+}
+const palette=Array.from({length:513},(_,i)=>tint((i-256)/128));
+const n=25,L=520,point=i=>800+56*(i-12),vector=()=>new Float64Array(n);
+const angle=vector(),speed=vector(),X=vector(),Y=vector();
+const rods=[],bobs=[],lights=[],waterLights=[],colors=[],lastAngle=[],lastOpacity=[];
+for(let i=0;i<n;i++){
+ const x=point(i);
+ add($('pivots'),'use',{href:'#bearing',x,y:100});
+ const rod=add($('rods'),'g',{});
+ add(rod,'path',{d:'M0 0V510',stroke:'#020d21','stroke-width':3.7,opacity:.7});
+ add(rod,'path',{d:'M0 0V508',stroke:'#cbe9f3','stroke-width':1.65});
+ add(rod,'path',{d:'M0 6V26M0 486V504',stroke:'#0a1222','stroke-width':6});
+ for(const y of [8,486]){
+  add(rod,'rect',{x:-2.6,y,width:5.2,height:16,rx:1.8,fill:'url(#shaft)'});
+  add(rod,'path',{d:'M-3 '+(y+3)+'h6m-6 9h6',stroke:'#ffe5a7',opacity:.75});
+ }
+ add(rod,'rect',{x:-6,y:498,width:12,height:6,rx:2,stroke:'#08223a',fill:'url(#shaft)'});
+ rods.push(rod);
+ const shine=add($('lights'),'g',{});
+ disc(shine,0,0,56,'url(#halo)');
+ 
+ lights.push(shine);
+ const orb=add($('bobs'),'g',{'data-index':i});
+ disc(orb,0,0,19,'#001425',.91);
+ disc(orb,0,0,18,'currentColor');
+ add(orb,'use',{href:'#glass'});
+ bobs.push(orb);
+ const reflection=add($('reflections'),'g',{});
+ add(reflection,'ellipse',{cy:27,rx:33,ry:68,fill:'url(#halo)',opacity:.4});
+ for(let k=0;k<2;k++){
+   let d='';
+   for(let j=0;j<16;j++){
+    const u=rnd()**1.45,v=u*106,kx=(rnd()-.5)*(16+23*u),w=2+rnd()*14*(1-.5*u);
+    d+='M'+fix(kx-w)+' '+fix(v)+'l'+fix(w*1.12)+' -1 '+fix(w*.88)+' 1 -'+fix(w)+' '+fix(1.8*(1-u))+'Z';
+   }
+   path(reflection,d,'currentColor',[.16,.34][k]);
+ }
+ waterLights.push(reflection);
+}
+
+let fixed=true,level=2,paused=false,held=-1,target=0,activeId=null,touched=false;
+const damping=[0,0,.25,1.2], dt=1/480;
+const a0=vector(),a1=vector(),a2=vector(),a3=vector(),tempAngle=vector(),tempSpeed=vector();
+function acceleration(q,v,out){
+ const g=damping[level];
+ for(let i=0;i<n;i++){
+  const z=q[i],end=fixed?0:z;
+  out[i]=i===held?0:-4*sin(z)+60*((q[i-1]??end)-2*z+(q[i+1]??end))-g*v[i];
+ }
+}
+function pin(){
+ if(held>=0){angle[held]=target;speed[held]=0}
+}
+// Classical RK4 on the complete coupled system. The middle stages must
+// use the same time sample of every neighbour, including the pinned one.
+function step(){
+ pin();
+ const h=dt*.5;
+ acceleration(angle,speed,a0);
+ for(let i=0;i<n;i++){
+  tempAngle[i]=angle[i]+h*speed[i];
+  tempSpeed[i]=speed[i]+h*a0[i];
+ }
+ acceleration(tempAngle,tempSpeed,a1);
+ for(let i=0;i<n;i++){
+  tempAngle[i]=angle[i]+h*tempSpeed[i];
+  tempSpeed[i]=speed[i]+h*a1[i];
+ }
+ acceleration(tempAngle,tempSpeed,a2);
+ for(let i=0;i<n;i++){
+  tempAngle[i]=angle[i]+dt*tempSpeed[i];
+  tempSpeed[i]=speed[i]+dt*a2[i];
+ }
+ acceleration(tempAngle,tempSpeed,a3);
+ for(let i=0;i<n;i++){
+  angle[i]+=dt*speed[i]+dt*dt/6*(a0[i]+a1[i]+a2[i]);
+  speed[i]+=dt/6*(a0[i]+2*a1[i]+2*a2[i]+a3[i]);
+ }
+}
+function energy(){
+ let e=fixed?30*(angle[0]**2+angle[n-1]**2):0;
+ for(let i=0;i<n;i++){
+   e+=.5*speed[i]**2+4*(1-cos(angle[i]));
+   if(i)e+=30*(angle[i]-angle[i-1])**2;
+ }
+ return e;
+}
+let previous=performance.now(),bank=0,moving=false;
+function advance(now){
+ const elapsed=Math.min(.1,Math.max(0,(now-previous)/1000));
+ previous=now;
+ if(paused || !moving)return;
+ bank+=elapsed;
+ while(bank+1e-12>=dt){step();bank-=dt}
+}
+
+let pointer=null,hover=-1,wasHeld=-1;
+function nearest(p){
+ if(!p)return -1;
+ let iNear=-1,best=900;
+ for(let i=0;i<n;i++){
+  const d=(p.x-X[i])**2+(p.y-Y[i])**2;
+  if(d<=best){best=d;iNear=i}
+ }
+ return iNear;
+}
+const translate=(x,y)=>'translate('+x+' '+y+')';
+function highlight(){
+ const next=held>=0?held:nearest(pointer);
+ if(hover===next&&held===wasHeld){
+   if(hover>=0)$('selection').setAttribute('transform',translate(X[hover],Y[hover]));
+   return;
+ }
+ hover=next;wasHeld=held;
+ const selection=$('selection');
+ stage.style.cursor=held>=0?'grabbing':hover>=0?'grab':'';
+ selection.setAttribute('display',hover>=0?'inline':'none');
+ if(hover<0)return;
+ selection.setAttribute('transform',translate(X[hover],Y[hover]));
+ $('ring').setAttribute('stroke',held>=0?'#ffd786':'#fff');
+ $('marks').setAttribute('display',held>=0?'inline':'none');
+}
+// Interpolating cubic segments with shared tangents, even when the row folds.
+function ribbon(){
+ let d='M'+X[0]+' '+Y[0];
+ for(let i=0;i<n-1;i++){
+  const j=i+1,a=Math.max(0,i-1),b=Math.min(n-1,j+1);
+  d+='C'+fix(X[i]+(X[j]-X[a])/6)+' '+fix(Y[i]+(Y[j]-Y[a])/6)+' '+
+   fix(X[j]-(X[b]-X[i])/6)+' '+fix(Y[j]-(Y[b]-Y[i])/6)+' '+X[j]+' '+Y[j];
+ }
+ for(const id of ['shadow','wave','core'])$(id).setAttribute('d',d);
+}
+function paint(){
+ for(let i=0;i<n;i++){
+  const x=X[i]=point(i)+L*sin(angle[i]),y=Y[i]=100+L*cos(angle[i]);
+  const color=palette[Math.max(0,Math.min(512,256+Math.round(speed[i]*128)))];
+  const bob=bobs[i],light=lights[i],reflection=waterLights[i];
+  if(colors[i]!==color){
+   bob.setAttribute('color',color);
+   reflection.setAttribute('color',color);
+   colors[i]=color;
+  }
+  if(lastAngle[i]===angle[i])continue;
+  lastAngle[i]=angle[i];
+  const position=translate(x,y);
+  rods[i].setAttribute('transform',translate(point(i),100)+' rotate('+(-angle[i]*180/PI)+')');
+  bob.setAttribute('transform',position);
+  light.setAttribute('transform',position);
+  reflection.setAttribute('transform',translate(x,646+(620-y)*.35));
+  const opacity=fix(Math.max(0,1-(620-y)/125));
+  if(lastOpacity[i]!==opacity){
+   reflection.setAttribute('opacity',opacity);
+   lastOpacity[i]=opacity;
+  }
+ }
+ ribbon();
+ highlight();
+ const text='E = '+energy().toFixed(2);
+ if($('meter').textContent!==text)$('meter').textContent=text;
+}
+const buttons=Array.from(document.querySelectorAll('[data-key]'));
+const control=key=>buttons.find(b=>b.dataset.key===key);
+function updateHUD(){
+ for(const button of buttons.slice(0,3))button.setAttribute('aria-pressed',+button.dataset.key===level);
+ $('gValue').textContent='g = '+['','0.0','0.25','1.2'][level];
+ $('endText').textContent=fixed?'Fixed':'Free';
+ $('endIcon').setAttribute('d',fixed?'M-10 -8V8M10 -8V8M-10 0H10':'M-12 0H12M-8 -4L-12 0 -8 4M8 -4L12 0 8 4');
+ control('f').setAttribute('aria-label',fixed?'Ends fixed, press F for free':'Ends free, press F for fixed');
+ $('pauseIcon').setAttribute('d',paused?'M20 17L36 28 20 39Z':'M18 19h6v18h-6zM29 19h6v18h-6z');
+ $('pauseLabel').textContent=paused?'Resume':'Pause';
+ control(' ').setAttribute('aria-label',paused?'Resume, Space':'Pause, Space');
+ $('hint').setAttribute('display',!touched?'inline':'none');
+ $('paused').setAttribute('display',paused?'inline':'none');
+ $('legend').setAttribute('display',touched&&!paused?'inline':'none');
+}
+function unpin(){
+ const id=activeId;
+ held=-1;activeId=null;
+ if(id!==null&&stage.hasPointerCapture(id))stage.releasePointerCapture(id);
+}
+function action(key){
+ advance(performance.now());
+ touched=true;
+ switch(key){
+  case '1':case '2':case '3':level=+key;break;
+  case 'f':fixed=!fixed;break;
+  case ' ':paused=!paused;break;
+  case 'r':unpin();angle.fill(0);speed.fill(0);bank=0;moving=false;break;
+ }
+ updateHUD();
+ paint();
+}
+for(const button of buttons)button.addEventListener('click',()=>action(button.dataset.key));
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const k=e.key==='Enter'?document.activeElement?.dataset?.key:e.key.toLowerCase();
+ if(!control(k))return;
+ e.preventDefault();
+ if(!e.repeat)action(k);
+});
+function coords(e){
+ return new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM().inverse());
+}
+function setTarget(p){
+ const max=80*PI/180;
+ target=Math.max(-max,Math.min(max,Math.atan2(p.x-point(held),p.y-100)));
+ pin();moving=true;
+}
+stage.addEventListener('pointerdown',e=>{
+ if(held>=0||e.button!==0||e.target.closest('[data-key]'))return;
+ pointer=coords(e);
+ const i=nearest(pointer);
+ if(i<0)return;
+ e.preventDefault();
+ advance(performance.now());
+ held=i;activeId=e.pointerId;stage.setPointerCapture(activeId);
+ $('bobs').appendChild(bobs[i]);
+ touched=true;
+ setTarget(pointer);
+ updateHUD();paint();
+});
+stage.addEventListener('pointermove',e=>{
+ if(activeId!==null && activeId!==e.pointerId)return;
+ pointer=coords(e);
+ if(held<0){highlight();return}
+ advance(performance.now());
+ setTarget(pointer);paint();
+});
+function release(e){
+ if(held<0||e&&e.pointerId!==activeId)return;
+ advance(performance.now());
+ if(e?.type==='pointerup'){
+  pointer=coords(e);setTarget(pointer);
+ }
+ if(e?.pointerType!=='mouse')pointer=null;
+ unpin();paint();
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(type,release);
+stage.addEventListener('pointerleave',()=>{if(held<0){pointer=null;highlight()}});
+window.addEventListener('blur',()=>{pointer=null;release();highlight()});
+function frame(){
+ advance(performance.now());
+ if(moving&&!paused)paint();
+ requestAnimationFrame(frame);
+}
+paint();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
