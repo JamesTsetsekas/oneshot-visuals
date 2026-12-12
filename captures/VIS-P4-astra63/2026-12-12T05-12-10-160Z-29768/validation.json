@@ -1,0 +1,41 @@
+{
+  "runId": "VIS-P4-astra63",
+  "capturedAt": "2026-12-12T05:12:10.162Z",
+  "playwrightVersion": "1.65.0",
+  "browserVersion": "158.0.8127.18",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "deviceScaleFactor": 1,
+  "status": "captured",
+  "sourceHash": "374465375664ff65154fe7b187aa3725caace11ba884a9006af7e37fc32ca7e9",
+  "bytes": 33158,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "networkAttempts": [],
+  "svgPresent": true,
+  "poster": "captures/VIS-P4-astra63/2026-12-12T05-12-10-160Z-29768/poster.png",
+  "clip": "captures/VIS-P4-astra63/2026-12-12T05-12-10-160Z-29768/clip.webm",
+  "frames": [
+    {
+      "time": 0,
+      "path": "captures/VIS-P4-astra63/2026-12-12T05-12-10-160Z-29768/frame-0.png"
+    },
+    {
+      "time": 3,
+      "path": "captures/VIS-P4-astra63/2026-12-12T05-12-10-160Z-29768/frame-3.png"
+    },
+    {
+      "time": 6,
+      "path": "captures/VIS-P4-astra63/2026-12-12T05-12-10-160Z-29768/frame-6.png"
+    },
+    {
+      "time": 9,
+      "path": "captures/VIS-P4-astra63/2026-12-12T05-12-10-160Z-29768/frame-9.png"
+    }
+  ],
+  "errors": [],
+  "captureElapsedSeconds": 17.037,
+  "clipMode": "sampled-frames-then-realtime-loop"
+}

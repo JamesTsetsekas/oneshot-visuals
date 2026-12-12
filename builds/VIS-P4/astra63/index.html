@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Ferry</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#07152c}
+svg{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description">
+<title id="title">The Last Ferry</title>
+<desc id="description">Under a slender moon and a turning lighthouse beam, a steam ferry arrives at a stone pier. A traveller in a golden coat steps ashore with a small suitcase and looks back as the harbour lamp shines.</desc>
+<defs id="defs">
+<clipPath id="bay"><path d="M0 640H1000V900H0Z"/></clipPath>
+<clipPath id="opening"><rect id="threshold" x="600" y="405" width="1100" height="220"/></clipPath>
+<clipPath id="rock"><path d="M0 337L96 347 125 356 166 372 209 378 255 377 292 383 315 394 355 398 370 411 414 417 429 425 0 426Z"/></clipPath>
+<path id="spark" d="M0-10Q.7-.9 7 0Q.7.9 0 10Q-.7.9-7 0Q-.7-.9 0-10" fill="#ffeed7"/>
+<path id="pine" d="M0 0L-1-10-17-7-10-14-14-13-6-22-12-19-5-30-9-26-4-39-6-37 0-55 4-41 3-42 7-31 4-33 11-22 6-24 14-15 9-16 16-8 1-11 1 0Z"/>
+<g id="buoy">
+<circle r="21" fill="#0d2439"/><circle r="16" fill="none" stroke="#f8ddb0" stroke-width="8"/>
+<circle r="16" fill="none" stroke="#d44f32" stroke-width="8.5" stroke-dasharray="11 14.133" transform="rotate(-20)"/>
+<circle r="11" fill="#183649" stroke="#07182d" stroke-width="2"/>
+</g>
+<g id="bollard">
+<path d="M-27 0V-5L-15-10-13-28C-29-29-26-40-18-41H19C28-39 27-30 14-28L16-10 27-6V0Z" fill="#0a1929"/>
+<path d="M-22-36Q-22-41 14-39L-10-35-12-29ZM-12-26H-7L-9-10-15-8Z" fill="#698098"/>
+<path d="M-17-15L16-18M-16-11L17-14" stroke="#947563" stroke-width="3"/>
+</g>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<ellipse cx="755" cy="406" rx="945" ry="248" fill="url(#sun)"/>
+<g id="stars"></g>
+<g transform="translate(1134 133)">
+<circle r="119" fill="url(#moonGlow)"/>
+<path d="M-11-31A33 33 0 1 0 32 8A30 30 0 0 1-11-31" fill="#fff2d3"/>
+</g>
+<g id="clouds"></g>
+<g id="ranges"></g>
+<rect y="420" width="1600" height="480" fill="url(#sea)"/>
+<ellipse cx="714" cy="420" rx="790" ry="339" fill="url(#pathlight)"/>
+<g id="town" opacity=".86"></g>
+<g id="cape">
+<path d="M0 337L96 347 125 356 166 372 209 378 255 377 292 383 315 394 355 398 370 411 414 417 429 425 0 426Z" fill="#18263e"/>
+<g id="forest"></g>
+<g clip-path="url(#rock)" id="facets"></g>
+<path d="M0 421L112 419 153 414 215 421 287 417 296 413 332 420 416 420 446 426 337 428 352 432 205 431 129 435 3 431Z" fill="#101f36"/>
+<g fill="#222741" stroke-linejoin="round">
+<path d="M170 374V353H226L238 362V379Z"/>
+<path d="M179 349H226L239 362H168Z" fill="#512f42"/>
+<path d="M210 362L225 349 239 362V379H210Z" fill="#c58267"/>
+<path d="M206 351V341H212V352"/>
+<path d="M226 349L240 362" stroke="#ffbd83" stroke-width="2"/>
+<path fill="#ffca79" d="M177 365H183V372H177ZM190 365H196V372H190ZM222 362H228V369H222Z"/>
+</g>
+<path d="M238 380L249 341H272L280 384Z" fill="#7d7081"/>
+<path d="M255 341H271L279 382H254Z" fill="#ebbea2"/>
+<path d="M267 343H272L280 384 275 383Z" fill="#ffdc9c"/>
+<path d="M246 350H273L275 360H243Z" fill="#a94d48"/>
+<path d="M242 337H278L270 345H248ZM247 332V322H273V337H247ZM242 322L260 312 278 322Z" fill="#171e34"/>
+<path d="M260 307V316M241 337V331H279V337M251 377V368H256V377M261 349V345" stroke="#21203a" stroke-width="2" fill="none"/>
+<path d="M250 324H270V336H250Z" fill="#f89b5c"/>
+<path d="M254 324V336M266 324V336" stroke="#603548" stroke-width="2"/>
+<path d="M238 337H282" stroke="#121c33" stroke-width="3"/>
+</g>
+<g transform="translate(260 330)">
+<g id="beam" opacity=".88">
+</g>
+<circle r="45" fill="url(#gold)"/><circle r="4" fill="#fffbd2"/>
+<g id="flare"><circle r="153" fill="url(#gold)"/><circle r="56" fill="url(#gold)"/><ellipse rx="174" ry="6" fill="url(#flash)"/><use href="#spark" transform="scale(4)"/></g>
+</g>
+<g id="waves"></g>
+<g id="lightpath"></g>
+<g clip-path="url(#bay)">
+<g id="mirror"></g>
+<g id="wake"></g>
+</g>
+
+<g id="pier">
+<path d="M1000 610H1600V900H1000Z" fill="url(#pierFace)"/>
+<g id="stones"></g>
+<path d="M1000 638H1600V656L1000 647Z" fill="#050f21" opacity=".83"/>
+<path d="M1000 644V900" stroke="#8197a3" stroke-width="4" opacity=".56"/>
+<g id="timbers"></g>
+<path d="M1000 840H1600V900H1000Z" fill="url(#bottom)"/>
+<use href="#bollard" x="1298" y="610"/>
+<use href="#bollard" x="1533" y="610"/>
+<g id="rope"></g>
+<g id="ladder" fill="none" stroke-linejoin="round">
+<path d="M1372 900V626Q1372 597 1392 609M1438 900V626Q1438 597 1458 609" stroke="#050f21" stroke-width="14"/>
+<path d="M1366 899V626Q1366 602 1383 607M1432 900V626Q1432 602 1449 607" stroke="#526279" stroke-width="5"/>
+<path d="M1364 661H1435M1364 712H1435M1364 763H1435M1364 814H1435M1364 865H1435" stroke="#060f1d" stroke-width="11"/>
+<path d="M1363 657H1435M1363 708H1435M1363 759H1435M1363 810H1435M1363 861H1435" stroke="#617188" stroke-width="3"/>
+</g>
+<g id="pool">
+<ellipse cx="1180" cy="610" rx="299" ry="211" fill="url(#gold)" opacity=".65"/>
+<path d="M1157 444L900 610H1460L1202 444Z" fill="url(#down)" opacity=".36"/>
+<path d="M1000 614H1510" stroke="url(#hotEdge)" stroke-width="8"/>
+</g>
+</g>
+<g transform="translate(1180 440)">
+<circle id="aura" r="230" fill="url(#gold)"/>
+<g fill="#101b2c">
+<path d="M-19 170V164L-12 161-10 130-6 126-4 40-12 34-15 27H15L12 34 4 40 6 126 10 130 12 161 19 164V170Z"/>
+<path d="M-23-21L-20-27Q-9-28-4-41H4Q8-30 20-27L23-21ZM-25-21H25V-16H-25ZM-18 23H18V28H-18Z"/>
+<circle cy="-43" r="4"/>
+<path d="M-22-17L-16 23H16L22-17Z" fill="#314059" stroke="#0e192c" stroke-width="4"/>
+<path d="M-19-14L-13 20H-6L-11-14Z" fill="#8998ab"/>
+<path d="M-19-24L-7-29-3-37-4-26Z M-9 32L-4 38-3 120-2 37Z M-9 135H-6L-8 158H-10Z" fill="#74839c"/>
+</g>
+<g id="lamp">
+<circle r="118" fill="url(#gold)"/>
+<circle r="64" fill="url(#gold)"/>
+<path d="M-20-16L-14 22H14L20-16Z" fill="url(#litGlass)"/>
+<ellipse rx="7" ry="15" cy="3" fill="#fffdeb"/>
+<path d="M-14 29H13M-8 34H8M-21-20H21M-6 42L-7 122M-10 134V156" stroke="#ffc475" stroke-width="2"/>
+</g>
+<path d="M-11-17L-8 23M11-17L8 23" stroke="#382836" stroke-width="2.5"/>
+<path d="M-8 126H8M-12 132H12M-7 44H7" stroke="#0d1929" stroke-width="5"/>
+</g>
+<g id="boat">
+<g id="plume"></g>
+<g stroke="#142938" fill="none">
+<path d="M-241 608V554H-152M149 554H247V608" stroke-width="5"/>
+<path d="M-226 608V554M-202 608V554M-178 608V554M-241 578H-131M180 608V554M202 608V554M226 608V554M149 578H247" stroke-width="2.5"/>
+<path d="M-240 551H-171M150 551H247" stroke="#ffdfb0" stroke-width="2"/>
+<path d="M-241 554V476M-247 476H-235" stroke-width="4"/>
+<path d="M-239 484Q-221 476-178 425M-177 424L75 289 174 425M75 309L-178 426M76 315L175 425" stroke-width="1.6"/>
+</g>
+<path id="flag" d="M-239 481Q-221 488-205 478L-209 502Q-224 510-239 503Z" fill="#bd4137"/>
+<path id="flagStripe" d="M-239 489Q-221 497-206 486L-207 492Q-221 503-239 495Z" fill="#f6d095"/>
+<g fill="#102637">
+<path d="M71 365L74 282H78L80 365ZM47 311H103V315H47ZM57 325H93V328H57Z"/>
+<path d="M73 283V271H79V283Z" fill="#f8d68b"/>
+<circle cx="76" cy="275" r="14" fill="url(#gold)"/>
+<path d="M-129 428V391H-121V428M-133 395V387H-117V395M-88 424V383Q-88 368-106 369V390H-100V424"/>
+</g>
+<g transform="translate(-20 0)">
+<path d="M-29 426L-23 319H23L29 426Z" fill="url(#stack)" stroke="#132337" stroke-width="4"/>
+<path d="M-26 318H26V339H-26ZM-25 381H25L27 395H-27ZM-29 407H29V424H-29Z" fill="#102535"/>
+<path d="M-25 363H25V379H-25Z" fill="#ffe4b8"/>
+<path d="M-22 341L-24 405H-14L-12 341Z" fill="#182036" opacity=".38"/>
+<path d="M-27 317H27M-25 338H25M-28 398H28" stroke="#091628" stroke-width="5"/>
+<path d="M-21 320H20" stroke="#738390" stroke-width="2"/>
+<path d="M0 317V301L-8 300V295H8V300H3V317Z" fill="#473131"/>
+<path d="M-4 306L15 301V314L-4 310Z" fill="#e2a650" stroke="#392232" stroke-width="2"/>
+</g>
+<g fill="#12283a">
+<path d="M26 425L21 367H150L140 425Z" fill="url(#enamel)" stroke="#132135" stroke-width="4"/>
+<path d="M17 357H157L153 370H18Z"/>
+<path d="M19 357H155" stroke="#ffdb9d" stroke-width="3"/>
+<path d="M29 375H141L136 407H32Z"/>
+<path d="M35 379H55V402H37ZM61 379H80V402H61ZM86 379H107V402H86ZM113 379H135L132 402H113Z" fill="url(#glass)"/>
+<path d="M62 353H93V358H62ZM110 351H134V358H110Z"/>
+<circle cx="123" cy="352" r="5" fill="#ff8550"/><circle cx="123" cy="352" r="23" fill="url(#gold)"/>
+<path d="M-173 424V403H-50V424M-150 403V424M-122 403V424M-84 403V424M-62 403V424" stroke="#18283a" fill="none" stroke-width="3"/>
+<path d="M-183 425H174V435H-183Z"/>
+</g>
+<path d="M-169 431H162L171 610H-177Z" fill="url(#enamel)" stroke="#132537" stroke-width="4"/>
+<path d="M-170 432H165L167 460-170 449Z" fill="#4f4851" opacity=".53"/>
+<path d="M-176 541H168L171 608H-178Z" fill="url(#bluePaint)"/>
+<path d="M-172 533H166M-173 541H166" stroke="#a54c33" stroke-width="3"/>
+<g id="cabin"></g>
+<g fill="none" stroke="#75868b" stroke-width="2" opacity=".6">
+<path d="M-43 552H87V599H-43ZM-39 555H83V596H-39Z"/>
+</g>
+<g fill="#e6af67"><circle cx="-35" cy="560" r="1.8"/><circle cx="-35" cy="591" r="1.8"/><circle cx="79" cy="560" r="1.8"/><circle cx="79" cy="591" r="1.8"/></g>
+<path d="M-169 441H160" stroke="#846351" stroke-width="2"/>
+<path d="M-162 450L-168 598M155 450L162 598" stroke="#132638" stroke-width="5"/>
+<path d="M-160 450L-166 596M157 450L164 597" stroke="#ebbc72" stroke-width="1.8"/>
+<path d="M-184 418H175L184 425V432H-189V425Z" fill="#10293b"/>
+<path d="M-184 419H176" stroke="#ffe3ad" stroke-width="3"/>
+<path d="M-176 435H168" stroke="#dc925a" stroke-width="3"/>
+<use href="#buoy" x="-208" y="571"/>
+<use href="#buoy" x="128" y="570"/>
+<path d="M-144 610V453Q-144 441-131 441H-69Q-56 441-56 453V610Z" fill="#102433" stroke="#e3c394" stroke-width="4"/>
+<path d="M-138 610V457Q-138 447-128 447H-72Q-62 447-62 457V610Z" fill="url(#hall)"/>
+<path d="M-137 610V455H-131V607M-69 608V453H-62V608" fill="#6d3d32"/>
+<clipPath id="pocket"><rect x="-141" y="442" width="83" height="168"/></clipPath>
+<g clip-path="url(#pocket)"><g id="door">
+<rect x="-139" y="445" width="78" height="165" rx="6" fill="url(#bluePaint)" stroke="#142434" stroke-width="4"/>
+<rect x="-127" y="459" width="54" height="63" rx="10" fill="url(#glass)" stroke="#0c2132" stroke-width="6"/>
+<path d="M-100 459V523M-126 474H-74" stroke="#382938" stroke-width="3"/>
+<rect x="-128" y="551" width="56" height="49" fill="#132f40" stroke="#477077" stroke-width="2"/>
+<path d="M-81 537H-70" stroke="#edbc69" stroke-width="5" stroke-linecap="round"/>
+</g>
+</g>
+<path d="M-145 607V453Q-145 440-132 440H-68Q-55 440-55 453V607" fill="none" stroke="#2c373f" stroke-width="5"/>
+<g id="fenders">
+<path d="M-230 582L-210 613M-178 573L-188 610M197 555L185 610M222 555L215 611" fill="none" stroke="#a99071" stroke-width="2"/>
+<g id="tire" transform="translate(197 619) rotate(15)">
+<ellipse rx="14" ry="18" stroke="#061221" fill="none" stroke-width="8"/>
+<path d="M-13 7Q-18-17 0-18Q8-19 13-7" stroke="#475067" fill="none" stroke-width="2.6"/>
+</g></g>
+<path d="M-260 610H260Q254 635 231 646H-231Q-254 635-260 610Z" fill="#09192b"/>
+<path d="M-249 633H249L236 642H-236Z" fill="#b34731"/>
+<path d="M-257 617H257" stroke="#336272" stroke-width="5"/>
+<path d="M-260 609H260" stroke="#f3cf94" stroke-width="4"/>
+<g id="ports"></g>
+<use href="#tire"/><use href="#tire" transform="translate(-394 0)"/>
+<g id="ramp" transform="translate(260 610)">
+<path d="M0 0H140L137 9H0Z" fill="#233448" stroke="#071b30" stroke-width="2"/>
+<path d="M0 0H140" stroke="#f1d9ac" stroke-width="3"/>
+<path d="M7 4H135" stroke="#729097" stroke-dasharray="7 5" stroke-width="3"/>
+<path id="rampLight" d="M0 0H140V7H0Z" fill="url(#brass)"/>
+<circle r="7" fill="#0a2033"/><circle r="3" fill="#bb965f"/>
+</g>
+</g>
+<g id="foam"></g>
+<g id="walk" clip-path="url(#opening)">
+<g id="traveller"></g>
+</g>
+<g id="waterEdge" clip-path="url(#bay)"></g>
+<rect width="1600" height="900" fill="url(#edgeShade)" pointer-events="none"/>
+</svg>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),tau=2*Math.PI,{sin,cos,sqrt,abs,pow}=Math;
+let seed=73280;
+function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const range=(lo,hi)=>lo+random()*(hi-lo),pick=a=>a[Math.floor(random()*a.length)],round=n=>+n.toFixed(2);
+// Leave steady geometry untouched while the ferry is moored.
+function attr(el,n,v){
+ const value=String(v);
+ if(el.getAttribute(n)!==value)el.setAttribute(n,value);
+}
+const tr=(el,v)=>attr(el,'transform',v),alpha=(el,v)=>attr(el,'opacity',Math.round(v*1000)/1000);
+const place=(x,y)=>'translate('+x+' '+y+')',scale=(x,y=x)=>'scale('+x+' '+y+')';
+const path=(d,f,o=1)=>`<path d="${d}" fill="${f}" opacity="${o}"/>`;
+const rect=(x,y,w,h,f,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" opacity="${o}"/>`;
+const dot=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function gradient(id,stops,dir='v'){
+ const tag=dir==='r'?'radialGradient':'linearGradient';
+ return '<'+tag+' id="'+id+'" '+(dir==='v'?'x2="0" y2="100%"':'')+'>'+stops.split(' ').map(s=>{let [pos,c,a=1]=s.split(':');return `<stop offset="${pos}%" stop-color="#${c}" stop-opacity="${a}"/>`}).join('')+'</'+tag+'>';
+}
+$('defs').insertAdjacentHTML('beforeend',[
+ ['sky','0:081632 15:172e58 25:344f7b 34:856991 41:ef8c84 47:ffbf87 100:e6947f'],
+ ['edgeShade','0:07152c:0 61:07152c:0 100:07152c:.23','r'],
+ ['sun','0:ffe6a0 34:ffb875:.68 69:fd8b72:.24 100:e27080:0','r'],
+ ['moonGlow','0:fff6ce:.31 35:ffecc3:.1 100:e4d1ee:0','r'],
+ ['sea','0:b57885 8:826482 19:51557d 37:334873 46:214369 68:143456 100:07182f'],
+ ['pathlight','0:ffcb8a:.94 35:ed8c7c:.65 74:bb7584:.28 100:cb7d89:0','r'],
+ ['gold','0:ffefab:.98 10:ffd27a:.86 30:ffac49:.42 61:ff863d:.14 100:ff863d:0','r'],
+ ['flash','0:fffef0 100:ffe798:0','r'],
+ ['beamFade','0:fffcc0:.93 25:fff3ae:.57 80:ffecbc:.2 100:fff4ce:0','h'],
+ ['pierFace','0:273954 26:15243c 100:07152c'],
+ ['bottom','0:07152c:0 100:07152c'],
+ ['down','0:ffb44b:.47 100:fda346:0'],
+ ['hotEdge','0:fca04a:.68 32:fff197 100:f47825:0','h'],
+ ['litGlass','0:fffef3 41:ffffcc 100:ffb136','r'],
+ ['stack','0:913038 52:cb4431 90:f68646 100:ac3c2c','h'],
+ ['enamel','0:adb3ae 21:f6d7aa 80:ffe3af 100:bfae8e','h'],
+ ['glass','0:b5533a 23:fda447 73:ffe38c 100:ffc060'],
+ ['bluePaint','0:326376 10:235065 82:153247 100:102d44'],
+ ['hall','0:b45a3a 43:ffbd66 95:ffdc88 100:b25837'],
+ ['brass','0:dd8139:.59 100:ffdc80','h']
+].map(a=>gradient(...a)).join(''));
+// Everything on the horizon is fixed in world space.
+$('beam').innerHTML=many(21,i=>{
+ const spread=18+3.3*i;
+ return path(`M0-3L700 ${-spread}V${spread}L0 3Z`,'url(#beamFade)',.081+.045*cos(i*.26));
+});
+const starData=[];
+$('stars').innerHTML=many(105,i=>{
+ const x=range(8,1590),y=range(7,290),r=range(.55,1.7);
+ starData.push([pick([3,4,6]),range(0,tau),Math.hypot(x-1134,y-133)<34?0:1-y/530]);
+ return i%10===0?`<g transform="${place(x,y)} ${scale(range(.47,.92))}"><use href="#spark"/>${dot(0,0,11,'url(#moonGlow)')}</g>`:dot(x,y,r,'#fff3d8')
+});
+const stars=[...$('stars').children];
+function wisp(x,y,w,h,fill,opacity){
+ let d='M'+x+' '+y;
+ for(let j=1;j<=28;j++){
+  const u=j/28;
+  d+=' L'+round(x+w*u)+' '+round(y-h*(sin(Math.PI*u)*(.69+.22*sin(u*15)+range(-.14,.16))+.23*u));
+ }
+ return path(d+'l'+(-w*.54)+' '+(.25*h)+'Z',fill,opacity)
+}
+$('clouds').innerHTML=[
+ [-155,176,640,43],[-121,202,480,22],[94,222,400,13],[246,200,325,8],
+ [1180,218,485,32],[1020,248,600,24],[1250,242,430,19],[-60,276,573,28],
+ [112,283,546,8],[808,284,242,6],[472,310,280,7],[1131,296,570,22]
+].map(([x,y,w,h])=>wisp(x,y,w,h,'#232b58',.48)+wisp(x+w*.19,y+2,w*.74,h*.18,'#ff9781',y>210?.55:.21)).join('')+
+many(44,()=>wisp(range(-130,1550),range(279,394),range(40,355),range(1,7),pick(['#ffbc90','#ffda99','#a3607a']),range(.24,.62)));
+function ridge(y,c,s,amp){
+ let d='M-1 421';
+ for(let x=-1;x<1610;x+=6){
+ const a=Math.abs(x-780)/800;
+ const height=y+amp*(.38*sin(x/81+s)+.17*sin(x/36+s*3)+.11*sin(x/12)+.47*sin(x/201+s)-.7*a)+range(-2.3,2.3);
+ d+='L'+x+' '+round(height)
+ }
+ return path(d+'V422Z',c)
+}
+$('ranges').innerHTML=ridge(382,'#a4617c',2,45)+ridge(398,'#725477',4,42)+ridge(413,'#514366',-3,35)+ridge(421,'#393b5e',1.9,25);
+function pine(x,y,h,c){return `<use href="#pine" transform="${place(x,y)} ${scale(h/55)}" fill="${c}"/>`}
+$('forest').innerHTML=many(94,()=>{let x=range(-8,167);return pine(x,353+x*.16,range(12,79)*(1-x/235),'#18263e')});
+$('facets').innerHTML=many(150,()=>{
+ let x=range(-40,400),y=range(343,430),w=range(10,70);
+ return path(`M${x} ${y}l${w} -2 -9 5 -18 2 -23 10Z`,pick(['#273550','#393956','#101e38','#59506a']),range(.22,.76))
+});
+let town=path('M893 420L988 410 1042 388 1117 383 1190 357 1251 349 1340 335 1442 300 1523 267 1600 250V441H1000Z','#293055');
+town+=many(130,()=>{let x=range(1060,1615);return pine(x,421-(x-1050)*.265,range(15,73),'#293055')});
+town+=path('M938 421L1050 413 1160 384 1235 395 1337 354 1498 332 1600 287V448H1050Z','#1a2848');
+function house(x,y,w,h,near){
+ let roof=h*range(.29,.64),side=w*range(.32,.81),top=y-h,brick=pick(near?['#4f3e59','#334163','#833f49','#594664']:['#534361','#67415a','#514665']);
+ let m=rect(x,top,w,h,brick)+rect(x+w,top,side,h,'#172741')+rect(x+w*.76,top-roof-4,w*.105,roof,'#15243c');
+ m+=path(`M${x} ${top}l${w/2} ${-roof} ${w/2} ${roof}Z`,brick);
+ m+=path(`M${x-3} ${top+3}l${w/2+3} ${-roof-7}h${side}l${w/2+5} ${roof+6}h${-side-4}l${-w/2-1} ${-roof+2}Z`,'#101f3e');
+ m+=path(`M${x-3} ${top}l${w/2+2} ${-roof-6}h${side}l${-side} 2Z`,'#bd7780');
+ let col=Math.floor(w/19)+1;
+ for(let i=0;i<col;i++){
+  let xi=x+(i+.32)*w/col,ww=w/col*.38;
+  for(let j=0;j<(h>41?2:1);j++){
+   let yi=top+5+j*h*.41;
+   let lit=random()<.54;
+   m+=rect(xi-1,yi-1,ww+2,ww*1.75+2,'#162443');
+   if(lit)m+=dot(xi+ww/2,yi+ww/2,ww*2.9,'url(#gold)',.39)+rect(xi,yi,ww,ww*1.75,pick(['#ffc776','#ffad59','#ffd989']))+rect(xi,yi+ww*.6,ww,1,'#9c5351');
+  }
+ }
+ return m+rect(x+w*.44,top-roof*.42,w*.11,w*.15,'#ffb96c',.72)
+}
+for(let x=1100;x<1620;x+=43)town+=house(x,420-(x-1100)*.17+range(0,13),range(21,39),range(18,44),false);
+town+=path('M990 422L1290 413 1399 377 1600 365V462H1278Z','#14213e');
+for(let x=1025;x<1620;){
+ let w=range(15,34)+(x-1025)*.06;
+ town+=house(x,429+(x-1025)*.056,w,range(21,32)+(x-1025)*.119-17*Math.exp(-(((x-1160)/79)**2)),true);
+ x+=w*range(1.1,1.42)
+}
+town+=path('M948 421L1243 427 1600 450V480L1282 448 1125 439 1053 434Z','#121f3b');
+town+=many(42,()=>{let x=range(1011,1605);return rect(x,421+(x-1000)*.06,range(2,6),range(14,21),'#111f38')});
+$('town').innerHTML=town;
+
+function sliver(x,y,w,h){return `M${round(x)} ${round(y)}l${round(w*.34)} ${round(-h*.6)} ${round(w*.66)} ${round(h*.52)} ${round(-w*.44)} ${round(h*.67)}Z`}
+$('waves').innerHTML=many(16,i=>{
+ let colors=['#071a39','#3e739a','#ffc291','#fef4db','#0a2241','#739bbb'];
+ let parts=colors.map(()=>'');
+ for(let j=0;j<90;j++){
+ let p=random()**1.65,x=range(-80,1670),y=425+p*480;
+ let c=pick([0,1,4,4,5,0]),w=(8+65*p)*range(.38,3.8);
+ if(y<655&&abs(x-666)<range(42,440))c=pick([0,2,2,3]);
+ parts[c]+=sliver(x,y,w,range(.7,1.8)+p*3.5)
+ }
+ return '<g>'+parts.map((d,j)=>path(d,colors[j],j===3?.41:range(.2,.56))).join('')+'</g>'
+});
+const waves=[...$('waves').children];
+function glitter(x,y,depth,width,count,color){
+ return many(5,i=>{
+ let d='';
+ for(let j=0;j<count/5;j++){
+ const p=random(),l=range(4,32)*(1+p);
+ d+=sliver(x-l/2+(random()-.5)*range(.2,1)*width*(.25+p),y+p*depth,l,range(.8,3.6))
+ }
+ return path(d,color,.25+i*.13)
+ })
+}
+$('lightpath').innerHTML=`<g id="litSea">${glitter(261,431,311,139,65,'#ffcb83')}</g>
+<g id="harbour">${[1058,1144,1293,1370,1422,1546].map(x=>glitter(x,430+(x-1000)*.09,range(73,134),74,30,'#ff9d53')).join('')}</g>`;
+$('waterEdge').innerHTML=`<g id="lampSea">${glitter(978,644,240,139,70,'#ffae4c')}${glitter(996,644,195,104,35,'#fff3a4')}</g>`;
+let stones='';
+for(let i=0;i<7;i++){
+ let y=i===0?610:641+(i-1)*46,h=i===0?30:44;
+ for(let x=1000;x<1600;){
+  let w=range(72,166),s=i===0?pick(['#718095','#637488','#596b83']):pick(['#172840','#22324c','#22324c','#2a3952','#1d2e48']);
+  stones+=path(`M${x} ${y+5}l4 -4 ${w-11} -1 5 4 -1 ${h-8} -4 4 ${-w+10} -1Z`,s);
+  stones+=path(`M${x} ${y+7}l4 -6 ${w-11} -1 4 4 -22 1 ${-w+54} 2 -26 6Z`,i===0?'#c7bbc0':'#48506a',i===0?.96:.6);
+  stones+=many(9,()=>path(sliver(x+range(5,w-19),y+range(7,h-3),range(2,17),range(1,4)),pick(['#b6ab99','#08152a']),.21));
+  x+=w;
+ }
+}
+$('stones').innerHTML=stones;
+$('timbers').innerHTML=[1051,1256,1539].map(x=>`<g transform="translate(${x} 0)">
+<path d="M-21 650L-12 640H25L37 646V900H-21Z" fill="#060f20" opacity=".66"/>
+<path d="M-24 652L-19 635H10L20 641V900H-24Z" fill="#192138"/>
+<path d="M-24 652L-19 635H10L19 641H-12L-16 839L-24 900Z" fill="#4c4755"/>
+<path d="M-14 652L-10 783L-5 690L-9 843L4 849L9 642Z" fill="#343144"/>
+<path d="M-25 661H22V677H-25ZM-25 800H22V816H-25Z" fill="#081729"/>
+<path d="M-25 661H19M-25 800H19" stroke="#566373" stroke-width="3"/>${dot(-5,669,3,'#596175')}${dot(-5,808,3,'#596175')}
+</g>`).join('');
+$('rope').innerHTML=`<path id="line" d="M1290 598Q1250 638 1219 680T1141 761Q1078 805 1052 668M1540 599Q1566 677 1610 677" fill="none" stroke="#111725" stroke-width="14"/>
+`;
+$('rope').innerHTML+='<path d="'+$('line').getAttribute('d')+'" fill="none" stroke="#866550" stroke-width="9"/><path d="'+$('line').getAttribute('d')+'" fill="none" stroke="#be9772" stroke-width="6" stroke-dasharray="2 5"/>';
+$('cabin').innerHTML=[-38,10,58,106].map(x=>`<g transform="translate(${x} 457)">
+<rect width="41" height="66" rx="7" fill="#162a39"/><rect x="4" y="5" width="33" height="56" rx="4" fill="url(#glass)"/>
+<path d="M4 5H21L4 39ZM29 5H36L8 61H4V54Z" fill="#fff2b7" opacity=".26"/>
+<path d="M2 20H39M21 3V62" stroke="#402e35" stroke-width="3"/>
+<path d="M-2 66H43" stroke="#854233" stroke-width="4"/>
+</g>`).join('')+many(9,i=>rect(-37+i*17,552,2,47,'#081e32',.38));
+$('ports').innerHTML=[-145,-104,-63,-22,19,60,101,142].map(x=>dot(x,625,6,'#9e7652')+dot(x,625,4,'#0c1b2d')+dot(x,625,2.8,'#ffcb77')).join('');
+$('mirror').innerHTML=`<ellipse cx="0" cy="643" rx="254" ry="17" fill="#061329" opacity=".9"/>`+many(14,i=>{
+ const p=i/14,y=645+i*14;
+ let d='',gold='',rust='',sheen='';
+ for(let j=0;j<19;j++){
+  const h=range(-5,13),w=range(49,221);
+  d+=sliver(range(-259+p*39,239-w-p*41),y+h,w,range(4,13));
+  const x=pick([-106,-38,15,62,107])+range(-20,23);
+  const color=j%4;
+  const q=sliver(x,y+h,range(11,50),range(1,5));
+  if(color===0) gold+=q;else if(color===1) rust+=q;else sheen+=q;
+ }
+ return '<g>'+path(d,'#061329',.91-.79*p)+path(sheen,'#428493',.2-.1*p)+path(rust,'#e68147',.5-.43*p)+path(gold,'#ffcd77',.64-.52*p)+'</g>';
+});
+$('wake').innerHTML=many(10,i=>path(sliver(-260-i*23,642+range(2,18),range(100,245),range(2,11)),'#95cad5',range(.38,.82)));
+$('foam').innerHTML=`<path d="M173 645Q202 641 222 625Q243 613 269 632Q297 638 333 641L262 649Z" fill="#5c94ae"/>
+<path d="M187 644Q216 638 226 624Q237 617 248 618L239 622Q257 620 274 635L316 641L270 639Q239 624 216 641Z" fill="#cdf3eb"/>
+<path d="M-365 641L-314 637Q-284 625-273 630Q-253 622-222 640L-188 645H-329Z" fill="#98ccdb"/>`+
+many(46,i=>dot(0,0,range(.8,2.9),'#ddf5ef'));
+const spray=[...$('foam').children].slice(3),lines=[...$('wake').children];
+$('plume').innerHTML=many(17,i=>`<g>${dot(0,0,27,'#ffe7dc',.57)}${dot(-18,5,19,'#ffefdb',.52)}${dot(14,-10,18,'#f9ece6',.62)}</g>`);
+// Local coordinates are measured from the deck under the traveller.
+$('defs').insertAdjacentHTML('beforeend',gradient('coat','0:ad4527 48:e27b23 83:ffad31 100:ffe089','h')+gradient('case','0:9b4b2c 40:793621 100:4e2526')+gradient('rim','0:fff4a6 14:ffba40:.66 56:ff8b25:0','h'));
+$('traveller').innerHTML=`
+<ellipse cy="-1" rx="39" ry="3" fill="#07172d" opacity=".38"/>
+<g id="farLeg"></g>
+<g id="nearLeg"></g>
+<g id="torso">
+<path id="farArm" stroke="#9c4323" fill="none" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+<circle id="glove" r="6" fill="#241c2e"/>
+<path d="M-14-118Q-12-134 2-135Q16-132 18-106L17-91 25-62Q0-53-27-60L-19-88Z" fill="url(#coat)" stroke="#412431" stroke-width="2.4"/>
+<path d="M-11-122Q-9-100-15-87L-26-61-6-60 0-90Z" fill="#9f3d22"/>
+<path d="M11-123L10-89 18-62M-21-66L18-67" stroke="#8b3c28" stroke-width="1.6" fill="none"/>
+<path d="M-20-94L16-96 18-90-20-88Z" fill="#68312a"/>
+<path d="M8-95H15V-90H8Z" fill="#ffce7f"/>
+<path d="M-10-131L-19-117 2-121 13-128Z" fill="#ffba4a"/>
+<g id="head">
+<path d="M-12-154Q-17-138-10-132H8Q17-138 12-154Z" fill="#281d2f"/>
+<g id="profile">
+<path d="M-8-135L-10-160H10L9-134Z" fill="#e98658"/>
+<path d="M-13-158Q-8-170 8-164L15-155 15-150 19-145 15-144Q16-135 9-136L-3-140-11-144Z" fill="#ffc283" stroke="#452236" stroke-width="1.7"/>
+<path d="M-15-156Q-19-142-11-136L-10-132Q0-131 4-141L4-151 14-155 7-162Z" fill="#2b2031"/>
+<circle cx="3" cy="-146" r="3.3" fill="#f99d66"/>
+<circle cx="12.4" cy="-150.4" r="1.4" fill="#281b2b"/>
+</g>
+<path d="M-16-154Q-19-171-4-172Q10-174 15-158Z" fill="#b32827" stroke="#492338" stroke-width="2"/>
+<path d="M-17-158L14-162 17-155-16-150Z" fill="#fb4f29" stroke="#702331" stroke-width="1.5"/>
+<path d="M-7-170Q4-173 10-164" stroke="#ff9152" stroke-width="2" fill="none"/>
+<path id="faceLit" d="M8-169L14-161 17-155 14-154 16-143 12-136" stroke="#fff4b6" stroke-width="2.6" fill="none"/>
+</g>
+<path id="scarf" fill="#ef3f2a" stroke="#872536" stroke-width="1.8"/>
+<path d="M-12-137L10-135 13-129Q-5-123-15-129Z" fill="#e93923" stroke="#812632" stroke-width="2"/>
+<g id="leftLit"><path d="M-13-127Q-20-109-19-89L-27-60-4-58 10-126Z" fill="url(#rim)"/><path d="M-11-136L-16-131-12-126-19-106-20-87-27-60" stroke="#fff1ae" stroke-width="3" fill="none"/></g>
+<g id="rightLit"><path d="M-10-122L13-129 17-109 17-91 25-63 5-57Z" fill="#ffcf50" opacity=".58"/><path d="M10-136L14-130 19-105 17-91 25-62" stroke="#fff5aa" stroke-width="3.6" fill="none"/></g>
+<g id="luggage">
+<path d="M-8 0V-8Q-8-11-5-11H6Q9-11 9-7V0" stroke="#452332" fill="none" stroke-width="3"/>
+<rect x="-23" width="46" height="34" rx="4" fill="url(#case)" stroke="#271e2c" stroke-width="2.6"/>
+<path d="M-22 8H22M-15 1V33M15 1V33" stroke="#361e28" stroke-width="3"/>
+<path d="M-22 2H20M-17 6H-13M13 6H17M-3 10H3" stroke="#ffc273" stroke-width="2.4"/>
+<path id="caseLit" d="M-22 1H22V31" stroke="#ffdd8f" stroke-width="3.4" fill="none"/>
+</g>
+<path id="armEdge" fill="none" stroke="#54252a" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"/>
+<path id="arm" fill="none" stroke="#e87920" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/>
+<path id="armLit" fill="none" stroke="#ffbd55" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<circle id="hand" r="6.3" fill="#212031"/>
+</g>`;
+for(const id of ['farLeg','nearLeg']){
+ const color=id==='farLeg'?'#101a30':'#1d3043';
+ $(id).innerHTML=`<path stroke="#0d162b" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <path stroke="${color}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <path stroke="#e89d56" stroke-width="2.6" fill="none"/>
+ <g><path d="M-7-16H6L8-10 16-7Q21-5 19 0H-8Z" fill="#1c1829"/><path d="M-7-1H19" stroke="#b35934" stroke-width="2"/></g>`
+}
+const clamp=x=>Math.max(0,Math.min(1,x)),s=x=>clamp(x)**2*(3-2*clamp(x)),mod=(x,m)=>((x%m)+m)%m;
+function leg(id,phase,dy,heat,orient){
+ const p=mod(phase,1),v=(p-.5)*2,sw=p>.5;
+ // Each plant holds one world coordinate for .32 s, followed by a continuous swing.
+ const x=38.4-p*153.6+(sw?153.6*s(v):0);
+ const lift=sw?15*sin(v*Math.PI)**2:0;
+ const hipY=-76+dy,ax=x,ay=-10-lift,by=ay-hipY;
+ const l=Math.hypot(ax,by),bend=sqrt(Math.max(0,39.6**2-l*l/4))/l;
+ const kx=ax/2+by*bend,ky=(ay+hipY)/2-ax*bend;
+ const d=`M0 ${hipY}L${kx} ${ky} ${ax} ${ay}`,a=$(id).children;
+ for(let i=0;i<3;i++)attr(a[i],'d',d);
+ tr(a[2],place(7*orient,0));alpha(a[2],heat*.85);
+ tr(a[3],place(x,-lift)+' rotate('+(sw?16*sin(v*tau)*sin(v*Math.PI):0)+' 0 -6)');
+}
+function walk(t,glow){
+ const elapsed=t-5,x=640+240*elapsed;
+ const active=elapsed>=0&&x<1680;
+ attr($('walk'),'display',active?'inline':'none');
+ if(!active)return;
+ const phase=elapsed/.64+.17,step=phase*tau,dy=4.1*cos(2*step);
+ const delta=1180-x,orient=Math.tanh(delta/43),heat=glow*Math.exp(-((delta/202)**2));
+ tr($('traveller'),place(x,610));
+ tr($('torso'),place(0,dy));
+ leg('nearLeg',phase,dy,heat,orient);leg('farLeg',phase+.5,dy,heat,orient);
+ let turn=s((t-7.3)/.4)-s((t-7.7)/.4),face=cos(Math.PI*turn);
+ tr($('head'),place(3-6*turn,-133)+' rotate('+(-9*turn+1.7*cos(step))+') translate(0 133)');
+ tr($('profile'),place((face<0?-11:11)*(1-abs(face)),0)+' '+scale(face,1));
+ alpha($('profile'),s(abs(face)*3));
+ tr($('faceLit'),scale(orient<0?-1:1,1));
+ alpha($('faceLit'),heat);
+ alpha($('leftLit'),heat*(1-orient)*.5);alpha($('rightLit'),heat*(1+orient)*.5);
+ alpha($('caseLit'),heat);tr($('caseLit'),scale(orient<0?-1:1,1));
+ const wave=sin(2*step+.8);
+ attr($('scarf'),'d',`M-5-132Q-19 -129-29 ${-133+wave*3}T-57 ${-129-wave*5}L-52 ${-119-wave*5}Q-40 ${-129+wave*4}-29 ${-123+wave*3}T-5-126Z`);
+ const a=cos(step),fx=9+29*a,fy=-69-10*a*a;
+ attr($('farArm'),'d',`M5-117L${1+16*a} -93 ${fx} ${fy}`);tr($('glove'),place(fx,fy));
+ const hx=-5-13*cos(step-.2),hy=-69-2.4*a*a,arm=`M-5-117L${-10-6*a} -93 ${hx} ${hy-4}`;
+ for(let id of ['armEdge','arm','armLit'])attr($(id),'d',arm);
+ tr($('armLit'),place(6*orient,-1));alpha($('armLit'),.43+heat*.57);
+ tr($('hand'),place(hx,hy));tr($('luggage'),place(hx,hy+10)+' rotate('+(6*cos(step-.56))+')');
+}
+const steam=[...$('plume').children],reflection=[...$('mirror').children].slice(1);
+const shimmer=['litSea','harbour','lampSea'].map(id=>[...$(id).children]);
+function render(t){
+ const theta=t*tau/12,c=cos(theta),cycle=t*tau/4,flare=pow(Math.max(0,sin(theta)),24);
+ tr($('beam'),scale(c,1));alpha($('flare'),flare);
+ for(let i=0;i<stars.length;i++){const [period,offset,strength]=starData[i];alpha(stars[i],strength*(.64+.36*sin(t*tau/period+offset)))}
+ waves.forEach((el,i)=>{
+  tr(el,place(round((7+i*.4)*sin(cycle+i*2.32)),round(1.4*cos(cycle+i*.77))));
+  alpha(el,.77+.23*sin(cycle+i));
+ });
+ shimmer.forEach((a,k)=>a.forEach((el,i)=>{
+  tr(el,place((3+i%6)*sin(cycle+i*1.3),1.5*cos(cycle*2+i)));
+  alpha(el,(.55+.44*cos(cycle*2+i*1.9))*(k===1?.66:1));
+ }));
+ alpha($('litSea'),.21+.79*flare);
+ const glow=s((t-5)/.6)-s((t-9)/.6);
+ for(let id of ['pool','aura','lamp','lampSea','rampLight'])attr($(id),'opacity',glow);
+ const u=clamp((t-.5)/3.5),v=clamp((t-8.5)/3);
+ const x=-400+1140*(1-(1-u)**3-v**3),swell=2.35*sin(cycle)*(1-s((t-3.1)/.9)+s((t-8.5)/.8));
+ const speed=t<=.5||t>=11.5?0:((1-u)**2*3/3.5+v*v);
+ const angle=65*(1-s((t-4.2)/.8)+s((t-7.4)/.8));
+ tr($('boat'),place(x,swell));tr($('ramp'),'translate(260 610) rotate('+(-angle)+')');
+ tr($('mirror'),place(x,swell*.3));
+ reflection.forEach((el,i)=>tr(el,place((3+i)*sin(cycle+i),2*cos(2*cycle+i))));
+ const dir=t<8.5?1:-1,strength=pow(speed,.42);
+ for(let id of ['wake','foam']){
+  tr($(id),place(x,640)+' '+scale(dir,strength*(1+.13*sin(cycle*8)))+' translate(0 -640)');
+  alpha($(id),Math.min(1,strength*1.65));
+ }
+ const tip=4*sin(cycle*3),fold=3*cos(cycle*3);
+ attr($('flag'),'d',`M-239 481Q-222 ${489+fold}-205 ${478+tip}L-208 ${501+tip}Q-222 ${510+fold}-239 503Z`);
+ attr($('flagStripe'),'d',`M-239 489Q-222 ${497+fold}-206 ${486+tip}L-207 ${492+tip}Q-222 ${503+fold}-239 495Z`);
+ if(speed>0){
+  spray.forEach((el,i)=>{
+   const q=mod(t*(1.7+(i%3)*.4)+i*.61803,1);
+   const cx=i%2?231+q*(27+i%28):-238-q*(26+i%54);
+   tr(el,place(cx,640-4*q*(1-q)*(11+i%26)));
+   alpha(el,4*q*(1-q));
+  });
+  lines.forEach((el,i)=>{
+   const q=mod(t*1.4+i*.38,1);
+   tr(el,place(-74*q,4*q));alpha(el,.91*sin(q*Math.PI));
+  });
+ }
+ const puff=(t-3.8)/1.2;
+ attr($('plume'),'display',puff>0&&puff<1?'inline':'none');
+ if(puff>0&&puff<1)steam.forEach((el,i)=>{
+  const q=clamp((puff-i*.025)/.64);
+  tr(el,place(-20-85*q*q+sin(2*i)*q*34,298-201*q+q*19*cos(i*4))+' '+scale(.08+q*(1+.5*sin(i))));
+  alpha(el,s(q*10)*(1-s((q-.35)/.65))*(1-s((puff-.65)/.35))*.75);
+ });
+ const open=s((t-5)/.24)-s((t-5.78)/.38);
+ tr($('door'),place(-82*open,0));
+ attr($('threshold'),'x',t<5.5?688-87*open:600);
+ walk(t,glow);
+}
+const query=new URLSearchParams(location.search);
+if(query.has('t')){
+ const n=Number(query.get('t'));render(Number.isFinite(n)?mod(n,12):0);
+}else{
+ const start=performance.now();
+ function frame(){render(((performance.now()-start)/1000)%12);requestAnimationFrame(frame)}
+ frame();
+}
+</script>
+</body>
+</html>

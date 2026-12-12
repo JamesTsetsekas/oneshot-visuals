@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear Skies Ledger</title><link rel="icon" href="data:,">
+<style>
+:root{
+  --paper:#faf9f4;--ink:#122f43;--slate:#465e69;--rule:#cdd5d3;--gold:#aa6721;--teal:#116266;
+  --u:min(.0625vw,.111111vh);--side:4.25vw;--gap:calc(4 * var(--u));
+  --small:max(12px,calc(14 * var(--u)));--normal:max(13px,calc(16 * var(--u)));
+  --columns:16.7% 6% 5.8% 7.5% repeat(12,minmax(0,1fr));
+  --row:5.10vh
+}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font:var(--normal)/1.25 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer;background:none;padding:0;border:none;position:relative}
+button:focus-visible,[role=columnheader]:focus-visible{outline:3px solid #996007;outline-offset:2px;z-index:3}
+main{height:100vh;margin:0 var(--side);display:flex;flex-direction:column}
+header{position:relative;height:18.5vh;border-bottom:1.5px solid var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#panorama{transform:translateZ(0);contain:strict;position:absolute;right:0;bottom:0;width:51%;height:100%;pointer-events:none}
+.brand{text-transform:uppercase;display:flex;align-items:center;gap:calc(10 * var(--u));font-size:max(12px,calc(13 * var(--u)));letter-spacing:.2em;font-weight:700;color:#235465}
+.brand svg{width:calc(26 * var(--u));height:calc(26 * var(--u))}
+.brand:after{content:"";width:calc(51 * var(--u));height:1px;background:#bc8542}
+h1{font: bold calc(59 * var(--u))/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.049em;margin:.45vh 0 1vh -.04em}
+header p{font-size:calc(17 * var(--u));margin:0;color:#314c59;position:relative}
+strong{font-weight:650}
+.controls{height:8.15vh;display:flex;align-items:center;gap:calc(14 * var(--u));font-size:max(13px,calc(15 * var(--u)));font-weight:600}
+.group{display:flex;align-items:center;border:1px solid #bac8c9;border-radius:calc(8 * var(--u));background:#fffefa}
+.controls button{display:flex;align-items:center;gap:calc(10 * var(--u));padding:0 calc(16 * var(--u));height:calc(41 * var(--u));white-space:nowrap;border-radius:calc(6 * var(--u))}
+.sort{margin-right:auto}
+.sort button+button:before{content:"";display:block;position:absolute;left:0;background:var(--rule);width:1px;height:55%}
+.sort button[aria-pressed=true]:before,.sort button[aria-pressed=true]+button:before{display:none}
+.controls button:hover{background:#e6efed}
+.sort button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 0 0 1px var(--ink)}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;border-radius:4px;font:600 max(12px,calc(13 * var(--u)))/1 "Segoe UI",Arial,sans-serif;background:#f6f8f6;box-shadow:inset 0 0 0 1px #bdcbce;color:#354f5e;padding:0 .33em}
+[aria-pressed=true] kbd{background:#ffffff20;color:white;box-shadow:inset 0 0 0 1px #ffffff70}
+.controls svg{width:1.18em;height:1.18em}
+.sort svg{width:1em;margin-left:-.35em}
+#filter.active{background:#deeeeb;border-color:#1d666f}
+#mode[aria-pressed=true]{background:#1c5262;color:white}
+.switch{width:2.1em;border-radius:1em;padding:.2em;background:#84979f;display:flex}
+.switch:after{content:"";background:white;width:.88em;height:.88em;border-radius:50%;box-shadow:0 1px 2px #0003;transition:transform .18s}
+[aria-pressed=true] .switch{background:#ebba69}
+[aria-pressed=true] .switch:after{transform:translateX(.82em);background:var(--ink)}
+.grid{display:grid;grid-template-columns:var(--columns);align-items:center;text-align:center}
+#matrix{border-top:1px solid var(--rule)}
+.head{height:5.1vh;color:#364f5c;font-size:var(--small);font-weight:600}
+.head>span:first-child{text-align:left}
+.head>span:nth-child(4){padding-right:12%;font-size:max(12px,calc(13 * var(--u)))}
+.month{font-size:var(--normal);height:80%;margin:0 calc(var(--gap)/2);border-radius:5px;display:grid;place-items:center;cursor:default}
+.month.lit{background:var(--ink);color:white}
+#rows{position:relative;height:calc(8 * var(--row));transition:height .29s ease}
+.site{position:absolute;left:0;right:0;top:0;height:var(--row);transition:height .29s ease,transform .29s ease,opacity .18s;will-change:transform}
+.site.omit{visibility:hidden;pointer-events:none;opacity:0;transition:visibility 0s .18s,opacity .18s,transform .25s,height .29s}
+.site.dim{opacity:.35}
+.site.dim:focus-within .value:focus-visible{outline:4px solid #000}
+.site:before{content:"";height:1px;width:34.9%;background:#dce2df;position:absolute;top:0}
+.site.chosen:before{top:4%;height:92%;border-left:3px solid #14676a;background:#e4efeb;border-radius:3px}
+.name{display:flex;align-items:center;gap:calc(14 * var(--u));text-align:left;font-weight:600;font-size:calc(17 * var(--u));height:90%;white-space:nowrap}
+.name svg{width:calc(46 * var(--u));height:calc(34 * var(--u));flex-shrink:0}
+.name:hover{text-decoration:underline;text-underline-offset:3px}
+.detail{color:#354f5d;position:relative;font-size:calc(17 * var(--u))}
+.annual{position:relative;display:flex;flex-direction:column;align-items:center;gap:.35vh;margin-right:12%;font-size:calc(18 * var(--u));line-height:1.12;font-weight:700}
+.track{height:max(3px,calc(4 * var(--u)));width:62%;border-radius:2px;background:#e0e6e3}
+.track span{display:block;height:100%;background:#397582;border-radius:2px}
+.value{display:grid;place-items:center;height:calc(100% - var(--gap));margin:0 calc(var(--gap)/2);border-radius:calc(5 * var(--u));font-size:calc(18 * var(--u));font-weight:600;transition:background-color .21s,color .21s}
+.deviation .value{font-size:calc(17 * var(--u))}
+.value.lit{box-shadow:inset 0 0 0 2px currentColor}
+.value.pinned:after{content:"";position:absolute;top:9%;right:6%;width:calc(8 * var(--u));height:calc(8 * var(--u));background:#ffbc45;border:1.4px solid #142e3e;border-radius:50%}
+.value:hover,.value:focus{z-index:2;outline:2px solid #112e41;outline-offset:0;box-shadow:inset 0 0 0 2px white}
+.value:focus{outline:3px solid #0d2537;box-shadow:inset 0 0 0 3px #ffcb67}
+.total{height:6.7vh;border-bottom:1px solid var(--rule);margin-top:.45vh;border-top:1px solid #91a4a7}
+.totalTitle{grid-column:1/5;text-align:left;font-size:calc(18 * var(--u));display:flex;align-items:baseline;gap:1em}
+.totalTitle span{color:var(--slate);font-size:var(--small)}
+.sum{font-size:calc(21 * var(--u));font-weight:700;position:relative;line-height:1.16;display:flex;align-items:center;justify-content:center;gap:.2em;border-radius:4px;height:77%;margin:0 calc(var(--gap)/2)}
+.sum.extreme{flex-direction:column;gap:0;line-height:1.08}
+.sum small{font-size:12px;font-weight:700;letter-spacing:.09em}
+.sum.top{color:#125b62;background:#dbece7}
+.sum.bottom{color:#874e16;background:#f6e8cd}
+.sum.lit{outline:2px solid var(--ink)}
+.keyline{height:7.4vh;display:flex;align-items:center;gap:calc(22 * var(--u));font-size:var(--small)}
+#scaleLabel{font-weight:600;font-size:var(--normal)}
+#legend{width:calc(350 * var(--u));display:flex;align-items:center;gap:.8em}
+#ramp{flex:1;display:block;height:calc(14 * var(--u));border-radius:3px;box-shadow:inset 0 0 0 1px #18384022}
+#state{margin-left:auto;display:flex;align-items:center;gap:1em;color:#365362;font-weight:500}
+#state span+span{border-left:1px solid #b7c5c5;padding-left:1em}
+#state span:last-child{font-weight:650}
+#dock{background:#eaf0ef;border:1px solid #d1ddda;border-radius:calc(8 * var(--u));height:7.55vh;display:flex;align-items:center;justify-content:space-between;padding:0 calc(22 * var(--u));gap:1em;font-size:var(--small);color:#304d59}
+#dock svg{width:1.32em;height:1.32em;flex-shrink:0;color:#1d5463}
+#dock kbd{background:#fffefa;height:1.9em}
+#dock button:hover kbd{background:#d1e4e2;box-shadow:inset 0 0 0 1px #41737e}
+.arrows{display:flex;gap:3px}
+.arrows kbd{min-width:1.85em}
+#pins:empty{display:none}
+#actions{flex-shrink:0}
+#dock:has(.comparing) #read:not(.hasValue) .hint:first-child{display:none}
+#read,#pins,.hints,.hint{display:flex;align-items:center}
+#read,#pins,.hints{gap:calc(23 * var(--u))}
+.hint{gap:.55em}
+#dock b{color:var(--ink);font-weight:650}
+#dock .metric{font-size:var(--normal);color:var(--ink)}
+#read.hasValue{display:grid;gap:.2em}
+#pins.comparing{display:grid;grid-template-columns:auto auto auto;column-gap:1.7em;row-gap:.25em;text-align:right}
+#pins.comparing .difference{grid-column:3;grid-row:1/3;padding-left:1.6em;border-left:1px solid #bdcdce}
+#pins.comparing b{font-size:var(--normal)}
+footer{margin-top:auto;height:5.05vh;display:flex;align-items:center;color:var(--slate);font-size:var(--small);gap:1.8em}
+footer span:last-child{margin-left:auto}
+@media(max-aspect-ratio: 8/5){
+  #panorama{height:auto;max-height:100%}
+  .name{gap:.4em}
+  #read,#pins,.hints{gap:.75em}
+  .controls{gap:.7em}
+  .controls button{padding-inline:.8em}
+}
+@media(prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg id="panorama" viewBox="0 0 810 180" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true">
+    <circle cx="16" cy="16" r="10.8" fill="none" stroke="#b5843e" stroke-width="1.2"/>
+    <path fill="#ad7124" d="M5 5 16 13 27 5 19 16 27 27 16 19 5 27 13 16Z"/>
+    <path fill="#14384a" d="M16 0 19 13 32 16 19 19 16 32 13 19 0 16 13 13Z"/>
+    <circle cx="16" cy="16" r="2.2" fill="#fffdf3"/>
+  </svg>Night Sky Atlas</div>
+  <h1>Clear Skies Ledger</h1>
+  <p><strong>Ember Dunes</strong> leads with <strong>298 clear nights</strong>, and <strong>June</strong> has the most across all eight sites.</p>
+</header>
+<section class="controls" aria-label="Chart controls">
+  <span>Sort by</span>
+  <div class="group sort" role="group" aria-label="Sort sites">
+    <button data-sort="0"><kbd>0</kbd>Original</button>
+    <button data-sort="1"><kbd>1</kbd>Annual total<svg viewBox="0 0 16 16" aria-hidden="true"><path id="down" d="M8 2V14 M3 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+    <button data-sort="2"><kbd>2</kbd>Elevation<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#down"/></svg></button>
+    <button data-sort="3"><kbd>3</kbd>Bortle<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#down" transform="rotate(180 8 8)"/></svg></button>
+  </div>
+  <button class="group" id="filter" aria-keyshortcuts="B" title="Cycle Bortle classes · All, 1–3, 4–6, 7–9">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 4H18L12 11V16L8 18V11Z"/></svg>
+    <span id="filterText">Bortle  ·  All</span><kbd>B</kbd>
+  </button>
+  <button class="group" id="mode" aria-keyshortcuts="D" title="Show the difference from each site's monthly mean"><span class="switch"></span>Deviation<kbd>D</kbd></button>
+</section>
+<section id="matrix" role="table" aria-label="Monthly clear nights by observing site">
+  <div class="grid head" role="row">
+    <span role="columnheader">Observing site</span><span role="columnheader">Elev. (m)</span><span role="columnheader">Bortle</span><span role="columnheader">Year (nights)</span>
+  </div>
+  <div id="rows" role="rowgroup"></div>
+  <div class="total grid" role="row"><div class="totalTitle" role="rowheader" aria-colspan="4"><strong>Monthly total</strong><span id="totalLabel"></span></div></div>
+</section>
+<div class="keyline">
+  <span id="scaleLabel"></span>
+  <div id="legend"><span id="lo"></span><span id="ramp"></span><span id="hi"></span></div>
+  <div id="state" role="status"></div>
+</div>
+<div id="dock">
+  <div id="read" aria-live="polite"></div>
+  <div id="pins" aria-live="polite"></div>
+  <div id="actions" class="hints">
+    <div class="hint">
+      <div class="arrows">
+        <button data-key="ArrowLeft" aria-label="Move left"><kbd>←</kbd></button>
+        <button data-key="ArrowUp" aria-label="Move up"><kbd>↑</kbd></button>
+        <button data-key="ArrowDown" aria-label="Move down"><kbd>↓</kbd></button>
+        <button data-key="ArrowRight" aria-label="Move right"><kbd>→</kbd></button>
+      </div>Navigate
+    </div>
+    <button data-key="Enter" class="hint"><kbd>Enter</kbd><span id="pinLabel">Pin</span></button>
+    <button data-key="Escape" class="hint"><kbd>Esc</kbd>Clear</button>
+  </div>
+</div>
+<footer>
+  <span><strong>Clear night</strong> = under 20% cloud cover</span>
+  <span><strong>Bortle class</strong> runs from 1 (darkest) to 9 (brightest)</span>
+  <span>Synthetic data prepared for this benchmark</span>
+</footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const sites=[
+  ["Kestrel Ridge",1840,2,[12,11,14,17,20,24,25,24,23,21,15,11]],
+  ["Saltmarsh Point",6,6,[8,9,11,12,10,9,12,13,15,14,10,8]],
+  ["Quarry Hollow",230,5,[9,10,12,14,15,17,18,17,16,14,10,8]],
+  ["Ninefold Mesa",2410,1,[24,23,26,27,25,18,9,8,17,26,25,24]],
+  ["Larch Basin",1180,3,[5,6,11,16,21,25,27,27,24,18,9,5]],
+  ["Brightwater Pier",14,8,[7,8,9,10,11,12,13,12,12,11,8,7]],
+  ["Ember Dunes",420,2,[26,24,27,28,29,27,20,14,22,28,27,26]],
+  ["Foxglove Fell",690,4,[10,11,13,15,18,19,20,18,11,7,6,8]]
+].map(([name,elev,bortle,values],id)=>({name,elev,bortle,values,id,annual:values.reduce((a,b)=>a+b)}));
+const days=[31,28,31,30,31,30,31,31,30,31,30,31];
+const months="January February March April May June July August September October November December".split(" ");
+const miniatures=[
+  '<circle cx="35" cy="10" r="5" fill="#db9e40"/><path fill="#67939a" d="M2 29 14 11 26 29M18 29 34 14 46 29"/><path d="M6 29 23 4 41 29Z"/><path fill="#faf9f4" d="M12 25 23 7 30 18 24 14 23 17 20 15Z M25 18 32 24 30 24Z"/>',
+  '<circle fill="#e5ab52" cx="31" cy="13" r="6"/><path d="M2 25 10 22 13 13H19L21 21 30 24H2 M11 12H21V14H11ZM11 8 16 4 21 8Z"/><path fill="#faf9f4" d="M15 14H17L18 21H14Z"/><path d="M13 8V12M19 8V12M2 28H25M22 26H44M32 29H42M28 22H40" stroke="currentColor" stroke-width="1.4"/>',
+  '<circle cx="23" cy="14" r="6" fill="#dea344"/><path fill="#67949c" d="M2 26 8 15H19L24 23 36 10 41 18 46 26Z"/><path d="M2 29 4 9 12 8 14 18H18L21 25 32 22 34 15H42L46 29Z"/><path d="m6 12 3-1-2 10m5-1 4 2-2 1M36 18H40L35 24" fill="#b8d0cb"/>',
+  '<circle cx="11" cy="12" r="5" fill="#e4a94a"/><path fill="#7399a0" d="M1 28 7 22 9 18H18L25 28M28 28 34 19H41L46 28"/><path d="M4 29 14 23 17 17 18 9 32 9 34 17 38 24 46 29Z"/><path d="M19 11H29L22 13 20 20 18 22M31 13 32 21 30 18M12 27 24 21 22 24" fill="#a0bfc0"/>',
+  '<circle cx="32" cy="11" r="6" fill="#dca444"/><path fill="#669399" d="M2 29 8 19H6L11 11 16 19H14L21 29M27 29 36 20 34 20 39 14 45 24 43 24 46 29"/><path d="M10 29 17 19H14L20 12H17L22 3 27 12H25L30 19H27L34 29Z M26 29 31 20 29 20 33 13 37 20H35L40 29Z"/>',
+  '<circle cx="14" cy="13" r="6" fill="#e0a344"/><path d="M1 19H46V22H1ZM22 12 32 6 42 12Z"/><path stroke="currentColor" stroke-width="2" d="M6 21V26M15 21V26M26 12V26M38 12V26M32 12V20"/><path stroke="#517f8d" stroke-width="1.6" d="M2 27H33M16 30H41M36 26H46M3 24H12"/>',
+  '<circle cx="28" cy="11" r="6" fill="#dfa239"/><path fill="#689699" d="M1 28Q13 10 25 19T47 23V28Z"/><path d="M1 29Q18 27 28 20T47 18V29Z"/><path fill="#faf9f4" d="M6 29Q21 25 29 20Q37 15 46 18Q34 17 30 22L26 28 24 24Z"/>',
+  '<circle cx="15" cy="11" r="5" fill="#e3a846"/><path fill="#7b9fa4" d="M2 25Q9 14 17 17Q23 19 29 12Q38 6 46 23L46 29H2Z"/><path d="M2 29Q6 17 16 20T33 20Q40 15 46 20V29Z"/><path d="M6 29Q20 23 29 24L38 26Q24 24 16 29" fill="#b7d1cb"/>'
+];
+const short=m=>months[m].slice(0,3);
+const orderLabels=["Original order","Annual total, highest first","Elevation, highest first","Bortle · dark to bright"];
+const filters=["All","1–3","4–6","7–9"];
+let order=0,filter=0,deviation=false,selected=null,visible=sites,focus=null,hover=null,pins=[];
+const sortButtons=[...document.querySelectorAll("[data-sort]")];
+const heads=[],sums=[];
+const absoluteColors=["#f0f5ef","#dcece6","#aed9d4","#73bcbf","#388592","#185673","#0d304e"];
+const deltaColors=["#873e08","#c47825","#efbf71","#f1f0e9","#a8cce2","#477fad","#1a416f"];
+function paint(scale,x){
+  const i=Math.min(scale.length-2,Math.floor(x)),t=x-i;
+  const rgb=[1,3,5].map(k=>Math.round((1-t)*parseInt(scale[i].slice(k,k+2),16)+t*parseInt(scale[i+1].slice(k,k+2),16)));
+  const L=rgb.reduce((s,c,i)=>s+[.2126,.7152,.0722][i]*((c/255+.055)/1.055)**2.4,0);
+  return {backgroundColor:"rgb("+rgb+")",color:L<.182?"#fff":L<.20?"#000":L<.26?"#010a0d":L<.35?"#061e2a":"#102f41"};
+}
+function delta(site,m){return site.values[m]-site.annual/12}
+function signed(x){return (x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(1)}
+function build(){
+  for(const [m,month] of months.entries()){
+    let h=document.createElement("span"),sum=document.createElement("div");
+    h.className="month";h.textContent=short(m);h.tabIndex=0;
+    h.setAttribute("role","columnheader");h.setAttribute("aria-label",month);
+    sum.setAttribute("role","cell");sum.className="sum";
+    const light=on=>[h,sum,...sites.map(s=>s.cells[m])].forEach(el=>el.classList.toggle("lit",on));
+    h.onmouseenter=h.onfocus=()=>light(true);h.onmouseleave=h.onblur=()=>light(false);
+    heads.push(h);sums.push(sum);$(".head").append(h);$(".total").append(sum);
+  }
+  for(const site of sites){
+    const row=site.row=document.createElement("div");
+    row.className="site grid";row.setAttribute("role","row");
+    row.innerHTML='<button class="name"><svg viewBox="0 0 48 34" aria-hidden="true" fill="currentColor">'+miniatures[site.id]+'</svg>'+site.name+'</button>'+
+      '<span role="cell" class="detail">'+site.elev.toLocaleString("en-US")+'</span><span class="detail" role="cell">'+site.bortle+'</span>'+
+      '<div role="cell" class="annual" aria-label="'+site.annual+' clear nights in the year">'+site.annual+'<div class="track"><span style="width:'+site.annual/365*100+'%"></span></div></div>';
+    site.label=row.firstElementChild;
+    site.label.title="Select "+site.name+" · click again to clear";
+    site.label.onclick=()=>select(selected===site?null:site);
+    site.cells=site.values.map((n,m)=>{
+      const cell=document.createElement("button");
+      cell.className="value";cell.tabIndex=-1;cell.ref={site,m,n,cell};
+      cell.onfocus=()=>{focus=cell.ref;hover=null;updateReadout()};
+      cell.onblur=()=>{focus=null;updateReadout()};
+      cell.onmouseenter=()=>{hover=cell.ref;updateReadout()};
+      cell.onmouseleave=()=>{if(hover===cell.ref){hover=null;updateReadout()}};
+      cell.onclick=()=>pin(cell.ref);
+      row.append(cell);
+      return cell;
+    });
+    $("#rows").append(row);
+  }
+}
+function select(site){
+  selected=site;
+  sites.forEach(s=>{
+    s.row.classList.toggle("dim",!!site&&site!==s);
+    s.row.classList.toggle("chosen",site===s);
+    s.label.setAttribute("aria-pressed",site===s);
+  });
+}
+function pin(p){
+  pins=pins.includes(p)?pins.filter(item=>item!==p):pins.concat(p).slice(-2);
+  updatePins();
+}
+const pointer='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3 21 13 13 14 9 21Z"/></svg>';
+const pinIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 21 10 17 11 13 15 12 20 4 12 9 11 13 7Z M3 21 8 16"/></svg>';
+const hint=(icon,label)=>'<span class="hint">'+icon+label+'</span>';
+function updateReadout(){
+  const p=hover||focus;
+  $("#pinLabel").textContent=focus&&pins.includes(focus)?"Unpin":"Pin";
+  $("#read").classList.toggle("hasValue",!!p);
+  if(!p){
+    $("#read").innerHTML=hint(pointer,"Hover to inspect")+hint(pinIcon,"Click two values to compare")+(pins.length?"":hint("","Click a site to isolate"));
+    return;
+  }
+  const {site,m,n}=p;
+  $("#read").innerHTML='<span class="metric"><b>'+site.name+' · '+months[m]+'</b> &nbsp; '+n+' clear nights</span><span>'+Math.round(n/days[m]*100)+'% of the month &nbsp; · &nbsp; '+signed(delta(site,m))+' nights vs. site mean</span>';
+}
+function updatePins(){
+  for(const s of sites)for(const cell of s.cells){
+    const on=pins.includes(cell.ref);
+    cell.classList.toggle("pinned",on);cell.setAttribute("aria-pressed",on);
+  }
+  const area=$("#pins");
+  area.classList.toggle("comparing",pins.length===2);
+  const name=p=>p.site.name+" · "+short(p.m);
+
+  if(!pins.length)area.innerHTML="";
+  else if(pins.length===1)area.innerHTML=hint(pinIcon,"<b>"+name(pins[0])+" &nbsp; "+pins[0].n+" nights</b>");
+  else {
+    const d=pins[1].n-pins[0].n;
+    area.innerHTML=pins.map(p=>'<span>'+name(p)+'</span><b>'+p.n+' clear nights</b>').join("")+
+      '<div class="difference"><b>'+(d>0?"+":d<0?"−":"")+Math.abs(d)+' '+(Math.abs(d)===1?"night":"nights")+'</b><br>Second minus first</div>';
+  }
+  updateReadout();
+}
+let lastDeviation, lastFilter;
+function render(){
+  const repaint=lastDeviation!==deviation, recount=lastFilter!==filter;
+  const byTotal=(a,b)=>b.annual-a.annual||a.name.localeCompare(b.name);
+  visible=sites.filter(s=>!filter||Math.ceil(s.bortle/3)===filter)
+    .sort([(a,b)=>a.id-b.id,byTotal,(a,b)=>b.elev-a.elev||byTotal(a,b),(a,b)=>a.bortle-b.bortle||byTotal(a,b)][order]);
+  if(selected&&!visible.includes(selected))select(null);
+  if(focus&&!visible.includes(focus.site))focus.cell.blur();
+  if(hover&&!visible.includes(hover.site))hover=null;
+  const scale=deviation?deltaColors:absoluteColors;
+  $("#matrix").classList.toggle("deviation",deviation);
+  $("#matrix").setAttribute("aria-label",deviation?"Deviation from site mean in nights, with absolute totals":"Monthly clear nights by observing site");
+  $("#rows").style.setProperty("--row",filter?"7.4vh":"5.1vh");
+  $("#rows").style.height="calc("+visible.length+" * var(--row))";
+  for(const s of sites){
+    const i=visible.indexOf(s);
+    s.row.classList.toggle("omit",i<0);s.row.inert=i<0;
+    if(i>=0)s.row.style.transform="translateY(calc("+i+" * var(--row)))";
+    if(repaint)s.cells.forEach((cell,m)=>{
+      const value=deviation?delta(s,m):s.values[m];
+      cell.textContent=deviation?signed(value):value;
+      if(lastDeviation===undefined)cell.setAttribute("aria-label",s.name+", "+months[m]+", "+s.values[m]+" clear nights, "+Math.round(s.values[m]*100/days[m])+" percent, "+signed(delta(s,m))+" nights from the site mean");
+      Object.assign(cell.style,paint(scale,(value+(deviation?15:0))/5));
+    });
+  }
+  const totals=months.map((_,m)=>visible.reduce((sum,s)=>sum+s.values[m],0));
+  if(recount)sums.forEach((el,m)=>{
+    const n=totals[m],isMax=n===Math.max(...totals),isMin=n===Math.min(...totals);
+    el.classList.toggle("extreme",isMax||isMin);
+    el.classList.toggle("top",isMax);el.classList.toggle("bottom",isMin);
+    el.innerHTML=n+(isMax?"<small>MAX</small>":isMin?"<small>MIN</small>":"");
+  });
+  lastFilter=filter;
+  lastDeviation=deviation;
+  $("#totalLabel").textContent="Clear nights across "+visible.length+(visible.length===1?" site":" sites");
+  sortButtons.forEach((b,i)=>b.setAttribute("aria-pressed",i===order));
+  $("#filterText").textContent="Bortle  ·  "+filters[filter];
+  $("#filter").classList.toggle("active",!!filter);
+  $("#mode").setAttribute("aria-pressed",deviation);
+  $("#scaleLabel").textContent=deviation?"Nights from site mean":"Clear nights per month";
+  $("#lo").textContent=deviation?"−15":"0";$("#hi").textContent=deviation?"+15":"30";
+  $("#ramp").style.background="linear-gradient(90deg,"+scale.join(",")+")";
+  $("#ramp").innerHTML=deviation?'<span style="display:block;text-align:center;font-weight:700;line-height:calc(14 * var(--u))">0</span>':"";
+  $("#state").innerHTML=[orderLabels[order],filter?"Bortle "+filters[filter]:"All Bortle classes",deviation?"Deviation mode":"Absolute mode"].map(t=>"<span>"+t+"</span>").join("");
+  updateReadout();
+}
+function command(k){
+  if(/^[0-3]$/.test(k))order=Number(k);
+  else if(k==="d")deviation=!deviation;
+  else if(k==="b")filter=(filter+1)%4;
+  else return false;
+  render();return true;
+}
+sortButtons.forEach((b,i)=>{b.onclick=()=>command(String(i));b.setAttribute("aria-keyshortcuts",String(i))});
+$("#mode").onclick=()=>command("d");
+$("#filter").onclick=()=>command("b");
+document.addEventListener("click",e=>{if(selected&&!e.target.closest("button,.month"))select(null)});
+function move(key){
+  let r=0,m=0;
+  if(focus){
+    r=Math.min(visible.length-1,Math.max(0,visible.indexOf(focus.site)+(key==="ArrowDown")-(key==="ArrowUp")));
+    m=Math.min(11,Math.max(0,focus.m+(key==="ArrowRight")-(key==="ArrowLeft")));
+  }
+  hover=null;visible[r].cells[m].focus({preventScroll:true});updateReadout();
+}
+function clearPins(){
+  document.activeElement.blur();hover=null;pins=[];updatePins();
+}
+for(const b of document.querySelectorAll("[data-key]")){
+  b.onmousedown=e=>e.preventDefault();
+  b.onclick=()=>{
+    const key=b.dataset.key;
+    if(key==="Escape")clearPins();
+    else if(key==="Enter"){
+      if(!focus)move("ArrowDown");
+      pin(focus);
+    }else move(key);
+  };
+}
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const key=e.key;
+  if(key.startsWith("Arrow")){
+    e.preventDefault();move(key);return;
+  }
+  if(key==="Escape"){
+    clearPins();return;
+  }
+  if(key==="Enter"&&focus){e.preventDefault();if(!e.repeat)pin(focus);return}
+  if(!e.repeat&&command(key.toLowerCase()))e.preventDefault();
+});
+build();select(null);render();updatePins();
+
+// A pen-and-ink skyline. All contours and hatch marks use the same seed on each load.
+function drawSky(){
+  let seed=57431;
+  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const ink="#12364a",blue="#254f60",grey="#74969d",ice="#d2e0de",light="#f1f2e9",paper="#faf9f4",gold="#dda448";
+  const path=(d,fill="none",stroke="none",w=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+  const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+  const star=(x,y,r,c)=>'<path transform="translate('+x+' '+y+') scale('+r/10+')" fill="'+c+'" d="M0-11Q1-1 8 0Q1 1 0 11Q-1 1-8 0Q-1-1 0-11"/>';
+  let a='<defs><linearGradient id="mist" x2="1" y2="0"><stop stop-color="white" stop-opacity="0"/><stop offset=".25" stop-color="white"/></linearGradient><mask id="fade"><rect width="810" height="180" fill="url(#mist)"/></mask><pattern id="etch" patternUnits="userSpaceOnUse" width="3" height="3" patternTransform="rotate(27)"><path d="M0 0V3" stroke="#154057" stroke-width=".9"/></pattern></defs>';
+  a+='<g fill="none" stroke="#b3c3c0" stroke-width=".85"><path d="M222 168Q422 -102 707 98" stroke-dasharray="2 5"/><path d="M347 117Q487 -36 677 62"/><path d="M478 75Q641 22 764 113" stroke-dasharray="2 5"/></g>';
+  for(let i=0;i<68;i++){
+    const x=175+rand()*625,y=9+rand()*118;
+    if((x-422)**2+(y-51)**2>1225)a+=dot(x,y,.45+rand()*.8,rand()>.4?grey:gold);
+  }
+  a+=path("M435 24A27 27 0 1 0 447 66A24 24 0 0 1 435 24Z",gold);
+  a+=star(442,40,6,gold)+star(320,50,7,blue)+star(481,26,4,blue)+star(202,82,6,gold)+star(709,35,7,gold)+star(760,73,5,blue)+star(280,28,4,gold)+star(369,78,5,gold);
+  a+=path("M617 41 644 24 661 38 686 31 674 54 661 38","none","#96abae",.85);
+  for(let [x,y] of [[617,41],[644,24],[661,38],[686,31],[674,54]])a+=dot(x,y,2.1,blue);
+  for(let [x,y,w] of [[120,115,91],[252,66,51],[335,92,60],[443,86,44],[643,74,80],[767,99,79],[221,91,65]]){
+    for(let i=0;i<5;i++){
+      let u=x+w*(rand()-.5),v=y+rand()*6;
+      a+=path("M"+u+" "+v+"h"+w*(.2+rand()*.6),"none","#b0c3c1",.6);
+    }
+  }
+  function jag(x,y,X,Y,amp){
+    const len=Math.hypot(X-x,Y-y);
+    if(len<4)return "L"+X.toFixed(1)+" "+Y.toFixed(1);
+    const midX=(x+X)/2+(rand()-.5)*amp*.55,midY=(y+Y)/2+(rand()-.5)*amp;
+    return jag(x,y,midX,midY,amp*.58)+jag(midX,midY,X,Y,amp*.58);
+  }
+  function ridge(coords,amp,col){
+    let d="M"+coords[0].join(" ");
+    coords.slice(1).forEach(([x,y],i)=>d+=jag(...coords[i],x,y,amp));
+    return path(d+"V185H"+coords[0][0]+"Z",col);
+  }
+  a+='<g mask="url(#fade)">';
+  a+=ridge([[0,180],[80,157],[143,131],[167,139],[205,111],[224,121],[274,97],[328,120],[360,102],[384,123],[420,104],[490,132],[595,113],[633,106],[691,82],[716,92],[745,80],[809,119]],11,"#dae4e0");
+  function peak(x,y,w,h,c,shade,snow){
+    let face="M"+x+" "+y+jag(x,y,x-w,y+h,h*.22)+"h"+(2*w)+jag(x+w,y+h,x,y,h*.24);
+    const id="p"+x;
+    a+='<clipPath id="'+id+'">'+path(face,ice)+'</clipPath><g clip-path="url(#'+id+')">'+path(face,c);
+    a+=path("M"+x+" "+y+jag(x,y,x-w*.28,y+h,h*.13)+"h"+w*1.5+"V"+y+"Z",shade);
+    for(let i=0;i<36;i++){
+      let r=rand(),u=x+(rand()-.46)*r*w*1.96,v=y+h*r,dir=u<x?1:-1;
+      let X=u+(x-u)*.32-dir*rand()*w*.12, Y=v-h*(rand()*.45+.1);
+      a+=path("M"+u+" "+v+jag(u,v,X,Y,5)+"l"+dir*rand()*12+" 10Z",rand()<.42?c:shade);
+    }
+    for(let i=0;i<15;i++){
+      const r=rand()-.5,X=x+r*w*.95,Y=y+rand()*h*.27+h*.58*Math.abs(r);
+      a+=path("M"+X+" "+Y+jag(X,Y,X+r*26-15,Y+rand()*h*.32,5)+"l6 -12Z",snow);
+    }
+    let hatch="";
+    for(let i=0;i<125;i++){
+      let u=x+(rand()-.5)*w*2,v=y+rand()*h,d=rand()*15;
+      hatch+="M"+u+" "+v+"l"+(-d)+" "+d*.97;
+    }
+    a+=path(hatch,"none",blue,.42)+'</g>';
+  }
+  peak(196,115,112,68,"#c0d3d2","#99b3b6",light);
+  peak(350,103,120,82,"#b1caca","#89a9ad",light);
+  peak(713,73,118,112,"#a8c1bf","#6d919a",light);
+  peak(784,99,97,86,"#c4d5d2","#799ba2",light);
+  peak(277,78,141,108,"#c0d4d2","#6b919b",paper);
+  peak(242,99,87,86,"#adc7c6","#779da5",light);
+  a+=ridge([[46,181],[174,152],[206,159],[271,134],[323,142],[396,121],[438,127],[520,158],[652,128],[712,146],[775,131],[810,143]],8,"#638a93");
+  a+=ridge([[45,180],[147,164],[193,169],[247,158],[293,166],[360,148],[404,155],[468,137],[549,154],[653,143],[723,123],[810,149]],7,"#406a79");
+  function pine(x,y,h,c){
+    let d="M0 0";
+    for(let j=1;j<15;j++){
+      const v=j*.063,w=(.034+v*.19)*(.6+rand()*.5);
+      d+="L"+(-w)+" "+(v+rand()*.05)+"L"+(-w*.36)+" "+(v-.033);
+    }
+    d+="L-.021 .85V1H.021V.85";
+    for(let j=14;j>0;j--){
+      const v=j*.063,w=(.032+v*.19)*(.6+rand()*.5);
+      d+="L"+w*.36+" "+(v-.033)+"L"+w+" "+(v+rand()*.05);
+    }
+    return '<path d="'+d+'Z" transform="translate('+x+' '+(y-h)+') scale('+h+')" fill="'+c+'"/>';
+  }
+  for(let i=0;i<146;i++){
+    let x=210+rand()*600;
+    a+=pine(x,169-Math.min(35,(x-190)*.06)+Math.sin(x/23)*5,5+rand()*16,blue);
+  }
+  a+=ridge([[97,180],[215,172],[292,166],[345,170],[396,157],[439,160],[492,138],[562,135],[631,132],[666,148],[706,144],[771,149],[810,135]],6,blue);
+  // Observatory drum, gallery, dome and open shutter.
+  a+='<g stroke="'+ink+'" stroke-linejoin="round">';
+  a+=path("M473 144V122L508 106H631L660 121V147Z",light,ink,2);
+  a+=path("M464 124 499 106H632L665 124Z",ink);
+  a+=path("M615 124H657V151H615Z","url(#etch)");
+  a+=path("M503 94H615V145H503Z",light,ink,2);
+  a+=path("M556 97H615V145H556Z","#8da7a8");
+  a+=path("M542 97H614V148H542Z","url(#etch)");
+  a+=path("M601 103V146M608 103V146M516 104V141M521 104V141","none",ink,1);
+  for(let x of [481,492,526,543,569,586,623,636,647]){
+    let y=x<503||x>615?128:115;
+    a+=path("M"+x+" "+y+"h7v14h-7Z",ink)+path("M"+(x+1)+" "+(y+2)+"h4v7h-4Z",gold);
+  }
+  a+=path("M501 96A58 58 0 0 1 617 96Z",light,ink,2.5);
+  a+=path("M550 39Q581 47 582 96H617Q615 38 550 39Z","#87a4a7");
+  a+=path("M558 39Q598 50 594 96H616Q612 43 558 39Z","url(#etch)");
+  a+=path("M501 87H617M506 71H610M517 55H600M559 38Q599 45 602 95M559 38Q569 48 570 96M559 38Q518 45 513 95","none",blue,1);
+  a+=path("M518 96Q519 57 541 41L560 38Q542 54 542 96Z",ink,ink,2);
+  a+=path("M514 95Q517 57 538 41L543 40Q522 58 520 95Z",paper,ink,1.5);
+  a+=path("M543 94Q542 55 560 37H566Q548 54 549 94Z",paper,ink,1.6);
+  a+='<g transform="translate(534 77) rotate(32)">'+path("M-57 -7H-16V7H-57Z",light,ink,2)+path("M-56 2H-16V7H-56Z",blue)+path("M-63 -10H-55V10H-63ZM-25 -9H-20V9H-25Z",ink)+path("M-52 -7V7","none",gold,3)+path("M-20 -5H5V5H-20Z",ink)+'</g>';
+  a+=path("M495 94H622V101H495ZM500 104H617V106H500Z",ink);
+  a+=path("M495 87H622M497 98H619","none",paper,1.3);
+  a+=path("M495 86H622","none",ink,1.4);
+  for(let x=496;x<623;x+=9)a+=path("M"+x+" 86v9","none",ink,1.25);
+  a+=path("M608 61V23M604 29H612","none",ink,1.4)+dot(608,22,2,gold)+'</g>';
+  const hill=[[145,181],[286,175],[315,177],[375,165],[417,172],[475,144],[508,139],[552,142],[584,137],[661,145],[727,159],[810,136]];
+  a+=ridge(hill,5,ink);
+  for(let i=0;i<120;i++){
+    const x=385+rand()*420,y=149+rand()*32;
+    if(y>144+Math.abs(x-580)*.12)a+=path("M"+x+" "+y+"l"+(-rand()*25)+" "+rand()*5,"none","#59818b",.75);
+  }
+  for(let i=0;i<100;i++){
+    let x=242+rand()*568;
+    if(x>484&&x<656)continue;
+    a+=pine(x,181-Math.max(0,1-Math.abs(x-500)/140)*30-rand()*6,7+rand()*29,ink);
+  }
+  for(const [x,y,h] of [[344,179,38],[398,175,49],[440,163,65],[451,161,43],[467,155,52],[679,156,63],[699,159,44],[735,167,60],[755,166,75],[768,165,54],[798,158,66]])a+=pine(x,y,h,ink);
+  $("#panorama").innerHTML=a+"</g>";
+}
+drawSky();
+</script>
+</body>
+</html>

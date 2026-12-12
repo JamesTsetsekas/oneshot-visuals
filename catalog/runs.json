@@ -1252,5 +1252,185 @@
     "sourceHash": "b4f0c5fb27ff889d5429352f2f16118b52fc5a50d050b791c6f7951173250443",
     "validation": "captures/VIS-P6-sol62/validation.json",
     "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P1-astra63",
+    "promptId": "VIS-P1",
+    "modelId": "astra63",
+    "directory": "builds/VIS-P1/astra63",
+    "status": "complete",
+    "requestedModel": "gpt-6.3-astra",
+    "effort": "high",
+    "provider": "codex",
+    "promptHash": "e60954c75ef9dd2ed31ead0c1d76751af6192d4a0fb09ae072a07d4f4d23e10e",
+    "score": null,
+    "cohort": "2026-12-gpt63",
+    "completedEventReceivedAt": "2026-12-12T05:11:13.198Z",
+    "settings": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P1 · GPT-6.3 Astra high · one-shot](t3-thread://v2/da7c5f3f-02f3-402b-b28b-6711784b70b2/thread:delegated-task:command%3Amcp%3A5fe4408b-b017-4381-bc0e-b1b10636960a%3Adelegate-task%3Aoneshot-astra63-vis-p1)",
+    "launchedAt": "2026-12-12T04:58:57.640Z",
+    "elapsedSeconds": 725,
+    "poster": "captures/VIS-P1-astra63/2026-12-12T05-11-14-687Z-51352/poster.png",
+    "clip": null,
+    "source": "sources/VIS-P1-astra63/index.html.txt",
+    "notes": "sources/VIS-P1-astra63/NOTES.md.txt",
+    "sourceHash": "4ca6f61bcee0977db7bbba3fb5a363ee1bcdca07f9ee74190a05e440ffaf9070",
+    "validation": "captures/VIS-P1-astra63/validation.json",
+    "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P2-astra63",
+    "promptId": "VIS-P2",
+    "modelId": "astra63",
+    "directory": "builds/VIS-P2/astra63",
+    "status": "complete",
+    "requestedModel": "gpt-6.3-astra",
+    "effort": "high",
+    "provider": "codex",
+    "promptHash": "1c5393f5add4335b85ab44ccf87546538c7450df6d505de8dd33fe2c555be7d5",
+    "score": null,
+    "cohort": "2026-12-gpt63",
+    "completedEventReceivedAt": "2026-12-12T05:09:35.884Z",
+    "settings": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P2 · GPT-6.3 Astra high · one-shot](t3-thread://v2/da7c5f3f-02f3-402b-b28b-6711784b70b2/thread:delegated-task:command%3Amcp%3A5fe4408b-b017-4381-bc0e-b1b10636960a%3Adelegate-task%3Aoneshot-astra63-vis-p2)",
+    "launchedAt": "2026-12-12T04:59:02.615Z",
+    "elapsedSeconds": 623,
+    "poster": "captures/VIS-P2-astra63/2026-12-12T05-09-37-687Z-10280/poster.png",
+    "clip": null,
+    "source": "sources/VIS-P2-astra63/index.html.txt",
+    "notes": "sources/VIS-P2-astra63/NOTES.md.txt",
+    "sourceHash": "6a3e6b811c96108672029fa78eb249be32db6ea5250b51d152c7c99d1edd9d3d",
+    "validation": "captures/VIS-P2-astra63/validation.json",
+    "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P3-astra63",
+    "promptId": "VIS-P3",
+    "modelId": "astra63",
+    "directory": "builds/VIS-P3/astra63",
+    "status": "complete",
+    "requestedModel": "gpt-6.3-astra",
+    "effort": "high",
+    "provider": "codex",
+    "promptHash": "3e24503ab8f4f3e1f8f5bb384f17758f8638045ed1fa704a106a3d473c6b155e",
+    "score": null,
+    "cohort": "2026-12-gpt63",
+    "completedEventReceivedAt": "2026-12-12T05:08:47.397Z",
+    "settings": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P3 · GPT-6.3 Astra high · one-shot](t3-thread://v2/da7c5f3f-02f3-402b-b28b-6711784b70b2/thread:delegated-task:command%3Amcp%3A5fe4408b-b017-4381-bc0e-b1b10636960a%3Adelegate-task%3Aoneshot-astra63-vis-p3)",
+    "launchedAt": "2026-12-12T04:59:07.767Z",
+    "elapsedSeconds": 567,
+    "poster": "captures/VIS-P3-astra63/2026-12-12T05-08-48-436Z-71460/poster.png",
+    "clip": "captures/VIS-P3-astra63/2026-12-12T05-08-48-436Z-71460/clip.webm",
+    "source": "sources/VIS-P3-astra63/index.html.txt",
+    "notes": "sources/VIS-P3-astra63/NOTES.md.txt",
+    "sourceHash": "f2d2f0925b68fce37f650be200b2e569364cae610782d3b5d7dee011b7801397",
+    "validation": "captures/VIS-P3-astra63/validation.json",
+    "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P4-astra63",
+    "promptId": "VIS-P4",
+    "modelId": "astra63",
+    "directory": "builds/VIS-P4/astra63",
+    "status": "complete",
+    "requestedModel": "gpt-6.3-astra",
+    "effort": "high",
+    "provider": "codex",
+    "promptHash": "aef9f69310f1b9b013178c328791bdd9928e7328f67b50674aac1e4a34639933",
+    "score": null,
+    "cohort": "2026-12-gpt63",
+    "completedEventReceivedAt": "2026-12-12T05:12:09.171Z",
+    "settings": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P4 · GPT-6.3 Astra high · one-shot](t3-thread://v2/da7c5f3f-02f3-402b-b28b-6711784b70b2/thread:delegated-task:command%3Amcp%3A5fe4408b-b017-4381-bc0e-b1b10636960a%3Adelegate-task%3Aoneshot-astra63-vis-p4)",
+    "launchedAt": "2026-12-12T04:59:12.957Z",
+    "elapsedSeconds": 767,
+    "poster": "captures/VIS-P4-astra63/2026-12-12T05-12-10-160Z-29768/poster.png",
+    "clip": "captures/VIS-P4-astra63/2026-12-12T05-12-10-160Z-29768/clip.webm",
+    "source": "sources/VIS-P4-astra63/index.html.txt",
+    "notes": "sources/VIS-P4-astra63/NOTES.md.txt",
+    "sourceHash": "374465375664ff65154fe7b187aa3725caace11ba884a9006af7e37fc32ca7e9",
+    "validation": "captures/VIS-P4-astra63/validation.json",
+    "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P5-astra63",
+    "promptId": "VIS-P5",
+    "modelId": "astra63",
+    "directory": "builds/VIS-P5/astra63",
+    "status": "complete",
+    "requestedModel": "gpt-6.3-astra",
+    "effort": "high",
+    "provider": "codex",
+    "promptHash": "e5bc65c078154e7e68367d907edded325840b27ffce862759a2f438d4f446376",
+    "score": null,
+    "cohort": "2026-12-gpt63",
+    "completedEventReceivedAt": "2026-12-12T05:10:17.902Z",
+    "settings": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P5 · GPT-6.3 Astra high · one-shot](t3-thread://v2/da7c5f3f-02f3-402b-b28b-6711784b70b2/thread:delegated-task:command%3Amcp%3A5fe4408b-b017-4381-bc0e-b1b10636960a%3Adelegate-task%3Aoneshot-astra63-vis-p5)",
+    "launchedAt": "2026-12-12T04:59:18.040Z",
+    "elapsedSeconds": 651,
+    "poster": "captures/VIS-P5-astra63/2026-12-12T05-10-19-651Z-25228/poster.png",
+    "clip": null,
+    "source": "sources/VIS-P5-astra63/index.html.txt",
+    "notes": "sources/VIS-P5-astra63/NOTES.md.txt",
+    "sourceHash": "3f70f5a7da71c76faecd9093dee0f8082fe0505ebc9e77e7503a42ae419c0772",
+    "validation": "captures/VIS-P5-astra63/validation.json",
+    "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P6-astra63",
+    "promptId": "VIS-P6",
+    "modelId": "astra63",
+    "directory": "builds/VIS-P6/astra63",
+    "status": "complete",
+    "requestedModel": "gpt-6.3-astra",
+    "effort": "high",
+    "provider": "codex",
+    "promptHash": "a5e2dc21faef68a3a37d3d66883c3f45fd2eac441bff4b47aac8ab129a3089a7",
+    "score": null,
+    "cohort": "2026-12-gpt63",
+    "completedEventReceivedAt": "2026-12-12T05:11:31.575Z",
+    "settings": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P6 · GPT-6.3 Astra high · one-shot](t3-thread://v2/da7c5f3f-02f3-402b-b28b-6711784b70b2/thread:delegated-task:command%3Amcp%3A5fe4408b-b017-4381-bc0e-b1b10636960a%3Adelegate-task%3Aoneshot-astra63-vis-p6)",
+    "launchedAt": "2026-12-12T04:59:23.184Z",
+    "elapsedSeconds": 701,
+    "poster": "captures/VIS-P6-astra63/2026-12-12T05-11-33-108Z-18280/poster.png",
+    "clip": null,
+    "source": "sources/VIS-P6-astra63/index.html.txt",
+    "notes": "sources/VIS-P6-astra63/NOTES.md.txt",
+    "sourceHash": "86f7581b8cd9a454a9ff2949fb4ba01373e2c2ff325da515a1d4787b06685ccb",
+    "validation": "captures/VIS-P6-astra63/validation.json",
+    "captureStatus": "captured"
   }
 ]
