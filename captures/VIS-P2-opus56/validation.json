@@ -1,0 +1,23 @@
+{
+  "runId": "VIS-P2-opus56",
+  "capturedAt": "2026-12-22T20:48:09.518Z",
+  "playwrightVersion": "1.65.0",
+  "browserVersion": "158.0.8127.18",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "deviceScaleFactor": 1,
+  "status": "captured",
+  "sourceHash": "f571450c8612e6a48288a99e13caa76de941374fda65114ec82758fc57660dc2",
+  "bytes": 39423,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "networkAttempts": [],
+  "svgPresent": true,
+  "poster": "captures/VIS-P2-opus56/2026-12-22T20-48-09-518Z-92969/poster.png",
+  "clip": null,
+  "frames": [],
+  "errors": [],
+  "captureElapsedSeconds": 0.419
+}

@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear Skies Ledger</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --page:#f3f5f8; --ink:#0f1a30; --soft:#47546b; --rule:#c8d0dc; --night:#0c1c4a; --pale:#e3e9f3;
+  --pin:#a8104f; --white:#fff;
+  --pad:clamp(24px,2.5vw,48px);
+  --cols:clamp(150px,11.6vw,214px) clamp(82px,6.4vw,118px) clamp(100px,7.2vw,132px) clamp(118px,9.4vw,172px) repeat(12,minmax(0,1fr));
+  --ease:cubic-bezier(.3,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--page);color:var(--ink);
+  font:14px/1.35 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;margin:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* ---------- masthead ---------- */
+.mast{background:var(--night);color:#fff;padding:clamp(10px,1.9vh,20px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:end}
+h1{margin:0;font-size:clamp(25px,3.9vh,38px);line-height:1.15;font-weight:650;letter-spacing:-.015em}
+.take{margin:3px 0 0;font-size:clamp(15px,2vh,19px);line-height:1.35;color:#e6ecfa}
+.notes{font-size:clamp(13px,1.55vh,14.5px);line-height:1.45;color:#cdd8f0;margin:0}
+.notes b{color:#fff;font-weight:600}
+.notes span{display:block}
+
+/* ---------- controls ---------- */
+.bar{padding:clamp(8px,1.4vh,14px) var(--pad) 0}
+.tools{display:flex;gap:clamp(18px,2.4vw,44px);align-items:center}
+.grp{display:flex;align-items:center;gap:6px}
+.lab{font-weight:600;color:var(--soft);margin-right:3px}
+.btn{height:32px;display:inline-flex;align-items:center;gap:7px;padding:0 11px 0 6px;border:1px solid #aab5c6;border-radius:6px;background:#fff;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn:active{background:var(--pale)}
+kbd{font:600 12px/1 "Segoe UI",system-ui,Arial,sans-serif;flex:none;min-width:20px;height:20px;padding:0 5px;display:inline-grid;place-items:center;border-radius:4px;background:var(--pale);color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sw{width:28px;height:16px;border-radius:9px;background:#77849b;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s}
+[aria-pressed=true] .sw{background:#5f86d6}
+[aria-pressed=true] .sw::after{transform:translateX(12px)}
+.seg{display:inline-flex;gap:1px}
+.seg i{font-style:normal;font-size:13px;line-height:20px;padding:0 7px;border-radius:4px;color:var(--soft)}
+.seg i.on{background:var(--ink);color:#fff;font-weight:600}
+.state{margin:clamp(6px,1vh,10px) 0 0;color:var(--soft);white-space:nowrap}
+.state b{color:var(--ink);font-weight:600}
+.state span+span{margin-left:22px}
+
+/* ---------- ledger ---------- */
+.ledger{position:relative;margin:clamp(4px,.9vh,10px) var(--pad) 0;display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.head,.row{display:grid;grid-template-columns:var(--cols)}
+.head{align-items:end;padding-bottom:5px}
+.corner{grid-column:1/5;grid-row:1;align-self:end;padding:0 14px 1px 0;text-align:right;color:var(--soft);line-height:1.35}
+.corner b{display:block;color:var(--ink);font-weight:600}
+.ch{grid-row:2;font-size:12px;line-height:1.3;color:var(--soft);align-self:end}
+.ch b{display:block;font-size:14px;color:var(--ink);font-weight:600;white-space:nowrap}
+.mh{grid-row:1/3;text-align:center;cursor:default;padding-top:4px;border-radius:5px 5px 0 0}
+.tag{display:block;height:15px;font-size:12px;line-height:15px;color:var(--soft)}
+.plot{display:flex;flex-direction:column;justify-content:flex-end;height:clamp(60px,9.4vh,100px);border-bottom:1.5px solid var(--ink)}
+.tot{font-size:14px;line-height:18px;font-weight:600}
+.colm{width:46%;margin:0 auto;background:#8995ab;transition:height .3s var(--ease),background .2s}
+.mh.ext .colm{background:var(--ink)}
+.mn{display:block;width:fit-content;margin:0 auto;padding:0 7px;border-radius:4px;font-weight:600;font-size:14px;line-height:18px;margin-top:3px}
+.dn{display:block;font-size:12px;line-height:14px;color:var(--soft)}
+.mh.cross .mn{background:var(--ink);color:#fff}
+.stage{position:relative;min-height:0;background:repeating-linear-gradient(to bottom,var(--rule) 0 1px,transparent 1px 12.5%);border-bottom:1px solid var(--rule)}
+.row{position:absolute;left:0;top:0;width:100%;height:12.5%;align-items:center;transform:translateY(calc(var(--i)*100%));transition:opacity .2s}
+.row.fade{opacity:.35}
+.row.off{visibility:hidden;opacity:0;pointer-events:none}
+.name{justify-self:start;border:0;background:none;padding:4px 7px;margin-left:-7px;border-radius:5px;font-size:clamp(15px,1.02vw,17.5px);font-weight:600;white-space:nowrap;text-align:left}
+.name:hover{background:#dbe2ee}
+.name[aria-pressed=true]{background:var(--ink);color:#fff}
+.row.cross .name:not([aria-pressed=true]){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.num{font-size:15px;line-height:1.2}
+.num b{font-weight:600}
+.meter{display:block;height:4px;background:#d5dce7;margin-top:3px;margin-right:16px}
+.meter i{display:block;height:100%;background:#5f6d86}
+.dots{display:flex;gap:2px;margin-top:3px}
+.dots i{width:6px;height:4px;background:#d5dce7}
+.dots i.on{background:#5f6d86}
+.cell{height:100%;padding:2px 1.5px 1px;outline:0;cursor:pointer;min-width:0}
+.fill{position:relative;height:100%;border-radius:3px;display:grid;place-items:center;font-size:clamp(16px,1.2vw,21px);font-weight:600;transition:background-color .3s,color .2s}
+.dip{position:absolute;left:4px;bottom:3px;width:10px;height:8px;fill:currentColor}
+.badge{position:absolute;right:2px;top:2px;width:17px;height:17px;border-radius:50%;background:var(--pin);color:#fff;font-size:12px;line-height:17px;font-weight:700;text-align:center;box-shadow:0 0 0 1.5px #fff;display:none}
+.pinned .fill{box-shadow:inset 0 0 0 3px var(--pin),inset 0 0 0 4.5px #fff}
+.pinned .badge{display:block}
+@media (max-height:880px){.pinned .v{transform:translateY(5px)}}   /* short rows: keep the digits clear of the badge */
+#ring{position:absolute;z-index:4;pointer-events:none;border-radius:6px;border:3px solid var(--ink);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #fff;visibility:hidden}
+#band{position:absolute;z-index:3;pointer-events:none;top:0;bottom:-1px;border:2.5px solid var(--ink);border-radius:6px;visibility:hidden}
+#gone{position:absolute;left:0;height:12.5%;display:flex;align-items:center;color:var(--soft);visibility:hidden}
+
+/* ---------- readout ---------- */
+#tip{position:fixed;z-index:10;left:0;top:0;width:252px;padding:9px 13px 10px;border-radius:7px;background:var(--ink);color:#fff;pointer-events:none;visibility:hidden;box-shadow:0 0 0 1.5px #fff,0 6px 18px rgba(15,26,48,.28)}
+#tip h2{margin:0;font-size:14px;line-height:1.35;font-weight:600;color:#d5def0}
+#tip p{margin:0;line-height:1.45}
+#tip .big{font-size:20px;font-weight:650;line-height:1.35}
+#tip s{position:absolute;width:12px;height:12px;background:var(--ink);transform:rotate(45deg);margin-left:-6px}
+
+/* ---------- dock ---------- */
+.dock{padding:clamp(8px,1.5vh,16px) var(--pad) clamp(10px,1.7vh,18px);display:grid;grid-template-columns:clamp(350px,27vw,480px) minmax(0,1fr) auto;column-gap:clamp(24px,2.6vw,48px);align-items:start}
+.dock h2{margin:0 0 5px;font-size:14px;line-height:18px;font-weight:600;white-space:nowrap}
+.scale{position:relative;height:12px;border-radius:2px}
+#here{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:var(--ink);box-shadow:0 0 0 1.5px #fff;visibility:hidden}
+.ticks{position:relative;height:17px;font-size:12px;line-height:17px;margin-top:1px}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.key{display:flex;align-items:center;gap:7px;font-size:13px;line-height:18px;margin-top:3px;white-space:nowrap}
+.key svg{width:10px;height:8px;flex:none}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;min-height:58px}
+.cmp>div{border-left:3px solid var(--rule);padding:0 0 0 9px;min-width:0;white-space:nowrap}
+.cmp>div.has{border-color:var(--pin)}
+.cmp>div.diff{border-color:var(--ink)}
+.cmp .hint{grid-column:1/4;white-space:normal;color:var(--soft)}
+.cmp small{display:block;font-size:13px;line-height:18px;color:var(--soft)}
+.cmp strong{display:block;font-size:18px;line-height:23px;font-weight:650}
+.cmp em{font-style:normal;font-weight:700;color:var(--pin)}
+.pad{display:grid;grid-template-columns:repeat(4,34px) auto;gap:6px}
+.pad .btn{height:28px}
+.pad .ar{padding:0;justify-content:center}
+.pad .ar kbd{background:none}
+.pad .wide{grid-column:span 4}
+.boot *,.boot *::after{transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
+</style>
+</head>
+<body class="boot">
+<header class="mast">
+  <div>
+    <h1>Clear Skies Ledger</h1>
+    <p class="take">Ember Dunes had the most clear nights, 298 of 365, though it sits 1,990 m lower than Ninefold Mesa, the highest site.</p>
+  </div>
+  <p class="notes"><span><b>Clear night:</b> under 20 percent cloud cover</span><span>Synthetic data prepared for this benchmark</span></p>
+</header>
+
+<section class="bar" aria-label="Controls">
+  <div class="tools">
+    <div class="grp" role="group" aria-label="Sort sites">
+      <span class="lab">Sort</span>
+      <button class="btn" data-sort="0"><kbd>0</kbd>Original order</button>
+      <button class="btn" data-sort="1"><kbd>1</kbd>Annual total</button>
+      <button class="btn" data-sort="2"><kbd>2</kbd>Elevation</button>
+      <button class="btn" data-sort="3"><kbd>3</kbd>Bortle class</button>
+    </div>
+    <div class="grp"><button class="btn" id="bMode" aria-pressed="false"><kbd>D</kbd>Deviation mode<span class="sw"></span></button></div>
+    <div class="grp"><button class="btn" id="bFilt"><kbd>B</kbd>Bortle filter<span class="seg" id="seg"><i>All</i><i>1–3</i><i>4–6</i><i>7–9</i></span></button></div>
+  </div>
+  <p class="state" id="state" role="status"></p>
+</section>
+
+<main class="ledger" id="ledger" role="grid" aria-label="Clear nights by site and month">
+  <div class="head" role="row" id="head">
+    <div class="corner" id="corner"></div>
+    <div class="ch" role="columnheader" style="grid-column:1"><b>Site</b>click a name to isolate</div>
+    <div class="ch" role="columnheader" style="grid-column:2"><b>Elevation</b>metres</div>
+    <div class="ch" role="columnheader" style="grid-column:3"><b>Bortle class</b>1 is darkest</div>
+    <div class="ch" role="columnheader" style="grid-column:4"><b>Annual total</b>nights of 365</div>
+  </div>
+  <div class="stage" id="stage" role="rowgroup">
+    <div id="gone"></div>
+    <div id="ring"></div>
+  </div>
+  <div id="band"></div>
+</main>
+
+<footer class="dock">
+  <section aria-label="Legend">
+    <h2 id="lgT"></h2>
+    <div class="scale" id="scale"><div id="here"></div></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="key"><svg viewBox="0 0 10 8" aria-hidden="true"><path d="M0 0H10L5 8Z" fill="#0f1a30"/></svg>10 or more nights below that site’s own monthly mean</div>
+  </section>
+  <section aria-label="Pinned values" aria-live="polite">
+    <h2>Compare two values</h2>
+    <div class="cmp" id="cmp"></div>
+  </section>
+  <section aria-label="Keyboard reading controls">
+    <h2>Step through values</h2>
+    <div class="pad">
+      <button class="btn ar" data-mv="ArrowLeft" aria-label="Move left"><kbd>←</kbd></button>
+      <button class="btn ar" data-mv="ArrowUp" aria-label="Move up"><kbd>↑</kbd></button>
+      <button class="btn ar" data-mv="ArrowDown" aria-label="Move down"><kbd>↓</kbd></button>
+      <button class="btn ar" data-mv="ArrowRight" aria-label="Move right"><kbd>→</kbd></button>
+      <span></span>
+      <button class="btn wide" id="bPin"><kbd>Enter</kbd>Pin / unpin</button>
+      <button class="btn" id="bEsc"><kbd>Esc</kbd>Clear</button>
+    </div>
+  </section>
+</footer>
+<div id="tip" aria-hidden="true"></div>
+
+<script>
+(function(){
+"use strict";
+var M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+var S=[
+ ["Kestrel Ridge",1840,2,[12,11,14,17,20,24,25,24,23,21,15,11]],
+ ["Saltmarsh Point",6,6,[8,9,11,12,10,9,12,13,15,14,10,8]],
+ ["Quarry Hollow",230,5,[9,10,12,14,15,17,18,17,16,14,10,8]],
+ ["Ninefold Mesa",2410,1,[24,23,26,27,25,18,9,8,17,26,25,24]],
+ ["Larch Basin",1180,3,[5,6,11,16,21,25,27,27,24,18,9,5]],
+ ["Brightwater Pier",14,8,[7,8,9,10,11,12,13,12,12,11,8,7]],
+ ["Ember Dunes",420,2,[26,24,27,28,29,27,20,14,22,28,27,26]],
+ ["Foxglove Fell",690,4,[10,11,13,15,18,19,20,18,11,7,6,8]]
+].map(function(a,i){
+  var t=a[3].reduce(function(x,y){return x+y},0);
+  return {id:i,name:a[0],elev:a[1],bort:a[2],v:a[3],total:t,mean:t/12};
+});
+var FILT=[[1,9,"all Bortle classes"],[1,3,"Bortle 1 to 3 only"],[4,6,"Bortle 4 to 6 only"],[7,9,"Bortle 7 to 9 only"]];
+var SORTW=["original order","annual total, high to low","elevation, high to low","Bortle class, dark to bright"];
+var MS=340, EASE="cubic-bezier(.3,.7,.2,1)";
+var calm=window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* state */
+var sort=0, dev=false, filt=0, focus=null, hover=null, month=null, sel=null, pins=[null,null], lastPin=1;
+var order=[];   /* visible site ids, top to bottom */
+
+/* formatting */
+function $(id){return document.getElementById(id)}
+function fmtN(n){return String(n).replace(/\B(?=(\d{3})+$)/g,",")}
+function signed(x){var a=Math.abs(x).toFixed(1);return a==="0.0"?a:(x<0?"\u2212":"+")+a}
+function diffOf(s,m){return (S[s].v[m]*12-S[s].total)/12}
+function pct(s,m){return Math.round(S[s].v[m]*100/DAYS[m])}
+function nights(n){return n+(n===1?" clear night":" clear nights")}
+
+/* colour: both scales interpolate linearly in sRGB, like the CSS gradient in the legend */
+var SEQ=[[0,"#e9eef6"],[8,"#c3d1e8"],[16,"#86a2d0"],[24,"#36569c"],[31,"#0c1c4a"]];
+var DIV=[[-15,"#7a3300"],[-10,"#c4620f"],[-5,"#f0b57c"],[0,"#f5f4f1"],[5,"#9fc3e4"],[10,"#3c7ab8"],[15,"#0b3f78"]];
+function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function color(st,x){
+  x=Math.max(st[0][0],Math.min(st[st.length-1][0],x));
+  for(var i=1;i<st.length-1&&x>st[i][0];i++){}
+  var a=rgb(st[i-1][1]),b=rgb(st[i][1]),k=(x-st[i-1][0])/(st[i][0]-st[i-1][0]);
+  return a.map(function(c,j){return Math.round(c+(b[j]-c)*k)});
+}
+function lum(c){var l=c.map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*l[0]+.7152*l[1]+.0722*l[2]}
+function inkOn(c){var L=lum(c)+.05;return 1.05/L>L/.05?"#ffffff":"#000000"}
+function grad(st){var a=st[0][0],w=st[st.length-1][0]-a;return "linear-gradient(to right,"+st.map(function(s){return s[1]+" "+((s[0]-a)/w*100)+"%"}).join(",")+")"}
+
+/* ---------- build ---------- */
+var stage=$("stage"),ledger=$("ledger"),head=$("head"),tip=$("tip"),ring=$("ring"),band=$("band"),gone=$("gone"),here=$("here");
+var maxElev=Math.max.apply(null,S.map(function(s){return s.elev}));
+var mh=M.map(function(m,i){
+  var d=document.createElement("div");
+  d.className="mh";d.dataset.m=i;d.style.gridColumn=i+5;d.setAttribute("role","columnheader");
+  d.innerHTML='<div class="plot"><span class="tag"></span><span class="tot"></span><div class="colm"></div></div><span class="mn">'+m.slice(0,3)+'</span><span class="dn">'+DAYS[i]+' nights</span>';
+  head.appendChild(d);
+  return {el:d,tag:d.querySelector(".tag"),tot:d.querySelector(".tot"),bar:d.querySelector(".colm")};
+});
+var rows=S.map(function(s){
+  var r=document.createElement("div"),dots="",i;
+  r.className="row";r.dataset.s=s.id;r.setAttribute("role","row");
+  for(i=1;i<=9;i++)dots+='<i'+(i<=s.bort?' class="on"':'')+'></i>';
+  r.innerHTML='<div role="rowheader"><button class="name" aria-pressed="false">'+s.name+'</button></div>'+
+    '<div class="num" role="gridcell">'+fmtN(s.elev)+' m<span class="meter"><i style="width:'+s.elev/maxElev*100+'%"></i></span></div>'+
+    '<div class="num" role="gridcell">'+s.bort+'<span class="dots">'+dots+'</span></div>'+
+    '<div class="num" role="gridcell"><b>'+s.total+'</b><span class="meter"><i style="width:'+s.total/365*100+'%"></i></span></div>';
+  var cells=s.v.map(function(v,m){
+    var c=document.createElement("div");
+    c.className="cell";c.dataset.m=m;c.tabIndex=-1;c.setAttribute("role","gridcell");
+    c.setAttribute("aria-label",s.name+", "+M[m]+": "+nights(v)+", "+pct(s.id,m)+" percent of the month, "+signed(diffOf(s.id,m))+" from the site mean");
+    c.innerHTML='<div class="fill"><span class="v"></span>'+(diffOf(s.id,m)<=-10?'<svg class="dip" viewBox="0 0 10 8" aria-hidden="true"><path d="M0 0H10L5 8Z"/></svg>':'')+'<span class="badge"></span></div>';
+    r.appendChild(c);
+    return {el:c,fill:c.firstChild,v:c.querySelector(".v"),badge:c.querySelector(".badge")};
+  });
+  stage.insertBefore(r,gone);
+  return {el:r,name:r.querySelector(".name"),cells:cells,on:false,anim:null};
+});
+
+/* ---------- drawing ---------- */
+function computeOrder(){
+  var f=FILT[filt],a=S.filter(function(s){return s.bort>=f[0]&&s.bort<=f[1]});
+  if(sort)a.sort(function(x,y){
+    var d=sort===1?0:sort===2?y.elev-x.elev:x.bort-y.bort;
+    return d||y.total-x.total||(x.name<y.name?-1:1);
+  });
+  return a.map(function(s){return s.id});
+}
+function play(o,frames){
+  if(o.anim)o.anim.cancel();
+  o.anim=calm.matches?null:o.el.animate(frames,{duration:MS,easing:EASE});
+}
+function layout(first){
+  var top=stage.getBoundingClientRect().top,act=document.activeElement;
+  var was=rows.map(function(r){return {on:r.on,y:r.el.getBoundingClientRect().top-top,o:getComputedStyle(r.el).opacity}});
+  order=computeOrder();
+  rows.forEach(function(r,i){r.on=order.indexOf(i)>=0});
+  if(focus&&!rows[focus.s].on)focus=null;
+  if(sel!==null&&!rows[sel].on)sel=null;
+  hover=null;
+  order.forEach(function(id,i){
+    rows[id].el.style.setProperty("--i",i);
+    stage.insertBefore(rows[id].el,gone);      /* keep reading and Tab order equal to what is seen */
+  });
+  rows.forEach(function(r){r.el.classList.toggle("off",!r.on)});
+  if(act&&act!==document.activeElement){
+    if(!act.closest(".off"))act.focus({preventScroll:true});
+  }
+  paintSelection();
+  var h=stage.clientHeight/8;
+  if(!first)rows.forEach(function(r,i){
+    var w=was[i],y=order.indexOf(i)*h;
+    if(r.on&&w.on)play(r,[{transform:"translateY("+w.y+"px)"},{transform:"translateY("+y+"px)"}]);
+    else if(r.on)play(r,[{opacity:0},{}]);
+    else if(w.on)play(r,[{opacity:w.o,visibility:"visible"},{opacity:0,visibility:"visible"}]);
+  });
+  if(!first&&focus&&!calm.matches){
+    ring.animate([{transform:"translateY("+(was[focus.s].y-order.indexOf(focus.s)*h)+"px)"},{transform:"none"}],{duration:MS,easing:EASE});
+  }
+  /* month totals for the sites shown */
+  var t=M.map(function(_,m){return order.reduce(function(a,s){return a+S[s].v[m]},0)});
+  var hi=Math.max.apply(null,t),lo=Math.min.apply(null,t);
+  mh.forEach(function(o,m){
+    o.tot.textContent=t[m];
+    o.tag.textContent=t[m]===hi?"most":t[m]===lo?"fewest":"";
+    o.el.classList.toggle("ext",t[m]===hi||t[m]===lo);
+    o.bar.style.height="calc((100% - 33px) * "+(t[m]/hi)+")";
+    o.el.setAttribute("aria-label",M[m]+", total "+t[m]+" clear nights");
+  });
+  var n=order.length,sum=order.reduce(function(a,s){return a+S[s].total},0);
+  $("corner").innerHTML="<b>Total clear nights by month</b>"+(n===8?"all 8 sites":n===1?"1 site shown":n+" sites shown")+", "+fmtN(sum)+" in the year";
+  gone.style.visibility=n<8?"visible":"hidden";
+  gone.style.top=n*12.5+"%";
+  gone.textContent=n<8?(8-n)+" sites are hidden by the filter. Press B for the next Bortle range.":"";
+  document.querySelectorAll("[data-sort]").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.sort===sort))});
+  Array.prototype.forEach.call($("seg").children,function(e,i){e.className=i===filt?"on":""});
+  $("bFilt").setAttribute("aria-label","B, Bortle filter, now "+FILT[filt][2]);
+  paintState();paintPins();paintActive();
+}
+function paintMode(){
+  rows.forEach(function(r,s){r.cells.forEach(function(c,m){
+    var x=dev?diffOf(s,m):S[s].v[m],k=color(dev?DIV:SEQ,x);
+    c.v.textContent=dev?signed(x):x;
+    c.fill.style.backgroundColor="rgb("+k.join(",")+")";
+    c.fill.style.color=inkOn(k);
+  })});
+  $("bMode").setAttribute("aria-pressed",String(dev));
+  $("lgT").textContent=dev?"Deviation mode: nights from the site mean":"Absolute mode: clear nights in the month";
+  $("scale").style.background=grad(dev?DIV:SEQ);
+  $("ticks").innerHTML=(dev?[[-15,"\u221215"],[-10,"\u221210"],[-5,"\u22125"],[0,"0"],[5,"+5"],[10,"+10"],[15,"+15"]]:[[0,"0 nights"],[10,"10"],[20,"20"],[31,"31 nights"]])
+    .map(function(t){return '<span style="left:'+scaleX(t[0])+'%">'+t[1]+'</span>'}).join("");
+  paintState();paintPins();paintActive();
+}
+function scaleX(x){return dev?(x+15)/30*100:x/31*100}
+function paintState(){
+  $("state").innerHTML="<span>Sort: <b>"+SORTW[sort]+"</b></span> <span>Filter: <b>"+FILT[filt][2]+"</b> ("+order.length+" of 8 sites)</span> <span>Mode: <b>"+
+    (dev?"deviation":"absolute")+"</b>, each number is "+(dev?"nights above or below that site\u2019s monthly mean":"clear nights in that month")+"</span>";
+}
+function paintSelection(){
+  rows.forEach(function(r,i){
+    r.el.classList.toggle("fade",sel!==null&&sel!==i);
+    r.name.setAttribute("aria-pressed",String(sel===i));
+  });
+}
+function paintPins(){
+  rows.forEach(function(r,s){r.cells.forEach(function(c,m){
+    var k=pinAt(s,m);
+    c.el.classList.toggle("pinned",k>=0);
+    c.el.setAttribute("aria-selected",String(k>=0));
+    c.badge.textContent=k<0?"":"AB"[k];
+  })});
+  var box=$("cmp");
+  if(!pins[0]&&!pins[1]){box.innerHTML='<div class="hint">Click a value, or step to it and press Enter, to pin it here.<br>Pin a second value to see the difference.</div>';return}
+  var h=pins.map(function(p,i){
+    if(!p)return "<div><small>Pin a second value</small></div>";
+    return '<div class="has"><small><em>'+"AB"[i]+"</em> "+S[p.s].name+", "+M[p.m].slice(0,3)+"</small><strong>"+nights(S[p.s].v[p.m])+"</strong><small>"+
+      pct(p.s,p.m)+"%, "+signed(diffOf(p.s,p.m))+" vs mean</small></div>";
+  }).join("");
+  if(pins[0]&&pins[1]){
+    var a=pins[0],b=pins[1],d=S[a.s].v[a.m]-S[b.s].v[b.m],e=diffOf(a.s,a.m)-diffOf(b.s,b.m);
+    h+='<div class="diff"><small>Difference, A minus B</small><strong>'+(d>0?"+":d<0?"\u2212":"")+nights(Math.abs(d))+"</strong><small>"+
+      (dev?signed(e)+" in deviation":d>0?"A has more than B":d<0?"A has fewer than B":"A and B are equal")+"</small></div>";
+  }
+  box.innerHTML=h;
+}
+function pinAt(s,m){for(var i=0;i<2;i++)if(pins[i]&&pins[i].s===s&&pins[i].m===m)return i;return -1}
+function paintActive(){
+  var a=hover||focus;
+  /* one Tab stop in the grid */
+  var stop=focus||{s:order[0],m:0};
+  rows.forEach(function(r,s){
+    r.el.classList.toggle("cross",!!a&&a.s===s);
+    r.cells.forEach(function(c,m){c.el.tabIndex=stop.s===s&&stop.m===m?0:-1});
+  });
+  mh.forEach(function(o,m){o.el.classList.toggle("cross",!!a&&a.m===m)});
+  if(month===null)band.style.visibility="hidden";
+  else{var l=mh[month].el;band.style.left=l.offsetLeft-1+"px";band.style.width=l.offsetWidth+2+"px";band.style.visibility="visible"}
+  if(!a){ring.style.visibility=tip.style.visibility=here.style.visibility="hidden";return}
+  var s=S[a.s],i=order.indexOf(a.s),H=stage.clientHeight/8,c=rows[a.s].cells[a.m].el,dv=diffOf(a.s,a.m);
+  ring.style.left=c.offsetLeft-2+"px";ring.style.top=i*H-1+"px";
+  ring.style.width=c.offsetWidth+4+"px";ring.style.height=H+3+"px";ring.style.visibility="visible";
+  here.style.left=scaleX(dev?dv:s.v[a.m])+"%";here.style.visibility="visible";
+  tip.innerHTML="<h2>"+s.name+", "+M[a.m]+'</h2><p class="big">'+nights(s.v[a.m])+"</p><p>"+pct(a.s,a.m)+"% of the month\u2019s "+DAYS[a.m]+" nights</p><p>"+
+    signed(dv)+" from the site mean of "+s.mean.toFixed(1)+"</p><s></s>";
+  var b=stage.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,cx=b.left+c.offsetLeft+c.offsetWidth/2;
+  var x=Math.max(10,Math.min(innerWidth-w-10,cx-w/2)),below=i<4,y=below?b.top+(i+1)*H+13:b.top+i*H-h-13;
+  tip.style.transform="translate("+Math.round(x)+"px,"+Math.round(y)+"px)";
+  var p=tip.lastChild;p.style.left=cx-x+"px";p.style.top=below?"-5px":h-7+"px";
+  tip.style.visibility="visible";
+}
+
+/* ---------- actions ---------- */
+function setSort(n){sort=n;layout()}
+function toggleMode(){dev=!dev;paintMode()}
+function cycleFilter(){filt=(filt+1)%4;layout()}
+function move(k){
+  hover=null;month=null;
+  if(!focus)focus={s:order[0],m:0};
+  else{
+    var i=order.indexOf(focus.s),m=focus.m;
+    if(k==="ArrowLeft")m=Math.max(0,m-1);
+    if(k==="ArrowRight")m=Math.min(11,m+1);
+    if(k==="ArrowUp")i=Math.max(0,i-1);
+    if(k==="ArrowDown")i=Math.min(order.length-1,i+1);
+    focus={s:order[i],m:m};
+  }
+  rows[focus.s].cells[focus.m].el.focus({preventScroll:true});
+  paintActive();
+}
+function togglePin(p){
+  if(!p)return;
+  var k=pinAt(p.s,p.m);
+  if(k>=0){pins[k]=null;lastPin=1-k}
+  else{k=!pins[0]&&!pins[1]?0:!pins[0]?0:!pins[1]?1:1-lastPin;pins[k]={s:p.s,m:p.m};lastPin=k}
+  paintPins();
+}
+function clearAll(){
+  focus=hover=null;pins=[null,null];lastPin=1;
+  var a=document.activeElement;if(a&&a.classList.contains("cell"))a.blur();
+  paintPins();paintActive();
+}
+
+/* ---------- input ---------- */
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=e.key;
+  if(/^Arrow(Left|Right|Up|Down)$/.test(k)){e.preventDefault();move(k)}
+  else if(k==="Escape")clearAll();
+  else if(e.repeat)return;
+  else if(k>="0"&&k<="3"&&k.length===1)setSort(+k);
+  else if(k==="d"||k==="D")toggleMode();
+  else if(k==="b"||k==="B")cycleFilter();
+  else if(k==="Enter"){
+    var a=document.activeElement;
+    if(a&&a.tagName==="BUTTON")return;       /* a Tab-focused control keeps its own Enter */
+    e.preventDefault();togglePin(focus);
+  }
+});
+/* mouse presses never steal keyboard focus from the value being read */
+document.addEventListener("mousedown",function(e){if(e.target.closest("button,.cell"))e.preventDefault()});
+stage.addEventListener("focusin",function(e){
+  var c=e.target.closest(".cell");if(!c)return;
+  var s=+c.parentNode.dataset.s,m=+c.dataset.m;
+  if(focus&&focus.s===s&&focus.m===m)return;
+  focus={s:s,m:m};hover=null;paintActive();
+});
+var px=-1,py=-1;
+document.addEventListener("pointermove",function(e){
+  if(e.clientX===px&&e.clientY===py)return;    /* ignore moves synthesised when rows slide under a still pointer */
+  px=e.clientX;py=e.clientY;
+  var c=e.target.closest(".cell"),h=e.target.closest(".mh"),nh=null,nm=h?+h.dataset.m:null;
+  if(c)nh={s:+c.parentNode.dataset.s,m:+c.dataset.m};
+  if(nm===month&&(nh?hover&&nh.s===hover.s&&nh.m===hover.m:!hover))return;
+  hover=nh;month=nm;paintActive();
+});
+document.documentElement.addEventListener("pointerleave",function(){px=py=-1;if(hover||month!==null){hover=null;month=null;paintActive()}});
+document.addEventListener("click",function(e){
+  var t=e.target,c=t.closest(".cell"),b=t.closest("button");
+  if(c){togglePin({s:+c.parentNode.dataset.s,m:+c.dataset.m});return}
+  if(!b){if(sel!==null){sel=null;paintSelection()}return}
+  if(b.classList.contains("name")){var s=+b.closest(".row").dataset.s;sel=sel===s?null:s;paintSelection()}
+  else if(b.dataset.sort)setSort(+b.dataset.sort);
+  else if(b.dataset.mv)move(b.dataset.mv);
+  else if(b.id==="bMode")toggleMode();
+  else if(b.id==="bFilt")cycleFilter();
+  else if(b.id==="bPin")togglePin(focus);
+  else if(b.id==="bEsc")clearAll();
+});
+window.addEventListener("resize",paintActive);
+
+layout(true);paintMode();
+document.body.offsetWidth;                    /* settle the first frame, then allow transitions */
+document.body.classList.remove("boot");
+})();
+</script>
+</body>
+</html>

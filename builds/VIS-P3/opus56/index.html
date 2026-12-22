@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Straight-Line Linkage</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #18201d; }
+  #art { display: block; position: fixed; inset: 0; width: 100%; height: 100%; }
+  text { font-family: Georgia, "Times New Roman", serif; text-anchor: middle; }
+  #dial text { font-family: Arial, "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Straight-line linkage in motion</title>
+  <desc id="dsc">A seven-bar inversor linkage of steel and brass bars, pinned to a green enamelled machine bed at pivots O and Q. A brass crank swings through sixty degrees either way over an ivory angle dial, and the far corner of the rhombus, marked by a vermilion ring and dot labelled P, slides exactly up and down a vertical steel rule, leaving a fading vermilion trail.</desc>
+  <defs>
+    <!-- bed -->
+    <linearGradient id="bedBase" x1="60" y1="60" x2="1540" y2="840" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#46534f"/><stop offset=".5" stop-color="#37423f"/><stop offset="1" stop-color="#222b28"/>
+    </linearGradient>
+    <radialGradient id="bedPool" cx="800" cy="330" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a9bdaf" stop-opacity=".2"/><stop offset=".55" stop-color="#8ea598" stop-opacity=".08"/><stop offset="1" stop-color="#7f968a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="soleBase" x1="130" y1="140" x2="790" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#93a99b"/><stop offset=".5" stop-color="#7a9184"/><stop offset="1" stop-color="#5c7267"/>
+    </linearGradient>
+    <radialGradient id="solePool" cx="430" cy="380" r="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e2eee3" stop-opacity=".34"/><stop offset=".6" stop-color="#d2e0d5" stop-opacity=".1"/><stop offset="1" stop-color="#d2e0d5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="soleEdge" x1="130" y1="140" x2="790" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#eaf4ea"/><stop offset=".45" stop-color="#9fb3a6"/><stop offset="1" stop-color="#26322c"/>
+    </linearGradient>
+    <linearGradient id="slotLip" x1="60" y1="0" x2="1540" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b4c4bb" stop-opacity=".6"/><stop offset=".6" stop-color="#b4c4bb" stop-opacity=".5"/><stop offset="1" stop-color="#b4c4bb" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="slot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070b09"/><stop offset=".55" stop-color="#121916"/><stop offset="1" stop-color="#26312c"/>
+    </linearGradient>
+    <linearGradient id="bedEdge" x1="0" y1="60" x2="0" y2="840" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b9ccc0"/><stop offset=".5" stop-color="#5d7067"/><stop offset="1" stop-color="#131a17"/>
+    </linearGradient>
+    <!-- pedestal -->
+    <linearGradient id="castTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a6a66"/><stop offset=".5" stop-color="#43514e"/><stop offset="1" stop-color="#323e3b"/>
+    </linearGradient>
+    <linearGradient id="flange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9b5b1"/><stop offset=".5" stop-color="#75827e"/><stop offset="1" stop-color="#4d5956"/>
+    </linearGradient>
+    <linearGradient id="screw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f3ef"/><stop offset=".5" stop-color="#a6afac"/><stop offset="1" stop-color="#59625f"/>
+    </linearGradient>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#2a3532"/><rect width="2.6" height="9" fill="#a7b5ae"/>
+    </pattern>
+    <linearGradient id="ivory" x1="380" y1="300" x2="560" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4eedb"/><stop offset="1" stop-color="#cfc8b1"/>
+    </linearGradient>
+    <linearGradient id="ruleMetal" x1="580" y1="0" x2="596" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6f8f5"/><stop offset=".3" stop-color="#d3dad6"/><stop offset=".7" stop-color="#c3cbc7"/><stop offset="1" stop-color="#7f8a86"/>
+    </linearGradient>
+    <!-- link shading, in link-local coordinates across the bar -->
+    <linearGradient id="litTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".42" stop-color="#fff" stop-opacity=".05"/>
+      <stop offset=".6" stop-color="#000" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="litBot" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".42" stop-color="#fff" stop-opacity=".05"/>
+      <stop offset=".6" stop-color="#000" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </linearGradient>
+    <!-- collar (boss) faces and pins: fixed light from upper left -->
+    <linearGradient id="bossSteel" x1=".15" y1=".05" x2=".85" y2=".95">
+      <stop offset="0" stop-color="#fbfcfa"/><stop offset=".5" stop-color="#bcc5c3"/><stop offset="1" stop-color="#747f7e"/>
+    </linearGradient>
+    <linearGradient id="bossDark" x1=".15" y1=".05" x2=".85" y2=".95">
+      <stop offset="0" stop-color="#84929b"/><stop offset=".5" stop-color="#46525b"/><stop offset="1" stop-color="#1f272d"/>
+    </linearGradient>
+    <linearGradient id="bossBrass" x1=".15" y1=".05" x2=".85" y2=".95">
+      <stop offset="0" stop-color="#f3dfa9"/><stop offset=".5" stop-color="#bb9a56"/><stop offset="1" stop-color="#6f5628"/>
+    </linearGradient>
+    <linearGradient id="pinRim" x1=".15" y1=".05" x2=".85" y2=".95">
+      <stop offset="0" stop-color="#5a6468"/><stop offset="1" stop-color="#dfe5e2"/>
+    </linearGradient>
+    <radialGradient id="pinFace" cx=".34" cy=".28" r=".85">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#d5dbd8"/><stop offset="1" stop-color="#78837f"/>
+    </radialGradient>
+    <linearGradient id="trailNew" gradientUnits="userSpaceOnUse" x1="588" x2="588" y1="0" y2="1"></linearGradient>
+    <linearGradient id="trailOld" gradientUnits="userSpaceOnUse" x1="588" x2="588" y1="0" y2="1"></linearGradient>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="240" y="200" width="420" height="540" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <clipPath id="bedClip"><rect x="60" y="60" width="1480" height="780" rx="30"/></clipPath>
+    <clipPath id="soleClip"><rect x="130" y="140" width="660" height="620" rx="26"/></clipPath>
+  </defs>
+
+  <rect width="1600" height="900" fill="#18201d"/>
+  <g id="bed"></g>
+  <g id="pedestal"></g>
+  <g id="dial"></g>
+  <g id="rule"></g>
+  <g id="castShadow" filter="url(#soft)" opacity=".46"></g>
+  <path id="needle" d="M108 -3 H125 V-13 L149.5 0 L125 13 V3 H108 Z" fill="#1b2326" stroke="#f4eedb" stroke-width="1" stroke-linejoin="round"/>
+  <path id="trailOldPath" fill="none" stroke="url(#trailOld)" stroke-width="9"/>
+  <path id="trailNewPath" fill="none" stroke="url(#trailNew)" stroke-width="9"/>
+  <g id="linkage"></g>
+  <g id="pins"></g>
+  <g id="labels" fill="#fbf7ea" stroke="#1d2724" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-size="27" font-weight="700">
+    <text x="243" y="459.5">O</text>
+    <text x="400" y="511">Q</text>
+    <text id="labelP" x="626" y="459.5">P</text>
+  </g>
+</svg>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var D = 6, TRAIL = 1.5, TAU = Math.PI * 2, DEG = 180 / Math.PI;
+  var O = { x: 300, y: 450 }, Q = { x: 400, y: 450 };
+  var LONG = 260, SHORT = 100, CRANK = 100, PSI = Math.PI / 3;
+  var ACCENT = '#ff3b14';
+  // Unit vector towards the light (screen axes). The cast shadow falls the opposite way.
+  var LIGHT = { x: -0.588, y: -0.809 }, SHADOW = 'translate(16 22)';
+
+  function $(id) { return document.getElementById(id); }
+  function el(parent, name, attrs) {
+    var n = document.createElementNS(NS, name), k;
+    for (k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function f(n) { return n.toFixed(3); }
+
+  /* ---------- kinematics: everything is a pure function of t ---------- */
+  function psiAt(t) { return PSI * Math.sin(TAU * t / D); }
+  function pose(t) {
+    var psi = psiAt(t);
+    var C = { x: Q.x + CRANK * Math.cos(psi), y: Q.y - CRANK * Math.sin(psi) };
+    var dx = C.x - O.x, dy = C.y - O.y, d = Math.hypot(dx, dy);
+    var ux = dx / d, uy = dy / d;
+    var a = (LONG * LONG - SHORT * SHORT + d * d) / (2 * d);
+    var h = Math.sqrt(LONG * LONG - a * a);
+    var m = { x: O.x + a * ux, y: O.y + a * uy };
+    var A = { x: m.x + h * uy, y: m.y - h * ux };   // smaller y: ux > 0 in every frame
+    var B = { x: m.x - h * uy, y: m.y + h * ux };
+    return { psi: psi, O: O, Q: Q, A: A, B: B, C: C, P: { x: A.x + B.x - C.x, y: A.y + B.y - C.y } };
+  }
+
+  /* ---------- static artwork ---------- */
+  function polar(r, deg) { var a = deg / DEG; return { x: Q.x + r * Math.cos(a), y: Q.y - r * Math.sin(a) }; }
+  function boltHead(g, x, y, r) {
+    el(g, 'circle', { cx: x + r * .22, cy: y + r * .32, r: r * 1.22, fill: '#0e1513', opacity: .45 });
+    el(g, 'circle', { cx: x, cy: y, r: r, fill: 'url(#screw)', stroke: '#27312e', 'stroke-width': .8 });
+    var p = '', i;
+    for (i = 0; i < 6; i++) p += (i ? 'L' : 'M') + f(x + r * .5 * Math.cos(i * TAU / 6 + .3)) + ' ' + f(y + r * .5 * Math.sin(i * TAU / 6 + .3));
+    el(g, 'path', { d: p + 'Z', fill: '#2b3532' });
+  }
+
+  (function bed() {
+    var g = $('bed'), i, k;
+    for (i = 9; i > 0; i--) el(g, 'rect', { x: 60 - i * 2.4 + 5, y: 60 - i * 2.4 + 12, width: 1480 + i * 4.8, height: 780 + i * 4.8, rx: 30 + i * 2.4, fill: '#080c0a', opacity: .1 });
+    el(g, 'rect', { x: 60, y: 60, width: 1480, height: 780, rx: 30, fill: 'url(#bedBase)' });
+    el(g, 'rect', { x: 60, y: 60, width: 1480, height: 780, rx: 30, fill: 'url(#bedPool)' });
+    // Surface grain: horizontal machining marks from a fixed-seed generator.
+    var s = 20731, rnd = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    function grain(clip, x, w, n, a) {
+      var h = el(g, 'g', { 'clip-path': 'url(#' + clip + ')', fill: 'none', 'stroke-width': .8 });
+      for (k = 0; k < 4; k++) {
+        var d = '';
+        for (i = 0; i < n; i++) d += 'M' + (x - 60 + rnd() * w).toFixed(0) + ' ' + (62 + rnd() * 776).toFixed(1) + 'h' + (60 + rnd() * 340).toFixed(0);
+        el(h, 'path', { d: d, stroke: k % 2 ? '#0d1613' : '#eef6ef', opacity: k < 2 ? a : a * 1.6 });
+      }
+    }
+    grain('bedClip', 60, 1480, 110, .022);
+    // T-slots run the full length of the bed and pass under the sole plate.
+    [190, 450, 710].forEach(function (y) {
+      el(g, 'rect', { x: 61, y: y - 11, width: 1478, height: 22, fill: '#2b3532' });
+      el(g, 'rect', { x: 61, y: y - 11, width: 1478, height: 6, fill: '#0c1210', opacity: .75 });
+      el(g, 'rect', { x: 61, y: y - 5, width: 1478, height: 10, fill: 'url(#slot)' });
+      el(g, 'path', { d: 'M61 ' + (y + 11.5) + 'H1539', stroke: 'url(#slotLip)', 'stroke-width': 1.2 });
+      el(g, 'path', { d: 'M61 ' + (y + 5.5) + 'H1539', stroke: 'url(#slotLip)', 'stroke-width': .8, opacity: .5 });
+    });
+    el(g, 'rect', { x: 61, y: 61, width: 1478, height: 778, rx: 29, fill: 'none', stroke: 'url(#bedEdge)', 'stroke-width': 2.2 });
+    el(g, 'rect', { x: 68, y: 68, width: 1464, height: 764, rx: 23, fill: 'none', stroke: '#0f1815', 'stroke-width': 1.2, opacity: .35 });
+    [[98, 98], [1502, 98], [98, 802], [1502, 802]].forEach(function (b) { boltHead(g, b[0], b[1], 10); });
+    // Sole plate: carries the pivots, the dial and the rule.
+    for (i = 10; i > 0; i--) el(g, 'rect', { x: 130 - i * 2 + 14, y: 140 - i * 2 + 20, width: 660 + i * 4, height: 620 + i * 4, rx: 26 + i * 2, fill: '#050907', opacity: .085 });
+    el(g, 'rect', { x: 130, y: 140, width: 660, height: 620, rx: 26, fill: 'url(#soleBase)' });
+    el(g, 'rect', { x: 130, y: 140, width: 660, height: 620, rx: 26, fill: 'url(#solePool)' });
+    grain('soleClip', 130, 660, 60, .05);
+    el(g, 'rect', { x: 131.2, y: 141.2, width: 657.6, height: 617.6, rx: 24.8, fill: 'none', stroke: 'url(#soleEdge)', 'stroke-width': 2.4 });
+    el(g, 'rect', { x: 139, y: 149, width: 642, height: 602, rx: 18, fill: 'none', stroke: '#1d2a24', 'stroke-width': 1, opacity: .3 });
+    [[172, 190], [748, 190], [172, 710], [748, 710]].forEach(function (b) {
+      el(g, 'circle', { cx: b[0], cy: b[1], r: 22, fill: 'url(#flange)', stroke: '#2a3530', 'stroke-width': 1 });
+      boltHead(g, b[0], b[1], 13);
+    });
+  })();
+
+  (function pedestal() {
+    var g = $('pedestal'), i;
+    for (i = 6; i > 0; i--) el(g, 'rect', { x: 206 - i + 6, y: 364 - i + 9, width: 248 + 2 * i, height: 172 + 2 * i, rx: 20 + i, fill: '#0b120f', opacity: .1 });
+    el(g, 'rect', { x: 206, y: 364, width: 248, height: 172, rx: 20, fill: 'url(#hatch)' });
+    el(g, 'rect', { x: 206.8, y: 364.8, width: 246.4, height: 170.4, rx: 19.2, fill: 'none', stroke: '#1a2320', 'stroke-width': 1.6 });
+    el(g, 'rect', { x: 218, y: 376, width: 224, height: 148, rx: 12, fill: 'url(#castTop)', stroke: '#1c2522', 'stroke-width': 1.4 });
+    el(g, 'path', { d: 'M219.6 512V388a10.4 10.4 0 0 1 10.4 -10.4H430', fill: 'none', stroke: '#b7c6bf', 'stroke-width': 1.2, opacity: .6 });
+    [O, Q].forEach(function (c) {
+      el(g, 'circle', { cx: c.x + 2.5, cy: c.y + 4, r: 38, fill: '#0b120f', opacity: .35 });
+      el(g, 'circle', { cx: c.x, cy: c.y, r: 37, fill: 'url(#flange)', stroke: '#222c29', 'stroke-width': 1.2 });
+      el(g, 'circle', { cx: c.x, cy: c.y, r: 20.5, fill: '#2a3431' });
+      for (i = 0; i < 6; i++) boltHead(g, c.x + 28.5 * Math.cos((i + .5) * TAU / 6), c.y + 28.5 * Math.sin((i + .5) * TAU / 6), 4.8);
+    });
+  })();
+
+  (function dial() {
+    var g = $('dial'), i;
+    function sector(r0, r1, deg, attrs, dx, dy) {
+      var a = polar(r1, deg), b = polar(r1, -deg), c = polar(r0, -deg), d = polar(r0, deg);
+      attrs.d = 'M' + f(a.x + dx) + ' ' + f(a.y + dy) + 'A' + r1 + ' ' + r1 + ' 0 0 1 ' + f(b.x + dx) + ' ' + f(b.y + dy) +
+        'L' + f(c.x + dx) + ' ' + f(c.y + dy) + 'A' + r0 + ' ' + r0 + ' 0 0 0 ' + f(d.x + dx) + ' ' + f(d.y + dy) + 'Z';
+      el(g, 'path', attrs);
+    }
+    sector(129, 154, 63, { fill: '#0b120f', opacity: .3, stroke: '#0b120f', 'stroke-width': 2, 'stroke-linejoin': 'round' }, 2.5, 4);
+    sector(129, 154, 63, { fill: 'url(#ivory)', stroke: '#39443f', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, 0, 0);
+    var a = polar(150, 60), b = polar(150, -60);
+    el(g, 'path', { d: 'M' + f(a.x) + ' ' + f(a.y) + 'A150 150 0 0 1 ' + f(b.x) + ' ' + f(b.y), fill: 'none', stroke: '#232c29', 'stroke-width': 1.6 });
+    for (i = -60; i <= 60; i += 15) {
+      var major = i % 60 === 0, p = polar(150, i), q = polar(major ? 134 : 140, i);
+      el(g, 'path', { d: 'M' + f(p.x) + ' ' + f(p.y) + 'L' + f(q.x) + ' ' + f(q.y), stroke: '#232c29', 'stroke-width': major ? 2.6 : 1.7 });
+    }
+    // Set just off their ticks so the linkage does not hide a label at the angle it names.
+    var u = polar(177, 53.6), v = polar(177, -53.6);
+    var t = el(g, 'g', { fill: '#fbf7ea', stroke: '#2b3833', 'stroke-width': 2.6, 'stroke-linejoin': 'round', 'paint-order': 'stroke', 'font-size': 16, 'font-weight': 700 });
+    el(t, 'text', { x: f(u.x), y: f(u.y + 5) }).textContent = '+60';
+    el(t, 'text', { x: f(v.x), y: f(v.y + 6) }).textContent = '\u221260';
+    el(t, 'text', { x: 562, y: 440 }).textContent = '0';
+  })();
+
+  (function rule() {
+    var g = $('rule'), y;
+    el(g, 'rect', { x: 583, y: 181, width: 16, height: 544, rx: 3, fill: '#0b120f', opacity: .28 });
+    el(g, 'rect', { x: 580, y: 178, width: 16, height: 544, rx: 3, fill: 'url(#ruleMetal)', stroke: '#2f3a36', 'stroke-width': .9 });
+    [180, 720].forEach(function (cy) {
+      el(g, 'rect', { x: 566, y: cy - 10, width: 50, height: 26, rx: 6, fill: '#0b120f', opacity: .3 });
+      el(g, 'rect', { x: 563, y: cy - 13, width: 50, height: 26, rx: 6, fill: 'url(#castTop)', stroke: '#1c2522', 'stroke-width': 1.2 });
+      boltHead(g, 573.5, cy, 5); boltHead(g, 602.5, cy, 5);
+    });
+    for (y = 210; y <= 690; y += 40) el(g, 'path', { d: 'M580.5 ' + y + 'H595.5', stroke: '#1f2825', 'stroke-width': 2 });
+    el(g, 'path', { d: 'M588 210V690', stroke: '#1f2825', 'stroke-width': 1.6 });
+  })();
+
+  /* ---------- links, listed bottom layer first ---------- */
+  // Two rhombus sides share each of the top layers; no two links on one layer ever meet.
+  var LINKS = [
+    { id: 'QC', a: 'Q', b: 'C', len: CRANK, w: 19, r: 18, z: 0, body: '#b8985a', boss: 'url(#bossBrass)', edge: '#4d3b18' },
+    { id: 'OA', a: 'O', b: 'A', len: LONG, w: 18, r: 18, z: 1, body: '#b9c2c0', boss: 'url(#bossSteel)', edge: '#3a4545' },
+    { id: 'OB', a: 'O', b: 'B', len: LONG, w: 18, r: 18, z: 2, body: '#b9c2c0', boss: 'url(#bossSteel)', edge: '#3a4545' },
+    { id: 'AC', a: 'A', b: 'C', len: SHORT, w: 16, r: 16.5, z: 3, body: '#4a5761', boss: 'url(#bossDark)', edge: '#12181c' },
+    { id: 'BP', a: 'B', b: 'P', len: SHORT, w: 16, r: 16.5, z: 3, body: '#4a5761', boss: 'url(#bossDark)', edge: '#12181c' },
+    { id: 'CB', a: 'C', b: 'B', len: SHORT, w: 16, r: 16.5, z: 4, body: '#4a5761', boss: 'url(#bossDark)', edge: '#12181c' },
+    { id: 'PA', a: 'P', b: 'A', len: SHORT, w: 16, r: 16.5, z: 4, body: '#4a5761', boss: 'url(#bossDark)', edge: '#12181c' }
+  ];
+  // Outline of one bar in local coordinates: pin 1 at (0,0), pin 2 at (len,0), round eyes filleted into the shank.
+  function outline(L) {
+    var h = L.w / 2, r = L.r, k = 14;                       // k = fillet radius
+    var cx = Math.sqrt((r + k) * (r + k) - (h + k) * (h + k)); // fillet centre, tangent to eye and shank
+    var tx = cx * r / (r + k), ty = (h + k) * r / (r + k), n = L.len;
+    return 'M' + f(tx) + ' ' + f(-ty) + 'A' + k + ' ' + k + ' 0 0 0 ' + f(cx) + ' ' + -h + 'H' + f(n - cx) +
+      'A' + k + ' ' + k + ' 0 0 0 ' + f(n - tx) + ' ' + f(-ty) + 'A' + r + ' ' + r + ' 0 1 1 ' + f(n - tx) + ' ' + f(ty) +
+      'A' + k + ' ' + k + ' 0 0 0 ' + f(n - cx) + ' ' + h + 'H' + f(cx) + 'A' + k + ' ' + k + ' 0 0 0 ' + f(tx) + ' ' + f(ty) +
+      'A' + r + ' ' + r + ' 0 1 1 ' + f(tx) + ' ' + f(-ty) + 'Z';
+  }
+  var defs = document.querySelector('#art defs'), root = $('linkage');
+  var shadowRoot = el($('castShadow'), 'g', { transform: SHADOW, fill: '#060b09' });
+  LINKS.forEach(function (L) {
+    var d = outline(L);
+    L.moving = [el(shadowRoot, 'path', { d: d })];
+    // Contact shadow, visible only where this bar passes over a bar on a lower layer.
+    if (L.z > 0) {
+      var cp = el(defs, 'clipPath', { id: 'under' + L.id });
+      LINKS.forEach(function (M) { if (M.z < L.z) (M.clips = M.clips || []).push(el(cp, 'path', { d: outline(M) })); });
+      var clip = el(root, 'g', { 'clip-path': 'url(#under' + L.id + ')' });
+      var off = el(clip, 'g', { transform: 'translate(3 4.2)' });
+      L.moving.push(el(off, 'path', { d: d, fill: '#050808', stroke: '#050808', 'stroke-width': 5, opacity: .22 }));
+      L.moving.push(el(off, 'path', { d: d, fill: '#050808', opacity: .34 }));
+    }
+    var g = el(root, 'g', { id: 'link' + L.id });
+    L.moving.push(g);
+    el(g, 'path', { d: d, fill: L.body, stroke: L.edge, 'stroke-width': 1.6 });
+    L.top = el(g, 'path', { d: d, fill: 'url(#litTop)' });
+    L.bot = el(g, 'path', { d: d, fill: 'url(#litBot)' });
+    var x0 = L.r + 9, x1 = L.len - L.r - 9, h = L.w / 2 - 1.5;
+    L.e1 = el(g, 'path', { d: 'M' + x0 + ' ' + -h + 'H' + x1, 'stroke-width': 1.3, 'stroke-linecap': 'round' });
+    L.e2 = el(g, 'path', { d: 'M' + x0 + ' ' + h + 'H' + x1, 'stroke-width': 1.3, 'stroke-linecap': 'round' });
+    if (L.len === LONG) {                                     // milled groove, not a slot: the bar stays solid
+      el(g, 'path', { d: 'M46 0H214', stroke: '#6c7877', 'stroke-width': 5.4, 'stroke-linecap': 'round' });
+      el(g, 'path', { d: 'M46 0H214', stroke: '#929e9c', 'stroke-width': 3, 'stroke-linecap': 'round' });
+    }
+    L.eyes = [L.a, L.b].map(function (j) {                    // turned faces keep the fixed light: never rotated
+      var n = el(root, 'g', { 'data-eye': j });
+      el(n, 'circle', { r: L.r - 1.2, fill: L.boss });
+      return n;
+    });
+  });
+
+  /* ---------- pins ---------- */
+  var PINS = {};
+  ['O', 'Q', 'A', 'B', 'C', 'P'].forEach(function (j) {
+    var g = el($('pins'), 'g', { id: 'pin' + j });
+    if (j === 'P') {
+      el(g, 'circle', { r: 18.5, fill: '#12181b' });
+      el(g, 'circle', { r: 14.5, fill: '#f6f3e8', stroke: ACCENT, 'stroke-width': 5.6 });
+      el(g, 'circle', { r: 5.6, fill: ACCENT });
+    } else {
+      el(g, 'circle', { cx: 1.4, cy: 2, r: 12.2, fill: '#06090a', opacity: .42 });
+      el(g, 'circle', { r: 11.4, fill: 'url(#pinRim)', stroke: '#1b2325', 'stroke-width': 1 });
+      el(g, 'circle', { r: 9.4, fill: 'url(#pinFace)' });
+      el(g, 'circle', { r: 2.3, fill: '#2a3335' });
+    }
+    PINS[j] = g;
+  });
+  // The long links sweep across Q, so its stud stops at the crank and they pass over it.
+  root.insertBefore(PINS.Q, root.querySelector('[clip-path]'));
+
+  /* ---------- trail: newest pass of P over each height, sampled from the formulas ---------- */
+  var STOPS = 14;
+  function branch(name) {
+    var grad = $(name), s = [], i;
+    for (i = 0; i <= STOPS; i++) s.push(el(grad, 'stop', { 'stop-color': ACCENT }));
+    return { grad: grad, stops: s, path: $(name + 'Path') };
+  }
+  var bNew = branch('trailNew'), bOld = branch('trailOld');
+  function drawBranch(b, t, age0, age1) {
+    if (age1 - age0 < 1e-4) { b.path.setAttribute('d', ''); return; }
+    var y0 = pose(t - age0).P.y, y1 = pose(t - age1).P.y, span = y1 - y0, i;
+    if (Math.abs(span) < .01) { b.path.setAttribute('d', ''); return; }
+    b.grad.setAttribute('y1', f(y0)); b.grad.setAttribute('y2', f(y1));
+    for (i = 0; i <= STOPS; i++) {
+      var age = age0 + (age1 - age0) * i / STOPS;
+      b.stops[i].setAttribute('offset', ((pose(t - age).P.y - y0) / span).toFixed(4));
+      b.stops[i].setAttribute('stop-opacity', Math.max(0, 1 - Math.pow(age / TRAIL, 1.5)).toFixed(4));
+    }
+    b.path.setAttribute('d', 'M588 ' + f(y0) + 'V' + f(y1));
+  }
+
+  /* ---------- one frame ---------- */
+  function render(time) {
+    var t = ((time % D) + D) % D, S = pose(t);
+    LINKS.forEach(function (L) {
+      var a = S[L.a], b = S[L.b], ang = Math.atan2(b.y - a.y, b.x - a.x), i;
+      var tr = 'translate(' + f(a.x) + ' ' + f(a.y) + ') rotate(' + (ang * DEG).toFixed(4) + ')';
+      for (i = 0; i < L.moving.length; i++) L.moving[i].setAttribute('transform', tr);
+      if (L.clips) for (i = 0; i < L.clips.length; i++) L.clips[i].setAttribute('transform', tr);
+      L.eyes[0].setAttribute('transform', 'translate(' + f(a.x) + ' ' + f(a.y) + ')');
+      L.eyes[1].setAttribute('transform', 'translate(' + f(b.x) + ' ' + f(b.y) + ')');
+      // Light on the local -y flank, from the bar's true orientation.
+      var lit = Math.sin(ang) * LIGHT.x - Math.cos(ang) * LIGHT.y;
+      L.top.setAttribute('opacity', f((1 + lit) / 2));
+      L.bot.setAttribute('opacity', f((1 - lit) / 2));
+      L.e1.setAttribute('stroke', lit > 0 ? '#fff' : '#000'); L.e1.setAttribute('opacity', f(Math.abs(lit) * .7));
+      L.e2.setAttribute('stroke', lit > 0 ? '#000' : '#fff'); L.e2.setAttribute('opacity', f(Math.abs(lit) * .7));
+    });
+    for (var j in PINS) PINS[j].setAttribute('transform', 'translate(' + f(S[j].x) + ' ' + f(S[j].y) + ')');
+    $('needle').setAttribute('transform', 'translate(400 450) rotate(' + (-S.psi * DEG).toFixed(4) + ')');
+    $('labelP').setAttribute('y', f(S.P.y + 9.5));
+    // The stroke reverses at t = 1.5 and 4.5. The part since the last reversal is the newest pass;
+    // the older pass is drawn only beyond P, where it is still the most recent visit.
+    var since = (t + D - 1.5) % 3;
+    drawBranch(bNew, t, 0, Math.min(since, TRAIL));
+    drawBranch(bOld, t, Math.min(2 * since, TRAIL), TRAIL);
+  }
+
+  /* ---------- clock ---------- */
+  var q = new URLSearchParams(location.search).get('t');
+  var fixed = q === null || q.trim() === '' ? NaN : Number(q);
+  if (isFinite(fixed)) {
+    render(fixed);
+  } else {
+    render(0);
+    var tStart = performance.now();
+    requestAnimationFrame(function tick() {
+      render(((performance.now() - tStart) / 1000) % D);
+      requestAnimationFrame(tick);
+    });
+  }
+})();
+</script>
+</body>
+</html>

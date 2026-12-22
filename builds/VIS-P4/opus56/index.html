@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Ferry</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1431}
+#art{position:fixed;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+</style>
+</head>
+<body>
+<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">The Last Ferry</title>
+<desc id="dsc">A looping dusk scene seen from the side. A small double-ended ferry with glowing windows arrives at a stone harbour quay, sounds its horn and lowers its bow ramp. A quay lantern lights, one passenger in a red hat and scarf walks ashore with a small case, glances back, and leaves. The ferry backs away, the lantern goes out, and a distant lighthouse keeps turning under the stars.</desc>
+<defs>
+  <clipPath id="cArt"><rect width="1600" height="900"/></clipPath>
+  <clipPath id="cWater"><rect x="0" y="600" width="1000" height="300"/></clipPath>
+  <clipPath id="cQuayTop"><path d="M1000 597H1600V610H1000Z"/></clipPath>
+  <clipPath id="cQuayFace"><rect x="1000" y="610" width="600" height="290"/></clipPath>
+  <clipPath id="cDoor"><rect id="doorClip" x="598" y="424" width="84" height="187"/></clipPath>
+
+  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#0b1431"/><stop offset=".3" stop-color="#172a57"/><stop offset=".58" stop-color="#2f4a7d"/>
+    <stop offset=".8" stop-color="#5f74a1"/><stop offset=".93" stop-color="#8f93b3"/><stop offset="1" stop-color="#a99fb4"/>
+  </linearGradient>
+  <radialGradient id="gAfter" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(640 432) scale(760 170)">
+    <stop offset="0" stop-color="#eeb096" stop-opacity=".62"/><stop offset=".45" stop-color="#d59aa0" stop-opacity=".27"/><stop offset="1" stop-color="#a98fb0" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gSea" x1="0" y1="420" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#9797b2"/><stop offset=".05" stop-color="#7485aa"/><stop offset=".2" stop-color="#4d699a"/>
+    <stop offset=".46" stop-color="#2f4c80"/><stop offset=".75" stop-color="#1a2f5c"/><stop offset="1" stop-color="#0b1431"/>
+  </linearGradient>
+  <radialGradient id="gAfterSea" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(640 418) scale(620 130)">
+    <stop offset="0" stop-color="#eeb096" stop-opacity=".45"/><stop offset="1" stop-color="#b993a6" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gHead" x1="0" y1="345" x2="0" y2="424" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#26355f"/><stop offset="1" stop-color="#3b4b78"/>
+  </linearGradient>
+  <linearGradient id="gHeadRef" x1="0" y1="420" x2="0" y2="492" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#33436f" stop-opacity=".85"/><stop offset="1" stop-color="#33436f" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff3cf" stop-opacity=".6"/><stop offset=".25" stop-color="#fdeccb" stop-opacity=".3"/>
+    <stop offset=".65" stop-color="#e9e3da" stop-opacity=".12"/><stop offset="1" stop-color="#dfe3ee" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="gFlare"><stop offset="0" stop-color="#fffbe9"/><stop offset=".1" stop-color="#fff0c4" stop-opacity=".9"/><stop offset=".35" stop-color="#ffe0a0" stop-opacity=".28"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
+
+  <linearGradient id="gWall" x1="0" y1="-205" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8996b6"/><stop offset=".12" stop-color="#b3bdd2"/><stop offset="1" stop-color="#8b99ba"/></linearGradient>
+  <linearGradient id="gHull" x1="0" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2c4371"/><stop offset="1" stop-color="#14224a"/></linearGradient>
+  <linearGradient id="gFunnel" x1="-42" y1="0" x2="2" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#79323a"/><stop offset=".4" stop-color="#b8524a"/><stop offset="1" stop-color="#6d2d38"/></linearGradient>
+  <linearGradient id="gWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a6"/><stop offset=".6" stop-color="#ffc56f"/><stop offset="1" stop-color="#e39a4c"/></linearGradient>
+  <linearGradient id="gDoor" x1="0" y1="-186" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe7b4"/><stop offset=".55" stop-color="#fbc271"/><stop offset="1" stop-color="#b8743f"/></linearGradient>
+  <radialGradient id="gSpill"><stop offset="0" stop-color="#ffc877" stop-opacity=".5"/><stop offset="1" stop-color="#ffb765" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gFerryLit" x1="60" y1="0" x2="262" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9a3a" stop-opacity="0"/><stop offset=".45" stop-color="#ff9a3a" stop-opacity=".12"/><stop offset="1" stop-color="#ffa644" stop-opacity=".8"/></linearGradient>
+  <linearGradient id="gRampLit" x1="0" y1="0" x2="140" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb457" stop-opacity=".55"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="1"/></linearGradient>
+
+  <linearGradient id="gStone" x1="0" y1="610" x2="0" y2="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#46527a"/><stop offset=".45" stop-color="#28345b"/><stop offset="1" stop-color="#0e1734"/></linearGradient>
+  <linearGradient id="gStoneFade" x1="0" y1="640" x2="0" y2="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0b1431" stop-opacity="0"/><stop offset="1" stop-color="#0b1431" stop-opacity=".92"/></linearGradient>
+  <radialGradient id="gFace" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 596) scale(330 190)"><stop offset="0" stop-color="#ffb450" stop-opacity=".85"/><stop offset=".35" stop-color="#f58f34" stop-opacity=".45"/><stop offset=".7" stop-color="#e0752c" stop-opacity=".14"/><stop offset="1" stop-color="#d06a2c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gPool" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 604) scale(390 60)"><stop offset="0" stop-color="#ffe6a8" stop-opacity="1"/><stop offset=".3" stop-color="#ffc060" stop-opacity=".88"/><stop offset=".65" stop-color="#f98f36" stop-opacity=".4"/><stop offset="1" stop-color="#ea7a30" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gHalo"><stop offset="0" stop-color="#fff0c0" stop-opacity=".95"/><stop offset=".07" stop-color="#ffd27c" stop-opacity=".66"/><stop offset=".2" stop-color="#ffa640" stop-opacity=".34"/><stop offset=".45" stop-color="#ff8c2e" stop-opacity=".13"/><stop offset=".75" stop-color="#ff7d28" stop-opacity=".035"/><stop offset="1" stop-color="#ff7d28" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gSeaWarm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1010 640) scale(260 190)"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".42"/><stop offset=".5" stop-color="#f58230" stop-opacity=".14"/><stop offset="1" stop-color="#e8732c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gObjLit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc062" stop-opacity=".95"/><stop offset=".5" stop-color="#fb9034" stop-opacity=".3"/><stop offset="1" stop-color="#f08030" stop-opacity="0"/></linearGradient>
+  <radialGradient id="gShadeQ" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1004 820) scale(135 185)"><stop offset="0" stop-color="#0b1536" stop-opacity=".7"/><stop offset="1" stop-color="#0b1536" stop-opacity="0"/></radialGradient>
+
+  <linearGradient id="litL" x1="0" y1="0" x2="1" y2="0"><stop id="lA" offset="0" stop-color="#ffc572" stop-opacity="0"/><stop id="lB" offset=".32" stop-color="#ff9a3c" stop-opacity="0"/><stop offset=".72" stop-color="#ff8a30" stop-opacity="0"/></linearGradient>
+  <linearGradient id="litR" x1="1" y1="0" x2="0" y2="0"><stop id="rA" offset="0" stop-color="#ffc572" stop-opacity="0"/><stop id="rB" offset=".32" stop-color="#ff9a3c" stop-opacity="0"/><stop offset=".72" stop-color="#ff8a30" stop-opacity="0"/></linearGradient>
+
+  <linearGradient id="rfHull" x1="0" y1="640" x2="0" y2="690" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0c1636" stop-opacity=".9"/><stop offset="1" stop-color="#101d43" stop-opacity=".5"/></linearGradient>
+  <linearGradient id="rfWall" x1="0" y1="660" x2="0" y2="890" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8d9cbf" stop-opacity=".5"/><stop offset="1" stop-color="#6b7eaa" stop-opacity=".06"/></linearGradient>
+  <linearGradient id="rfWarm" x1="0" y1="660" x2="0" y2="890" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffc774" stop-opacity=".88"/><stop offset="1" stop-color="#ff9f4a" stop-opacity=".22"/></linearGradient>
+  <linearGradient id="rfRed" x1="0" y1="840" x2="0" y2="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a04a4c" stop-opacity=".25"/><stop offset="1" stop-color="#a04a4c" stop-opacity="0"/></linearGradient>
+  <radialGradient id="gPuff"><stop offset="0" stop-color="#f4f3f6" stop-opacity=".9"/><stop offset=".5" stop-color="#dfe3ee" stop-opacity=".5"/><stop offset="1" stop-color="#c9d2e6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gVigL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1431" stop-opacity=".5"/><stop offset=".35" stop-color="#0b1431" stop-opacity=".22"/><stop offset=".7" stop-color="#0b1431" stop-opacity=".05"/><stop offset="1" stop-color="#0b1431" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gVigR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0b1431" stop-opacity=".5"/><stop offset=".35" stop-color="#0b1431" stop-opacity=".22"/><stop offset=".7" stop-color="#0b1431" stop-opacity=".05"/><stop offset="1" stop-color="#0b1431" stop-opacity="0"/></linearGradient>
+</defs>
+
+<g clip-path="url(#cArt)">
+  <!-- sky -->
+  <rect width="1600" height="424" fill="url(#gSky)"/>
+  <rect width="1600" height="424" fill="url(#gAfter)"/>
+  <g id="stars" fill="#eef2ff"></g>
+  <g id="clouds"></g>
+  <path d="M960 421C1020 414 1070 405 1130 404C1190 402 1220 392 1290 391C1350 390 1380 399 1440 397C1500 395 1540 384 1600 382V421Z" fill="#6f7ca4" opacity=".75"/>
+  <path d="M1180 421C1250 414 1310 409 1370 410C1450 411 1520 402 1600 403V421Z" fill="#57679a" opacity=".8"/>
+
+  <!-- sea -->
+  <rect y="420" width="1600" height="480" fill="url(#gSea)"/>
+  <rect y="420" width="1600" height="140" fill="url(#gAfterSea)"/>
+  <path id="headRef" fill="url(#gHeadRef)"/>
+  <path id="dashDarkF" fill="#294478" opacity=".42"/>
+  <path id="dashLightF" fill="#c3c5da" opacity=".42"/>
+  <path id="flareRefF" fill="#ffeebf"/>
+
+  <!-- headland and lighthouse -->
+  <g id="beam"></g>
+  <path d="M0 372C30 366 60 371 92 380C140 392 300 400 372 412C398 416 410 419 424 421H0Z" fill="#4c5b88"/>
+  <path d="M0 391C36 385 70 392 110 386C150 380 176 372 214 370C246 368 282 368 304 374C326 380 338 394 362 402C384 409 392 415 402 422H0Z" fill="url(#gHead)"/>
+  <path d="M196 371V358L207 350L218 358V371Z M222 371V361L230 355L238 361V371Z" fill="#202d55"/>
+  <path d="M251.5 372L255 341H265L268.500 372Z" fill="#c3c9da"/>
+  <path d="M253.700 353L254.700 344.500H265.300L266.300 353Z" fill="#a04a4c"/>
+  <path d="M260 341H265L268.500 372H260Z" fill="#26355f" opacity=".32"/>
+  <path d="M250.500 338.500H269.500V341.500H250.500Z" fill="#1b2750"/>
+  <rect x="254.500" y="323" width="11" height="15.500" fill="#4d5a80"/>
+  <rect id="lampRoom" x="254.500" y="323" width="11" height="15.500" fill="#fff0c4"/>
+  <path d="M254.500 323V338.500M260 323V338.500M265.500 323V338.500" stroke="#1b2750" stroke-width="1"/>
+  <path d="M252.500 323.500C254 317 257 315 260 314.500C263 315 266 317 267.500 323.500Z M259.400 309H260.600V316H259.400Z" fill="#1b2750"/>
+  <circle id="flare" cx="260" cy="330" r="100" fill="url(#gFlare)"/>
+
+  <!-- quay furniture stands behind the walking line -->
+  <g id="quay"></g>
+
+  <!-- ferry -->
+  <g id="ferry">
+    <g id="gateL" transform="translate(-260 0) scale(-1 1) rotate(-65)"><path d="M0 -7H126L140 -1V0H0Z" fill="#263a66"/><path d="M4 -7H126" stroke="#7d8db2" stroke-width="1.500"/></g>
+    <path d="M-236 0V-98M-236 -96L-201 -128" stroke="#263a66" stroke-width="5" fill="none"/>
+    <path d="M-234 -95L-300 -86" stroke="#1a294f" stroke-width="1.600"/>
+    <path d="M-256 -34H-200M-256 -19H-200M-254 0V-34M-236 0V-34M-218 0V-34M150 -34H256M150 -19H256M168 0V-34M190 0V-34M212 0V-34M254 0V-34" stroke="#5a6c98" stroke-width="2" fill="none"/>
+    <!-- superstructure -->
+    <g id="topside">
+      <path d="M-206 -241H156M-206 -229H156" stroke="#65769f" stroke-width="1.500"/>
+      <path id="railPosts" stroke="#65769f" stroke-width="1.500"/>
+      <path d="M-42 -215L-39 -318H-1L2 -215Z" fill="url(#gFunnel)"/>
+      <path d="M-39.500 -300L-39 -318H-1L-.5 -300Z" fill="#17234a"/>
+      <path d="M-40.700 -262L-40.200 -277H.2L.7 -262Z" fill="#c9cfde"/>
+      <path d="M-42 -318H2V-322H-42Z" fill="#0f1a3b"/>
+      <path d="M-22 -322V-331H-18V-322Z M-26 -331H-14L-17 -326H-23Z" fill="#c89a55"/>
+      <g id="bridges"></g>
+      <rect x="-200" y="-205" width="350" height="205" fill="url(#gWall)"/>
+      <path d="M-200 -46H150V0H-200Z" fill="#3a5486"/><path d="M-200 -46H150" stroke="#d7dceb" stroke-width="2.500"/>
+      <path d="M-215 -215H165V-206C165 -204 163 -203 161 -203H-211C-213 -203 -215 -204 -215 -206Z" fill="#c3cbdd"/><path d="M-211 -203H161L150 -196H-200Z" fill="#4d5d88" opacity=".75"/>
+      <path d="M150 -203V0H138V-203Z" fill="#5d6d97" opacity=".35"/>
+      <circle cx="-171" cy="-134" r="15" fill="#d7dceb"/><circle cx="-171" cy="-134" r="11.500" fill="url(#gWin)"/>
+      <g fill="none" stroke-width="7"><circle cx="-171" cy="-82" r="12.500" stroke="#e8e4e2"/><circle cx="-171" cy="-82" r="12.500" stroke="#c95842" stroke-dasharray="9.800 9.835"/></g>
+      <g id="cabinWin"></g>
+      <rect x="-147" y="-191" width="94" height="191" rx="6" fill="#d7dceb"/>
+      <path d="M-142 0V-182Q-142 -186 -138 -186H-62Q-58 -186 -58 -182V0Z" fill="url(#gDoor)"/>
+      <path d="M-126 -46H-74V0H-126Z" fill="#93582f" opacity=".5"/><path d="M-126 -72H-74V-46H-126Z" fill="#a96a3a" opacity=".5"/>
+      <path d="M-142 -9H-58V0H-142Z" fill="#7a4a30" opacity=".6"/>
+      <ellipse cx="-100" cy="-176" rx="13" ry="4.500" fill="#fffbe6"/>
+    </g>
+  </g>
+  <g id="ferry2">
+    <path d="M-261 -2H261V1C261 14 250 32 226 46H-226C-250 32 -261 14 -261 1Z" fill="url(#gHull)"/>
+    <path d="M-251.500 20H251.500C247 28 238 38 226 46H-226C-238 38 -247 28 -251.500 20Z" fill="#7e3840"/>
+    <path d="M-252 20H252" stroke="#c9cfde" stroke-width="2"/>
+    <path d="M-261 -3H261V2H-261Z" fill="#93a1c2"/><path d="M-259 8H259" stroke="#0f1b3e" stroke-width="4"/>
+    <ellipse cx="-100" cy="-1" rx="78" ry="6" fill="url(#gSpill)"/><ellipse cx="48" cy="-1" rx="120" ry="5" fill="url(#gSpill)"/>
+    <path d="M236 0V-98M236 -96L201 -128H150" stroke="#263a66" stroke-width="5" fill="none"/>
+    <g id="ferryLit"><path d="M150 -205V0H20V-205Z M142 -215L136 -280H66L62 -215Z M150 -2H261V1C261 14 250 32 226 46H20V-2Z M233.500 0V-98H238.500V0Z" fill="url(#gFerryLit)"/></g>
+    <path id="cable" stroke="#1a294f" stroke-width="1.600"/>
+    <g id="ramp"><path d="M0 -7H126L140 -1V.8H0Z" fill="#22335f"/><path d="M2 -6.500H126L139 -1" stroke="#a7b4d0" stroke-width="1.600" fill="none"/>
+      <path id="rampRibs" stroke="#17254d" stroke-width="1.500"/>
+      <path id="rampLit" d="M0 -7.600H126L140 -1.600V0L126 -4.400H0Z" fill="url(#gRampLit)"/></g>
+    <circle cx="0" cy="0" r="6" transform="translate(259 -1)" fill="#17254d"/><circle cx="259" cy="-1" r="2.200" fill="#93a1c2"/>
+  </g>
+  <g id="plume"></g>
+
+  <!-- near water, in front of the hull -->
+  <g clip-path="url(#cWater)">
+    <path id="near" fill="url(#gSea)"/>
+    <g id="ferryRef"><path id="rfA" fill="url(#rfWall)"/><path id="rfB" fill="url(#rfHull)"/><path id="rfC" fill="url(#rfWarm)"/><path id="rfD" fill="url(#rfRed)"/></g>
+    <rect x="860" y="639" width="140" height="262" fill="url(#gShadeQ)"/>
+    <rect id="seaWarm" x="740" y="638" width="260" height="262" fill="url(#gSeaWarm)"/>
+    <path id="dashDarkN" fill="#122450" opacity=".45"/>
+    <path id="dashLightN" fill="#90a4cc" opacity=".36"/>
+    <path id="flareRefN" fill="#ffeebf"/>
+    <path id="lampRef" fill="#ffc873"/>
+    <path id="foamSoft" fill="#a9c0de" opacity=".42"/>
+    <path id="foam" fill="#eef4fb" opacity=".9"/>
+  </g>
+
+  <!-- walker -->
+  <g id="shadow" clip-path="url(#cQuayTop)"><path id="castShadow" fill="#111b3c"/></g>
+  <g id="walker"></g>
+  <circle id="haloFront" cx="1180" cy="440" r="150" fill="url(#gHalo)"/>
+
+  <rect width="300" height="900" fill="url(#gVigL)"/><rect x="1300" width="300" height="900" fill="url(#gVigR)"/>
+</g>
+</svg>
+<script>
+(function () {
+'use strict';
+var D = 12, TAU = Math.PI * 2, W = TAU / 4;            // W: angular speed of the 4 s water period
+var NS = 'http://www.w3.org/2000/svg';
+var $ = function (id) { return document.getElementById(id); };
+var f = function (n) { return Math.round(n * 100) / 100; };
+var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+var sm = function (u) { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+var lerp = function (a, b, k) { return a + (b - a) * k; };
+function rng(s) { return function () { s = (s + 0x6D2B79F5) | 0; var x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+function el(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+function set(e, k, v) { var c = '_' + k; if (e[c] !== v) { e[c] = v; e.setAttribute(k, v); } }
+function show(e, on) { set(e, 'display', on ? 'inline' : 'none'); }
+function lens(x, y, w, h) { var a = f(x - w / 2), b = f(x + w / 2), c = f(x), yy = f(y); return 'M' + a + ' ' + yy + 'Q' + c + ' ' + f(y - h) + ' ' + b + ' ' + yy + 'Q' + c + ' ' + f(y + h) + ' ' + a + ' ' + yy; }
+
+/* ---------- the story: every function below is pure in t ---------- */
+function ferryX(t) {
+  if (t < 0.5 || t >= 11.5) return -400;
+  if (t < 4) return -400 + 1140 * (1 - Math.pow(1 - (t - 0.5) / 3.5, 3));
+  if (t < 8.5) return 740;
+  return 740 - 1140 * Math.pow((t - 8.5) / 3, 3);
+}
+// square root of |speed| / top speed: 1 at full speed, 0 at rest
+function way(t) { return t >= 0.5 && t < 4 ? 1 - (t - 0.5) / 3.5 : t >= 8.5 && t < 11.5 ? (t - 8.5) / 3 : 0; }
+function rampAngle(t) { return t < 4.2 ? 65 : t < 5 ? 65 * (1 - sm((t - 4.2) / 0.8)) : t < 7.4 ? 0 : 65 * sm((t - 7.4) / 0.8); }
+function lampGlow(t) { return t < 5 ? 0 : t < 9 ? sm((t - 5) / 0.6) : 1 - sm((t - 9) / 0.6); }
+// swell: 2.6 units under way, 0.8 while the ramp is down; it crosses zero at t = 5
+function bob(t) { var held = sm((t - 3.6) / 1.2) * (1 - sm((t - 7.4) / 1.2)); return (2.6 - 1.8 * held) * Math.cos(W * t); }
+function walkX(t) { return 640 + 240 * (t - 5); }
+function headYaw(t) { return 152 * (t < 7.7 ? sm((t - 7.3) / 0.4) : 1 - sm((t - 7.7) / 0.4)); }
+
+/* ---------- fixed scenery ---------- */
+var stars = [];
+(function sky() {
+  var r = rng(41), g = $('stars'), n = 0;
+  while (n < 84) {
+    var x = 18 + r() * 1564, y = 14 + Math.pow(r(), 1.35) * 318, big = r() < 0.16, s = r(), ph = r() * TAU;
+    if (Math.abs(x - 260) < 46 && y > 270) continue;
+    stars.push({ e: el('circle', { cx: f(x), cy: f(y), r: f(big ? 1.5 + s * 0.7 : 0.75 + s * 0.6) }, g), a: (big ? 1 : 0.78) * (1 - y / 480), w: TAU / [3, 4, 6][n % 3], ph: ph });
+    n++;
+  }
+  var c = $('clouds');
+  [[1130, 336, 520, 9], [1330, 322, 420, 7], [1210, 352, 640, 6], [470, 352, 460, 6], [640, 368, 620, 6], [120, 300, 330, 6], [900, 296, 300, 5], [1500, 276, 330, 6], [780, 386, 760, 5], [1400, 372, 420, 5]].forEach(function (b) {
+    var d = '';
+    for (var k = 0; k < 6; k++) d += lens(b[0] + (r() - 0.5) * b[2] * 0.6, b[1] + (r() - 0.5) * 9, b[2] * (0.35 + r() * 0.5), b[3] * (0.6 + r() * 0.9));
+    el('path', { d: d, fill: b[1] > 340 ? '#e2aba6' : '#6a7aa8', opacity: 0.2 }, c);
+  });
+})();
+
+var lampLit = [], lampLit2 = [];
+(function quay() {
+  var r = rng(77), g = $('quay'), x, y, w;
+  el('path', { d: 'M1000 597H1600V611H1000Z', fill: '#64729b' }, g);
+  el('path', { d: 'M1000 597H1600V599H1000Z', fill: '#8b97b8' }, g);
+  el('path', { d: 'M1000 610H1600V900H1000Z', fill: 'url(#gStone)' }, g);
+  var joints = '', tones = ['', '', ''], tops = '';
+  for (x = 1000; x < 1600; x += w) { w = 62 + r() * 44; joints += 'M' + f(x + w) + ' 610V629'; tops += 'M' + f(x + w + 8) + ' 597L' + f(x + w) + ' 610'; }
+  y = 629;
+  while (y < 900) {
+    var h = 31 + r() * 9;
+    joints += 'M1000 ' + f(y) + 'H1600'; x = 1000 - r() * 60;
+    while (x < 1600) { w = 46 + r() * 62; var a = Math.max(x, 1000), b = Math.min(x + w, 1600), q = 'M' + f(a + 1.2) + ' ' + f(y + 1.6) + 'H' + f(b - 1.2) + 'V' + f(y + h - 1.2) + 'H' + f(a + 1.2) + 'Z', k = Math.floor(r() * 4); if (k < 3) tones[k] += q; if (x + w < 1600) joints += 'M' + f(x + w) + ' ' + f(y) + 'V' + f(y + h); x += w; }
+    y += h;
+  }
+  el('path', { d: tones[0], fill: '#7f8db6', opacity: 0.14 }, g);
+  el('path', { d: tones[1], fill: '#0b1431', opacity: 0.16 }, g);
+  el('path', { d: tones[2], fill: '#4f6a86', opacity: 0.14 }, g);
+  el('path', { d: 'M1000 610H1600V629H1000Z', fill: '#76839f', opacity: 0.4 }, g);
+  el('path', { d: 'M1000 629H1600V634H1000Z', fill: '#0b1431', opacity: 0.35 }, g);
+  lampLit.push(el('rect', { x: 1000, y: 610, width: 600, height: 290, fill: 'url(#gFace)' }, g));
+  lampLit.push(el('rect', { x: 1000, y: 597, width: 600, height: 14, fill: 'url(#gPool)' }, g));
+  el('path', { d: joints, stroke: '#101a3c', 'stroke-width': 1.8, opacity: 0.6, fill: 'none' }, g);
+  el('path', { d: tops, stroke: '#2f3d66', 'stroke-width': 1.2, opacity: 0.6, fill: 'none' }, g);
+  el('path', { d: 'M1000 610.6H1600', stroke: '#b9c3da', 'stroke-width': 1.4, opacity: 0.55 }, g);
+  el('path', { d: 'M1000 640H1600V900H1000Z', fill: 'url(#gStoneFade)' }, g);
+  // timber fender piles on the corner, iron ring, ladder
+  el('path', { d: 'M1002 622H1014V900H1002Z', fill: '#1c2546' }, g); el('path', { d: 'M1002 622H1005V900H1002Z', fill: '#53628c', opacity: 0.6 }, g);
+  el('path', { d: 'M1000 648H1017M1000 742H1017', stroke: '#0c1534', 'stroke-width': 4 }, g);
+  el('path', { d: 'M1408 612V900M1432 612V900M1408 640H1432M1408 664H1432M1408 688H1432M1408 712H1432M1408 736H1432M1408 760H1432M1408 784H1432', stroke: '#111b3d', 'stroke-width': 3.5, fill: 'none' }, g);
+  el('circle', { cx: 1100, cy: 676, r: 11, fill: 'none', stroke: '#111b3d', 'stroke-width': 3.5 }, g);
+
+  // objects on the back of the walkway: a bollard, a bench, crates and creels
+  lampLit2.push(el('path', { d: lens(1310, 604, 76, 5) + lens(1466, 604, 120, 5) + lens(1590, 604, 90, 5), fill: '#1a2446' }, g));
+  var obj = [
+    ['M1262 602V584C1258 582 1256 579 1257 575C1262 571 1280 571 1285 575C1286 579 1284 582 1280 584V602Z', '#1a2547'],
+    ['M1338 602V552H1342V602Z M1414 602V552H1418V602Z M1334 576H1422V581H1334Z M1336 553H1420V559H1336Z M1336 563H1420V569H1336Z', '#283660'],
+    ['M1500 602V566H1548V602Z', '#34426d'], ['M1506 566V536H1546V566Z', '#2b3862'], ['M1552 602V580C1552 566 1592 566 1592 580V602Z', '#222e55']
+  ];
+  var lit = '';
+  obj.forEach(function (o) { el('path', { d: o[0], fill: o[1] }, g); lit += o[0]; lampLit.push(el('path', { d: o[0], fill: 'url(#gObjLit)' }, g)); });
+  el('path', { d: 'M1500 578H1548M1500 590H1548M1506 546H1546M1506 556H1546M1552 590H1592M1562 571V602M1572 569V602M1582 571V602', stroke: '#141e42', 'stroke-width': 1.6, fill: 'none' }, g);
+
+  // lantern
+  el('circle', { id: 'haloBack', cx: 1180, cy: 440, r: 330, fill: 'url(#gHalo)' }, g);
+  el('path', { d: 'M1168 610L1170 598H1190L1192 610Z M1173 598L1176 588H1184L1187 598Z M1177 590L1177.600 456H1182.400L1183 590Z M1173 520H1187V524H1173Z M1170 460L1174 453H1186L1190 460Z', fill: '#131d3f' }, g);
+  lampLit.push(el('path', { d: 'M1178 590L1178.400 461H1181.600L1182 590Z M1171 460L1174 455H1186L1189 460Z M1171 609L1172 600H1188L1189 609Z', fill: '#e9a352', opacity: 0 }, g));
+  el('path', { d: 'M1171 454L1166 427H1194L1189 454Z', fill: '#4a5a88' }, g);
+  lampLit.push(el('path', { d: 'M1171 454L1166 427H1194L1189 454Z', fill: '#ffe9b0' }, g));
+  lampLit.push(el('ellipse', { cx: 1180, cy: 442, rx: 6, ry: 9, fill: '#fffdf2' }, g));
+  el('path', { d: 'M1171 454L1166 427M1189 454L1194 427M1180 454V427', stroke: '#131d3f', 'stroke-width': 2, fill: 'none' }, g);
+  el('path', { d: 'M1161 428C1168 424 1172 418 1174 412H1186C1188 418 1192 424 1199 428Z M1178.500 404H1181.500V413H1178.500Z', fill: '#131d3f' }, g);
+  el('circle', { cx: 1180, cy: 404, r: 3, fill: '#131d3f' }, g);
+})();
+var haloBack = $('haloBack');
+
+var bridge = [];
+(function ferryParts() {
+  var g = $('cabinWin'), i, x, d = '';
+  for (x = -206; x <= 156; x += 362 / 14) d += 'M' + f(x) + ' -241V-215';
+  $('railPosts').setAttribute('d', d);
+  [[-40, 0], [4, 1], [48, 2], [92, 3]].forEach(function (p) {
+    x = p[0];
+    el('rect', { x: x - 3, y: -161, width: 42, height: 76, rx: 7, fill: '#dfe3ee' }, g);
+    el('rect', { x: x, y: -158, width: 36, height: 70, rx: 5, fill: 'url(#gWin)' }, g);
+    el('path', { d: 'M' + (x + 3) + ' -88V-104Q' + (x + 3) + ' -110 ' + (x + 9) + ' -110H' + (x + 13) + 'Q' + (x + 17) + ' -110 ' + (x + 17) + ' -104V-88Z M' + (x + 20) + ' -88V-104Q' + (x + 20) + ' -110 ' + (x + 26) + ' -110H' + (x + 29) + 'Q' + (x + 33) + ' -110 ' + (x + 33) + ' -104V-88Z', fill: '#a4683a', opacity: 0.6 }, g);
+    el('ellipse', { cx: x + 18, cy: -151, rx: 8, ry: 2.6, fill: '#fffbe6' }, g);
+  });
+  g = $('bridges');
+  [-142, 102].forEach(function (c, k) {
+    var q = el('g', { transform: 'translate(' + c + ' 0)' }, g);
+    el('path', { d: 'M-40 -215L-35 -280H35L40 -215Z', fill: '#98a5c3' }, q);
+    el('path', { d: 'M-40 -215L-38.600 -233H38.600L40 -215Z', fill: '#3a5486' }, q);
+    el('path', { d: 'M-34 -242L-32 -270H32L34 -242Z', fill: '#2b3b68' }, q);
+    var glow = el('path', { d: 'M-34 -242L-32 -270H32L34 -242Z', fill: 'url(#gWin)' }, q);
+    el('path', { d: 'M-11.500 -242V-270M11.500 -242V-270', stroke: '#c3cbdd', 'stroke-width': 3 }, q);
+    el('path', { d: 'M-44 -280H44L40 -287H-40Z', fill: '#c3cbdd' }, q);
+    el('path', { d: 'M-1 -287V-306H1V-287Z', fill: '#263a66' }, q);
+    var head = el('circle', { cx: 0, cy: -307, r: 3, fill: '#fff8e2' }, q);
+    var side = el('circle', { cx: k ? 30 : -30, cy: -238, r: 3, fill: k ? '#7be0a8' : '#f0635a' }, q);
+    bridge.push([glow, head, side]);
+  });
+  d = ''; for (i = 14; i < 124; i += 14) d += 'M' + i + ' -5V0'; $('rampRibs').setAttribute('d', d);
+})();
+
+var beamG = el('g', {}, $('beam'));
+[[34, 0.3], [27, 0.36], [20, 0.42], [13, 0.5], [6.5, 0.6]].forEach(function (b) { el('path', { d: 'M0 -1.500L1 ' + -b[0] + 'V' + b[0] + 'L0 1.500Z', fill: 'url(#gBeam)', opacity: b[1] }, beamG); });
+
+var puffs = [];
+(function () { var r = rng(9), g = $('plume'); for (var i = 0; i < 34; i++) puffs.push({ e: el('circle', { r: 10, cx: 0, cy: 0, fill: 'url(#gPuff)' }, g), t0: 3.8 + 0.62 * Math.pow(i / 33, 1.1), dx: (r() - 0.68) * 92, up: 176 - 100 * i / 33 + (r() - 0.5) * 44, s: (24 + r() * 26) * (1 - 0.35 * i / 33) }); })();
+(function () { var r = rng(9), g = $('plume'); for (var i = 0; i < 20; i++) puffs.push({ e: el('circle', { r: 10, cx: 0, cy: 0, fill: 'url(#gPuff)' }, g), t0: 3.8 + i * 0.021, dx: (r() - 0.62) * 74, up: 118 + r() * 62, s: 22 + r() * 22 }); })();
+
+/* ---------- water marks ---------- */
+var marks = [], flareM = [], lampM = [], foamM = [], drops = [];
+(function () {
+  var r = rng(1234), i, y, k;
+  for (i = 0; i < 520; i++) { k = Math.pow(r(), 1.25); y = 424 + 470 * k; marks.push({ x: r() * 1640 - 20, y: y, w: (12 + 100 * k) * (0.45 + r()), h: 0.7 + 2.7 * k, p: r() * TAU, d: 3 + 9 * k, s: r() < 0.55 ? 0 : 1 }); }
+  for (i = 0; i < 54; i++) { k = (i + r() * 0.8) / 54; y = 425 + 400 * k * (0.5 + 0.5 * k); flareM.push({ x: 260 + (r() - 0.5) * (7 + 74 * k), y: y, w: 9 + 40 * k * (0.5 + r()), h: 0.9 + 2 * k, p: r() * TAU, d: 1.5 + 5 * k, a: 1 - 0.75 * k }); }
+  for (i = 0; i < 84; i++) { k = Math.pow(r(), 1.25); var u = Math.pow(r(), 1.9); lampM.push({ x: 1000 - 12 - 210 * u, y: 646 + 226 * k, w: (12 + 34 * k + 20 * r()) * (1 - 0.55 * u), h: 1.1 + 1.7 * k, p: r() * TAU, d: 3 + 5 * k, a: (1 - 0.6 * u) * (1 - 0.6 * k) }); }
+  for (i = 0; i < 340; i++) foamM.push({ x: -60 + i * 1060 / 340 + (r() - 0.5) * 9, a: r(), b: r(), c: r(), d: r() });
+  for (i = 0; i < 26; i++) drops.push({ a: r(), b: r(), c: r(), d: r() });
+})();
+function shimmer(m, t, amp) { var s = Math.sin(W * t + m.p); return lens(m.x + m.d * Math.sin(W * t + m.p * 1.7), m.y + 0.8 * s, m.w * amp * (0.62 + 0.38 * s), m.h * (0.75 + 0.25 * s)); }
+
+// mirrored block: solid under the hull, breaking into sliding bars further down
+function mirror(x0, x1, y0, y1, t, q) {
+  var d = '', y = 640, n = 0;
+  y1 = Math.min(y1, 904);
+  while (y < y1) {
+    var k = (y - 640) / 260, h = 5 + 6 * k, gap = Math.max(0, 4.2 * k - 0.35), a = Math.max(y, y0), b = Math.min(y + h, y1);
+    if (b - a > 0.6) {
+      var o = (0.8 + 8 * k) * Math.sin(n * 2.35 - W * t) + (0.4 + 4 * k) * Math.sin(n * 4.1 + W * t + 1), g = (0.6 + 6 * k) * Math.sin(n * 2.9 + W * t + q), m = f((a + b - gap) / 2);
+      a = f(a); b = f(Math.max(a + 0.4, b - gap)); var l = f(x0 + o - g), r = f(x1 + o + g), c = 2 + 9 * k;
+      d += 'M' + f(l + c) + ' ' + a + 'H' + f(r - c) + 'Q' + f(r + c) + ' ' + m + ' ' + f(r - c) + ' ' + b + 'H' + f(l + c) + 'Q' + f(l - c) + ' ' + m + ' ' + f(l + c) + ' ' + a + 'Z';
+    }
+    y += h; n++;
+  }
+  return d;
+}
+
+/* ---------- the passenger ---------- */
+var P = 0.64, ST = 0.55 * P, L1 = 41.5, L2 = 41.5, parts = {};
+(function () {
+  var g = $('walker');
+  function part(name, fill, parent) { var q = el('g', {}, parent || g); parts[name] = [q, el('path', { fill: fill }, q), el('path', { fill: 'url(#litL)' }, q), el('path', { fill: 'url(#litR)' }, q)]; }
+  part('armF', '#141d3c'); part('handF', '#b98a74');
+  part('legF', '#1a2140'); part('shoeF', '#0f1429');
+  part('legN', '#252d50'); part('shoeN', '#161c36');
+  part('tail', '#a33a3a'); part('neck', '#c4937b'); part('coat', '#1f2c56');
+  parts.trim = el('path', { fill: 'none', stroke: '#101937', 'stroke-width': 1.5, 'stroke-linecap': 'round' }, g);
+  part('case', '#a86f42'); parts.caseTrim = el('path', { fill: 'none', stroke: '#5d3a2b', 'stroke-width': 2 }, g);
+  part('handN', '#d3a189'); part('armN', '#283767');
+  part('hairB', '#2c1f2c'); part('face', '#dcab92'); part('nose', '#dcab92');
+  parts.eyes = el('path', { fill: '#231a2a' }, g);
+  part('hair', '#2c1f2c'); part('hat', '#c4473f'); part('cuff', '#d9615280'.slice(0, 7)); part('scarf', '#cf4c43');
+})();
+function draw(name, d, tf) { var p = parts[name]; set(p[1], 'd', d); set(p[2], 'd', d); set(p[3], 'd', d); if (tf) set(p[0], 'transform', tf); }
+function dot(x, y, r, r2) { r2 = r2 || r; return 'M' + f(x - r) + ' ' + f(y) + 'A' + f(r) + ' ' + f(r2) + ' 0 1 1 ' + f(x + r) + ' ' + f(y) + 'A' + f(r) + ' ' + f(r2) + ' 0 1 1 ' + f(x - r) + ' ' + f(y) + 'Z'; }
+function capsule(a, b, ra, rb) {
+  var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / l, ny = dx / l;
+  return 'M' + f(a[0] + nx * ra) + ' ' + f(a[1] + ny * ra) + 'A' + ra + ' ' + ra + ' 0 0 1 ' + f(a[0] - nx * ra) + ' ' + f(a[1] - ny * ra) + 'L' + f(b[0] - nx * rb) + ' ' + f(b[1] - ny * rb) + 'A' + rb + ' ' + rb + ' 0 0 1 ' + f(b[0] + nx * rb) + ' ' + f(b[1] + ny * rb) + 'Z';
+}
+function limb(a, k, b, r1, r2, r3) { return capsule(a, k, r1, r2) + capsule(k, b, r2, r3); }
+// ground under a foot: deck, then the 7 unit thick ramp plate with its bevelled lip, then the quay
+function ground(x, by) {
+  if (x < 1000) return 610 + by;
+  if (x < 1140) return 610 + by * (1 - (x - 1000) / 140) - 7 * (x < 1126 ? 1 : (1140 - x) / 14);
+  return 610;
+}
+function pose(X, g, deg) { // ankle position for a sole laid at X, pivoting on heel (deg < 0) or ball (deg > 0)
+  var px = deg < 0 ? -8 : 15, a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), vx = -px, vy = -8;
+  return { x: X + px + vx * c - vy * s, y: g + vx * s + vy * c, a: deg };
+}
+function foot(t, off, by) {
+  var t0 = 5 - ST / 2 + off, n = Math.floor((t - t0) / P), r = t - t0 - n * P;
+  var Xa = 640 + 240 * (n * P + t0 - 5) + 38, gA = ground(Xa + 4, by), q;
+  if (r < ST) { q = r / ST; return pose(Xa, gA, q < 0.17 ? -20 * (1 - sm(q / 0.17)) : q > 0.5 ? 46 * Math.pow((q - 0.5) / 0.5, 1.6) : 0); }
+  q = (r - ST) / (P - ST);
+  var A = pose(Xa, gA, 46), Xb = Xa + 240 * P, B = pose(Xb, ground(Xb + 4, by), -20), e = sm(q);
+  return { x: lerp(A.x, B.x, e), y: lerp(A.y, B.y, e) - 9 * Math.sin(Math.PI * q) * (1 - 0.35 * q), a: lerp(46, -20, e) + 16 * Math.sin(Math.PI * clamp(q * 2.2, 0, 1)) };
+}
+function knee(h, a) {
+  var dx = a.x - h[0], dy = a.y - h[1], d = Math.sqrt(dx * dx + dy * dy), m = Math.min(d, L1 + L2 - 0.05), b = Math.sqrt(Math.max(0, L1 * L1 - m * m / 4));
+  return [h[0] + dx / 2 + dy / d * b, h[1] + dy / 2 - dx / d * b];
+}
+var SHOE = 'M-6.500 -12L-9 -2Q-9 0 -7 0H15Q18.500 0 17.500 -3.500Q14 -7 7 -8.500L5.500 -12Z';
+
+function walker(t, by, glow) {
+  var on = t > 4.55 && t < 9.5, g = $('walker');
+  show(g, on); show($('shadow'), on && glow > 0);
+  if (!on) return;
+  set(g, 'clip-path', t < 5 ? 'url(#cDoor)' : 'none');
+  if (t < 5) set($('doorClip'), 'y', f(424 + by));
+  var x = walkX(t), ph = TAU * (t - 5) / P;                 // ph = 0: near foot at mid stance
+  var plate = 7 * sm((x - 975) / 50) * (1 - sm((x - 1108) / 50));
+  var gy = 610 + by * (1 - sm((x - 960) / 180)) - plate;
+  var hy = gy - 87.6 + 4.6 * (1 - Math.cos(2 * ph)) / 2;       // hip, highest at mid stance
+  var hip = [x - 1, hy], yaw = headYaw(t), look = yaw / 152;
+  var N = foot(t, 0, by), F = foot(t, P / 2, by), kN = knee(hip, N), kF = knee(hip, F);
+  var sx = x + 4 - 1.5 * look, sy = hy - 50;                 // shoulder line, a slight forward lean
+
+  draw('legF', limb(hip, kF, [F.x, F.y - 2], 8.5, 6.8, 4.8)); draw('legN', limb(hip, kN, [N.x, N.y - 2], 9, 7.2, 5));
+  draw('shoeF', SHOE, 'translate(' + f(F.x) + ' ' + f(F.y) + ') rotate(' + f(F.a) + ') translate(0 8)');
+  draw('shoeN', SHOE, 'translate(' + f(N.x) + ' ' + f(N.y) + ') rotate(' + f(N.a) + ') translate(0 8)');
+
+  // arms swing against the legs; the near one is steadied by the case
+  var sw = Math.sin(ph), aF = (4 - 30 * sw) * Math.PI / 180, aN = (3 + 11 * sw) * Math.PI / 180;
+  var S = [sx - 1, sy + 5], eF = [S[0] + 28 * Math.sin(aF), S[1] + 28 * Math.cos(aF)], bF = aF + 0.45, hF = [eF[0] + 25 * Math.sin(bF), eF[1] + 25 * Math.cos(bF)];
+  var T = [sx - 2, sy + 6], eN = [T[0] + 28 * Math.sin(aN - 0.07), T[1] + 28 * Math.cos(aN - 0.07)], hN = [eN[0] + 25 * Math.sin(aN + 0.12), eN[1] + 25 * Math.cos(aN + 0.12)];
+  draw('armF', limb(S, eF, hF, 6.5, 5.6, 4.6)); draw('handF', dot(hF[0] + 1.5, hF[1] + 3, 4.2));
+  draw('armN', limb(T, eN, hN, 7.4, 6.2, 5)); draw('handN', dot(hN[0] + 0.6, hN[1] + 4, 4.4));
+  var tilt = 7 * Math.sin(ph - 0.7), tf = 'translate(' + f(hN[0] + 0.6) + ' ' + f(hN[1] + 6) + ') rotate(' + f(tilt) + ')';
+  draw('case', 'M-18 7Q-18 5 -16 5H16Q18 5 18 7V29Q18 31 16 31H-16Q-18 31 -18 29Z', tf);
+  set(parts.caseTrim, 'd', 'M-6 5V1Q-6 -1.500 -3.500 -1.500H3.500Q6 -1.500 6 1V5M-10.500 5V31M10.500 5V31'); set(parts.caseTrim, 'transform', tf);
+
+  // coat: the hem opens around the knees
+  var hem = hy + 33 + 1.5 * Math.cos(2 * ph), hf = Math.max(kN[0], kF[0]) + 5, hb = Math.min(kN[0] - 11, kF[0] - 11, x - 13 - 5 * Math.abs(sw)) + 1;
+  draw('coat', 'M' + f(sx - 7) + ' ' + f(sy - 4) + 'C' + f(sx - 14) + ' ' + f(sy + 1) + ' ' + f(x - 12.5) + ' ' + f(hy - 26) + ' ' + f(x - 13) + ' ' + f(hy - 14) + 'C' + f(x - 14) + ' ' + f(hy + 4) + ' ' + f(hb - 1) + ' ' + f(hem - 14) + ' ' + f(hb - 2) + ' ' + f(hem - 2) +
+    'Q' + f(x) + ' ' + f(hem + 6) + ' ' + f(hf + 2) + ' ' + f(hem - 1) + 'C' + f(hf) + ' ' + f(hem - 16) + ' ' + f(x + 13) + ' ' + f(hy + 2) + ' ' + f(x + 12) + ' ' + f(hy - 14) + 'C' + f(x + 11.5) + ' ' + f(hy - 26) + ' ' + f(sx + 14) + ' ' + f(sy + 4) + ' ' + f(sx + 6) + ' ' + f(sy - 4) + 'Z');
+  set(parts.trim, 'd', 'M' + f(sx + 9) + ' ' + f(sy + 8) + 'Q' + f(x + 11) + ' ' + f(hy - 10) + ' ' + f(lerp(x, hf, 0.62)) + ' ' + f(hem - 1) + 'M' + f(x - 13) + ' ' + f(hy - 13) + 'Q' + f(x) + ' ' + f(hy - 9) + ' ' + f(x + 12) + ' ' + f(hy - 13));
+
+  // head: features slide round the skull with yaw, passing the viewer on the way back
+  var c = Math.cos(yaw * Math.PI / 180), s = Math.sin(yaw * Math.PI / 180), cx = sx + 2 + 2 * c - 1, cy = sy - 17.5 + 0.8 * Math.sin(2 * ph - 0.6);
+  draw('neck', capsule([sx, sy - 1], [cx - 1, cy + 6], 5.6, 5));
+  draw('hairB', dot(cx - 2.2 * c, cy + 0.5, 13, 13.4) + dot(cx - 8.5 * c, cy + 8, 6.2 + 5 * s, 7.4));
+  draw('face', dot(cx + 4.4 * c, cy + 2.4, 8.8 + 2 * s, 11.2));
+  var nx = cx + 12.4 * c, nd = c * 4.6;
+  draw('nose', 'M' + f(nx - 1.6 * s - c) + ' ' + f(cy - 0.5) + 'Q' + f(nx + nd * 0.7) + ' ' + f(cy + 2) + ' ' + f(nx + nd) + ' ' + f(cy + 4.6) + 'Q' + f(nx + nd * 0.4) + ' ' + f(cy + 6.6) + ' ' + f(nx + 1.6 * s - c) + ' ' + f(cy + 6) + 'Z');
+  var ey = '';
+  [-27, 27].forEach(function (o) { var a = (yaw + o) * Math.PI / 180, v = Math.sin(a); if (v > 0.02) ey += dot(cx + 12.2 * Math.cos(a), cy + 1.6, 0.5 + 1 * Math.min(1, v * 1.6), 1.9); });
+  set(parts.eyes, 'd', ey || 'M0 0');
+  draw('hair', Math.abs(c) < 0.12 ? 'M0 0' : dot(cx - 6.2 * c - 5 * (1 - Math.abs(c)) * (c > 0 ? 1 : -1), cy + 3, 5.6 * Math.abs(c), 8.6));
+  draw('hat', 'M' + f(cx - 13.8) + ' ' + f(cy - 4) + 'C' + f(cx - 14.5) + ' ' + f(cy - 20) + ' ' + f(cx + 14.5) + ' ' + f(cy - 20) + ' ' + f(cx + 13.8) + ' ' + f(cy - 4) + 'Z' + dot(cx - 2.5 * c, cy - 17.6, 4.4));
+  draw('cuff', 'M' + f(cx - 14.6) + ' ' + f(cy - 7.5) + 'Q' + f(cx) + ' ' + f(cy - 10) + ' ' + f(cx + 14.6) + ' ' + f(cy - 7.5) + 'L' + f(cx + 14.3) + ' ' + f(cy - 2.4) + 'Q' + f(cx) + ' ' + f(cy - 5) + ' ' + f(cx - 14.3) + ' ' + f(cy - 2.4) + 'Z');
+  draw('scarf', 'M' + f(sx - 9) + ' ' + f(sy - 7) + 'Q' + f(sx) + ' ' + f(sy - 3) + ' ' + f(sx + 9) + ' ' + f(sy - 8) + 'Q' + f(sx + 13) + ' ' + f(sy - 3) + ' ' + f(sx + 9) + ' ' + f(sy + 2) + 'Q' + f(sx) + ' ' + f(sy + 7) + ' ' + f(sx - 9) + ' ' + f(sy + 2) + 'Q' + f(sx - 12) + ' ' + f(sy - 3) + ' ' + f(sx - 9) + ' ' + f(sy - 7) + 'Z');
+  var u1 = 5 * Math.sin(ph * 2 - 0.9), u2 = 7 * Math.sin(ph * 2 - 2.1), bx = sx - 7, bz = sy - 2;
+  draw('tail', 'M' + f(bx) + ' ' + f(bz - 4) + 'C' + f(bx - 12) + ' ' + f(bz - 4 + u1 * 0.5) + ' ' + f(bx - 20) + ' ' + f(bz + 7 + u1) + ' ' + f(bx - 35) + ' ' + f(bz + 7 + u2) + 'L' + f(bx - 33) + ' ' + f(bz + 16 + u2) + 'C' + f(bx - 19) + ' ' + f(bz + 17 + u1) + ' ' + f(bx - 10) + ' ' + f(bz + 6 + u1 * 0.5) + ' ' + f(bx) + ' ' + f(bz + 5) + 'Z');
+
+  // side light: doorway first, then the lantern, whose lit side swaps as they pass it
+  var d = 1180 - x, fall = glow / (1 + Math.pow(d / 250, 2)), R = fall * sm((d + 26) / 60), L = fall * sm((26 - d) / 60);
+  var door = 0.5 * (1 - sm((x - 640) / 110)); L = Math.max(L, door); R = Math.max(R, door * 0.7);
+  set($('lA'), 'stop-opacity', f(0.98 * L)); set($('lB'), 'stop-opacity', f(0.5 * L));
+  set($('rA'), 'stop-opacity', f(0.98 * R)); set($('rB'), 'stop-opacity', f(0.5 * R));
+
+  // lamp and hat are level, so the shadow runs long and away from the post
+  var dir = d > 0 ? -1 : 1, len = Math.min(250, 26 + Math.abs(d) * 1.5);
+  set($('castShadow'), 'd', lens(x + dir * (len / 2 - 10), 605.5 - plate * 0.5, len + 24, 7));
+  set($('castShadow'), 'opacity', f(0.62 * glow / (1 + Math.pow(d / 330, 2))));
+}
+
+/* ---------- foam: patches fixed in the world, keyed to when the hull passed them ---------- */
+function foam(t, X) {
+  var S = way(t), on = S > 0;
+  show($('foam'), on); show($('foamSoft'), on); if (!on) return;
+  var out = t > 5, dir = out ? -1 : 1, lead = X + dir * 240, trail = X - dir * 240;
+  var gate = Math.min(1, S * 2.4) * (out ? 1 - sm((t - 11.12) / 0.36) : 1), a = '', b = '';
+  foamM.forEach(function (m) {
+    var behind = (trail - m.x) * dir, along = (lead - m.x) * dir, amp, spread, tp, u;
+    if (along < 0) return;
+    if (behind < 0) { var k = along / 480; amp = S * (0.38 + 0.62 * Math.pow(1 - k, 2)); spread = m.b * (5 + 14 * k * S); }
+    else {
+      if (out) { u = Math.cbrt(clamp((980 - m.x) / 1140, 0, 1)); tp = 8.5 + 3 * u; }
+      else { u = 1 - Math.cbrt(1 - clamp((m.x + 640) / 1140, 0, 1)); tp = 0.5 + 3.5 * u; u = 1 - u; }
+      var age = t - tp; if (age > 1.5) return;
+      amp = (0.25 + 0.75 * u) * Math.pow(1 - age / 1.5, 1.3); spread = Math.pow(m.b, 1.3) * (12 + 48 * Math.sqrt(Math.max(0, age)));
+    }
+    amp *= gate; if (amp < 0.03) return;
+    if (m.c < 0.62) a += lens(m.x, 641.5 + spread, (10 + 46 * m.a) * (0.35 + amp), 0.6 + (1.8 + 4.6 * m.d) * amp);
+    b += lens(m.x + 5, 644 + spread * 1.15, (30 + 60 * m.d) * (0.3 + amp), (3 + 5 * m.a) * amp);
+  });
+  // bow wave: a curl at the stem that slides back along the hull
+  var H = 34 * Math.pow(S, 1.2) * gate, B = function (x, y) { return f(lead + dir * x) + ' ' + f(y); };
+  if (H > 0.4) {
+    a += 'M' + B(12 + 46 * S, 645) + 'C' + B(14 + 22 * S, 643) + ' ' + B(15 + 10 * S, 641 - H * 0.9) + ' ' + B(5 + 5 * S, 640 - H) + 'C' + B(6, 640 - H * 0.55) + ' ' + B(-22, 640 - H * 0.45) + ' ' + B(-40 - 80 * S, 640) + 'L' + B(-40 - 90 * S, 644) + 'Z';
+    b += lens(lead - dir * 20, 647, 110 + 170 * S, 9 * S * gate);
+    drops.forEach(function (p) { var q = (t * (1.9 + p.a) + p.b) % 1; a += dot(lead + dir * (12 + 40 * q * p.c - 62 * q * q * S), 640 - H * (0.7 + 3.1 * p.d * q * (1 - q) * 1.5) + 16 * q * q, 0.6 + 1.7 * p.a * (1 - q) * gate); });
+  }
+  set($('foam'), 'd', a || 'M0 0'); set($('foamSoft'), 'd', b || 'M0 0');
+}
+
+/* ---------- one frame ---------- */
+var walkerEl = $('walker');
+function render(t) {
+  var X = ferryX(t), by = bob(t), ang = rampAngle(t), glow = lampGlow(t), i, m, d, e;
+  var afloat = t >= 0.5 && t < 11.5;
+
+  for (i = 0; i < stars.length; i++) { m = stars[i]; set(m.e, 'opacity', f(m.a * (0.66 + 0.34 * Math.sin(m.w * t + m.ph)))); }
+
+  // lighthouse: length follows |cos|, the flare only the half turn that faces us
+  var th = TAU * t / D, c = Math.cos(th), s = Math.sin(th), len = 700 * Math.abs(c), flare = Math.pow(Math.max(0, s), 5);
+  show(beamG, len > 0.5);
+  if (len > 0.5) { set(beamG, 'transform', 'translate(260 330) scale(' + (c > 0 ? 1 : -1) * Math.max(0.01, f(len)) + ' ' + f(0.55 + 0.45 * Math.abs(c)) + ')'); set(beamG, 'opacity', f(Math.pow(Math.abs(c), 0.6) * (1 + 0.1 * s) / 1.1)); }
+  set($('flare'), 'r', f(16 + 92 * flare)); set($('flare'), 'opacity', f(Math.max(0, 0.3 + 0.3 * s) + 0.4 * flare));
+  set($('lampRoom'), 'opacity', f(0.42 + 0.22 * s + 0.36 * flare));
+
+  // water
+  var dl = '', dd = '', nl = '', nd = '';
+  for (i = 0; i < marks.length; i++) { m = marks[i]; d = shimmer(m, t, 1); if (m.y < 640) { if (m.s) dl += d; else dd += d; } else if (m.x < 1050) { if (m.s) nl += d; else nd += d; } }
+  set($('dashLightF'), 'd', dl); set($('dashDarkF'), 'd', dd); set($('dashLightN'), 'd', nl); set($('dashDarkN'), 'd', nd);
+  var fa = 0.16 + 0.12 * s + 0.72 * flare, ff = '', fn = '';
+  for (i = 0; i < flareM.length; i++) { m = flareM[i]; d = shimmer(m, t, (0.25 + 0.75 * flare + 0.1 * s) * m.a); if (m.y < 638) ff += d; else fn += d; }
+  set($('flareRefF'), 'd', ff); set($('flareRefN'), 'd', fn); set($('flareRefF'), 'opacity', f(fa)); set($('flareRefN'), 'opacity', f(fa * 0.6));
+  d = 'M0 420H404'; for (i = 0; i <= 18; i++) { e = 422 + i * 4; d += 'L' + f(404 - i * 9 + (1 + i * 0.7) * Math.sin(i * 1.1 - W * t) + (1 + i * 0.5) * Math.sin(i * 2.3 + 2 * W * t)) + ' ' + e; } set($('headRef'), 'd', d + 'H0Z');
+  d = 'M0 902V640'; for (i = 0; i <= 50; i++) d += 'L' + i * 20 + ' ' + f(640 + 0.9 * Math.sin(i * 0.9 - W * t) + 0.5 * Math.sin(i * 1.7 + W * t)); set($('near'), 'd', d + 'V902Z');
+
+  // lantern light; a floor of 0.002 is invisible but lets the browser prepare these layers before t = 5
+  var lg = Math.max(0.002, f(glow));
+  for (i = 0; i < lampLit.length; i++) set(lampLit[i], 'opacity', lg);
+  set(lampLit2[0], 'opacity', Math.max(0.002, f(0.75 * glow)));
+  set(haloBack, 'opacity', lg); set($('haloFront'), 'opacity', Math.max(0.002, f(0.42 * glow))); set($('seaWarm'), 'opacity', lg);
+  show($('lampRef'), glow > 0);
+  if (glow > 0) { d = ''; for (i = 0; i < lampM.length; i++) d += shimmer(lampM[i], t, lampM[i].a * (0.35 + 0.65 * glow)); set($('lampRef'), 'd', d); set($('lampRef'), 'opacity', f(0.85 * glow)); }
+
+  // ferry
+  show($('ferry'), afloat); show($('ferry2'), afloat); show($('ferryRef'), afloat);
+  if (afloat) {
+    var tf = 'translate(' + f(X) + ' ' + f(610 + by) + ')'; set($('ferry'), 'transform', tf); set($('ferry2'), 'transform', tf);
+    set($('ramp'), 'transform', 'translate(260 0) rotate(' + f(-ang) + ')');
+    var ra = ang * Math.PI / 180; set($('cable'), 'd', 'M234 -95Q' + f(247 + 45 * Math.cos(ra)) + ' ' + f(-48 - 40 * Math.sin(ra) + 5 * Math.cos(ra)) + ' ' + f(260 + 112 * Math.cos(ra) - 7 * Math.sin(ra)) + ' ' + f(-112 * Math.sin(ra) - 7 * Math.cos(ra)) + 'L' + f(260 + 112 * Math.cos(ra) - 7 * Math.sin(ra)) + ' ' + f(-112 * Math.sin(ra) - 7 * Math.cos(ra)) + 'Q' + f(247 + 45 * Math.cos(ra)) + ' ' + f(-48 - 40 * Math.sin(ra) + 5 * Math.cos(ra)) + ' 234 -95');
+    var near = 1 / (1 + Math.pow((740 - X) / 150, 2)); var fl = Math.max(0.002, f(glow * near)); set($('ferryLit'), 'opacity', fl); set($('rampLit'), 'opacity', fl);
+    // the crew change ends before backing away, so the lit bridge and side light swap
+    var sw = sm((t - 8.0) / 0.5);
+    [1 - sw, sw].forEach(function (k, j) { var b = bridge[j]; set(b[0], 'opacity', f(0.15 + 0.8 * (1 - k))); set(b[1], 'opacity', f(1 - k)); set(b[2], 'opacity', f(1 - k)); });
+    var M = 1280 - 610 - by;                                  // mirror of deck level in the water line
+    set($('rfA'), 'd', mirror(X - 200, X + 150, M, M + 205, t, 0) + mirror(X - 180, X - 104, M + 215, M + 282, t, 1) + mirror(X + 64, X + 140, M + 215, M + 282, t, 1.4));
+    set($('rfB'), 'd', mirror(X - 246, X + 246, 640, M, t, 0.3));
+    d = mirror(X - 142, X - 58, M, M + 186, t, 0.4); for (i = 0; i < 4; i++) d += mirror(X - 40 + i * 44, X - 4 + i * 44, M + 88, M + 158, t, 0.7 + i * 0.3); set($('rfC'), 'd', d);
+    set($('rfD'), 'd', mirror(X - 41, X + 1, M + 218, M + 300, t, 2));
+  }
+  foam(t, X);
+
+  // steam: puffs leave the horn one after another, all gone by t = 5
+  show($('plume'), t > 3.8 && t < 5);
+  if (t > 3.8 && t < 5) for (i = 0; i < puffs.length; i++) {
+    m = puffs[i]; e = clamp((t - m.t0) / (5 - m.t0), 0, 1); var rise = 1 - Math.pow(1 - e, 2.2);
+    set(m.e, 'cx', f(ferryX(m.t0) - 20 + m.dx * Math.pow(e, 1.2) - 16 * e)); set(m.e, 'cy', f(610 - 332 - m.up * rise));
+    set(m.e, 'r', f(5 + m.s * Math.pow(e, 0.75) * 1.5)); set(m.e, 'opacity', f(e <= 0 ? 0 : sm(e / 0.05) * (1 - sm((e - 0.35) / 0.65)) * 0.7));
+  }
+  walker(t, by, glow);
+}
+
+/* ---------- clock ---------- */
+var hit = /[?&]t=([^&#]*)/.exec(location.search), fixed = hit ? parseFloat(decodeURIComponent(hit[1])) : NaN;
+if (isFinite(fixed)) render(((fixed % D) + D) % D);
+else {
+  var start = performance.now();
+  var tick = function () { render(((performance.now() - start) / 1000) % D); requestAnimationFrame(tick); };
+  tick();
+}
+})();
+</script>
+</body>
+</html>

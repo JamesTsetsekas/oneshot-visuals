@@ -1432,5 +1432,179 @@
     "sourceHash": "86f7581b8cd9a454a9ff2949fb4ba01373e2c2ff325da515a1d4787b06685ccb",
     "validation": "captures/VIS-P6-astra63/validation.json",
     "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P1-opus56",
+    "promptId": "VIS-P1",
+    "modelId": "opus56",
+    "directory": "builds/VIS-P1/opus56",
+    "status": "complete",
+    "requestedModel": "claude-opus-5-6",
+    "effort": "high",
+    "provider": "claudeAgent",
+    "promptHash": "e60954c75ef9dd2ed31ead0c1d76751af6192d4a0fb09ae072a07d4f4d23e10e",
+    "score": null,
+    "completedEventReceivedAt": "2026-12-22T20:27:46.212Z",
+    "settings": [
+      {
+        "id": "effort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P1 · opus56 · one-shot](t3-thread://v2/3194e6d4-980a-4a27-8943-594bc8b7f757/thread:delegated-task:command%3Amcp%3A51d7db21-b51a-48b1-961c-278450706818%3Adelegate-task%3Avis-p1)",
+    "launchedAt": "2026-12-22T20:17:12.000Z",
+    "elapsedSeconds": null,
+    "poster": "captures/VIS-P1-opus56/2026-12-22T20-48-08-685Z-92969/poster.png",
+    "clip": null,
+    "source": "sources/VIS-P1-opus56/index.html.txt",
+    "notes": "sources/VIS-P1-opus56/NOTES.md.txt",
+    "sourceHash": "0aa701fe92b935604c8c0b23735542f2571a348774b0e32176a34592c6dc6166",
+    "validation": "captures/VIS-P1-opus56/validation.json",
+    "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P2-opus56",
+    "promptId": "VIS-P2",
+    "modelId": "opus56",
+    "directory": "builds/VIS-P2/opus56",
+    "status": "complete",
+    "requestedModel": "claude-opus-5-6",
+    "effort": "high",
+    "provider": "claudeAgent",
+    "promptHash": "1c5393f5add4335b85ab44ccf87546538c7450df6d505de8dd33fe2c555be7d5",
+    "score": null,
+    "completedEventReceivedAt": "2026-12-22T20:27:10.151Z",
+    "settings": [
+      {
+        "id": "effort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P2 · opus56 · one-shot](t3-thread://v2/3194e6d4-980a-4a27-8943-594bc8b7f757/thread:delegated-task:command%3Amcp%3A51d7db21-b51a-48b1-961c-278450706818%3Adelegate-task%3Avis-p2)",
+    "launchedAt": "2026-12-22T20:17:12.000Z",
+    "elapsedSeconds": null,
+    "poster": "captures/VIS-P2-opus56/2026-12-22T20-48-09-518Z-92969/poster.png",
+    "clip": null,
+    "source": "sources/VIS-P2-opus56/index.html.txt",
+    "notes": "sources/VIS-P2-opus56/NOTES.md.txt",
+    "sourceHash": "f571450c8612e6a48288a99e13caa76de941374fda65114ec82758fc57660dc2",
+    "validation": "captures/VIS-P2-opus56/validation.json",
+    "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P3-opus56",
+    "promptId": "VIS-P3",
+    "modelId": "opus56",
+    "directory": "builds/VIS-P3/opus56",
+    "status": "complete",
+    "requestedModel": "claude-opus-5-6",
+    "effort": "high",
+    "provider": "claudeAgent",
+    "promptHash": "3e24503ab8f4f3e1f8f5bb384f17758f8638045ed1fa704a106a3d473c6b155e",
+    "score": null,
+    "completedEventReceivedAt": "2026-12-22T20:34:08.689Z",
+    "settings": [
+      {
+        "id": "effort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P3 · opus56 · one-shot](t3-thread://v2/3194e6d4-980a-4a27-8943-594bc8b7f757/thread:delegated-task:command%3Amcp%3A51d7db21-b51a-48b1-961c-278450706818%3Adelegate-task%3Avis-p3)",
+    "launchedAt": "2026-12-22T20:27:06.001Z",
+    "elapsedSeconds": null,
+    "poster": "captures/VIS-P3-opus56/2026-12-22T20-48-09-938Z-92969/poster.png",
+    "clip": "captures/VIS-P3-opus56/2026-12-22T20-48-09-938Z-92969/clip.webm",
+    "source": "sources/VIS-P3-opus56/index.html.txt",
+    "notes": "sources/VIS-P3-opus56/NOTES.md.txt",
+    "sourceHash": "7d2e0251cd1f3ef071bfa6502d5f9cdc190abf47a0b6a95e217670bbb37d1104",
+    "validation": "captures/VIS-P3-opus56/validation.json",
+    "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P4-opus56",
+    "promptId": "VIS-P4",
+    "modelId": "opus56",
+    "directory": "builds/VIS-P4/opus56",
+    "status": "complete",
+    "requestedModel": "claude-opus-5-6",
+    "effort": "high",
+    "provider": "claudeAgent",
+    "promptHash": "aef9f69310f1b9b013178c328791bdd9928e7328f67b50674aac1e4a34639933",
+    "score": null,
+    "completedEventReceivedAt": "2026-12-22T20:41:15.840Z",
+    "settings": [
+      {
+        "id": "effort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P4 · opus56 · one-shot]",
+    "launchedAt": "2026-12-22T20:27:46.245Z",
+    "elapsedSeconds": null,
+    "poster": "captures/VIS-P4-opus56/2026-12-22T20-48-19-150Z-92969/poster.png",
+    "clip": "captures/VIS-P4-opus56/2026-12-22T20-48-19-150Z-92969/clip.webm",
+    "source": "sources/VIS-P4-opus56/index.html.txt",
+    "notes": "sources/VIS-P4-opus56/NOTES.md.txt",
+    "sourceHash": "a4fbdafcaaad0920806b7c39f8821bc99c96e7fe8617fa2c5bab880c246a0342",
+    "validation": "captures/VIS-P4-opus56/validation.json",
+    "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P5-opus56",
+    "promptId": "VIS-P5",
+    "modelId": "opus56",
+    "directory": "builds/VIS-P5/opus56",
+    "status": "complete",
+    "requestedModel": "claude-opus-5-6",
+    "effort": "high",
+    "provider": "claudeAgent",
+    "promptHash": "e5bc65c078154e7e68367d907edded325840b27ffce862759a2f438d4f446376",
+    "score": null,
+    "completedEventReceivedAt": "2026-12-22T20:42:41.543Z",
+    "settings": [
+      {
+        "id": "effort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P5 · opus56 · one-shot]",
+    "launchedAt": "2026-12-22T20:34:08.727Z",
+    "elapsedSeconds": null,
+    "poster": "captures/VIS-P5-opus56/2026-12-22T20-48-34-123Z-92969/poster.png",
+    "clip": null,
+    "source": "sources/VIS-P5-opus56/index.html.txt",
+    "notes": "sources/VIS-P5-opus56/NOTES.md.txt",
+    "sourceHash": "1eedd7cec9ea09eb3ed8a68ab22ab854a241353b12ba5eebafb690632f8ceee1",
+    "validation": "captures/VIS-P5-opus56/validation.json",
+    "captureStatus": "captured"
+  },
+  {
+    "id": "VIS-P6-opus56",
+    "promptId": "VIS-P6",
+    "modelId": "opus56",
+    "directory": "builds/VIS-P6/opus56",
+    "status": "complete",
+    "requestedModel": "claude-opus-5-6",
+    "effort": "high",
+    "provider": "claudeAgent",
+    "promptHash": "a5e2dc21faef68a3a37d3d66883c3f45fd2eac441bff4b47aac8ab129a3089a7",
+    "score": null,
+    "completedEventReceivedAt": "2026-12-22T20:48:08.330Z",
+    "settings": [
+      {
+        "id": "effort",
+        "value": "high"
+      }
+    ],
+    "sessionLink": "[VIS-P6 · opus56 · one-shot]",
+    "launchedAt": "2026-12-22T20:41:15.894Z",
+    "elapsedSeconds": null,
+    "poster": "captures/VIS-P6-opus56/2026-12-22T20-48-34-521Z-92969/poster.png",
+    "clip": null,
+    "source": "sources/VIS-P6-opus56/index.html.txt",
+    "notes": "sources/VIS-P6-opus56/NOTES.md.txt",
+    "sourceHash": "82418637bfc4627023a93b7fc2550eebf6e7754fcedcc113e21182de2d999ab8",
+    "validation": "captures/VIS-P6-opus56/validation.json",
+    "captureStatus": "captured"
   }
 ]

@@ -1,14 +1,14 @@
 # Oneshot Visuals
 
-Six briefs. Eight model configurations. One take each.
+Six briefs. Nine model configurations. One take each.
 
 [Browse the dashboard](https://jamestsetsekas.github.io/oneshot-visuals/)
 
 A visual coding companion to [Oneshot Arcade](https://github.com/JamesTsetsekas/oneshot-arcade): original SVG illustrations, deterministic animations, and interactive graphics. Each entry is made in a fresh T3 delegated session through Codex or Claude at high effort. Autonomous self-testing is allowed; human corrections and cross-entry assistance are not.
 
-This is a 48-entry, single-trial exploratory collection, not a statistically reliable ranking of raw models. Agent defaults and tool access differ. Isolation is instruction-based, not a security boundary; elapsed times include scheduling and tool delays. No custom model runner is used. Source files are preserved unchanged after the initial attempt. Technical capture results are separate from personal visual ratings.
+This is a 54-entry, single-trial exploratory collection, not a statistically reliable ranking of raw models. Agent defaults and tool access differ. Isolation is instruction-based, not a security boundary; elapsed times include scheduling and tool delays. No custom model runner is used. Source files are preserved unchanged after the initial attempt. Technical capture results are separate from personal visual ratings.
 
-The original 30 entries were collected on November 11, 2026. GPT-6.2 Astra high and GPT-6.2 Sol high were added in a later cohort, starting November 19, using the same contract and briefs in fresh T3 sessions. GPT-6.3 Astra high uses the same contract and six briefs in a fresh December 2026 cohort. Agent versions may differ between cohorts.
+The original 30 entries were collected on November 11, 2026. GPT-6.2 Astra high and GPT-6.2 Sol high were added in a later cohort, starting November 19, using the same contract and briefs in fresh T3 sessions. GPT-6.3 Astra high uses the same contract and six briefs in a fresh December 2026 cohort. Opus 5.6 high was added in another December 2026 cohort with the same contract and briefs. Agent versions may differ between cohorts.
 
 Use this kickoff for every new session with its assigned `ONE-SHOT.md` and workspace.
 
